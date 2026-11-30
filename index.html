@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ホーム越しの刹那　わすれな花瀬｜公式サイト</title>
+<meta name="description" content="青春と鉄道の恋愛群像劇。ADVゲーム『ホーム越しの刹那　わすれな花瀬』公式サイト。">
+<meta property="og:title" content="ホーム越しの刹那　わすれな花瀬">
+<meta property="og:description" content="青春と鉄道の恋愛群像劇。夏祭の夜に走る最終列車には、古い噂がある。">
+<meta property="og:image" content="assets/img/ogp.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/seal.webp">
+<style>
+@font-face{font-family:"Kaisei Decol";src:url("assets/font/KaiseiDecol-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Kaisei Decol";src:url("assets/font/KaiseiDecol-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Kiwi Maru";src:url("assets/font/KiwiMaru-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Hanase Kai";src:url("assets/font/HanaseKai-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Hanase Kai";src:url("assets/font/HanaseKai-Medium.woff2") format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --en:"Kaisei Decol","Hiragino Mincho ProN","Yu Mincho",serif;
+  --ink:#27221e;
+  --ink-soft:#5d554c;
+  --paper:#f2ecdf;
+  --paper-deep:#e6dcc8;
+  --card:#fbf8f1;
+  --shu:#b6392b;
+  --ai:#1b2230;
+  --ai-soft:#aab3c4;
+  --cream:#f6f1e6;
+  --rule:rgba(39,34,30,.28);
+  --body:"Kaisei Decol","Hiragino Mincho ProN","Yu Mincho",serif;
+  --head:"Kiwi Maru","Kaisei Decol","Hiragino Maru Gothic ProN",serif;
+}
+html[lang="zh-Hans"]{
+  --body:"Hanase Kai","Kaiti SC","STKaiti","KaiTi",serif;
+  --head:"Hanase Kai","Kaiti SC","STKaiti","KaiTi",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.95;letter-spacing:.02em}
+img,video{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+html[lang="ja"] .zh{display:none!important}
+html[lang="zh-Hans"] .ja{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ph{display:inline-block}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+button:focus-visible,a:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
+section[id],header[id]{scroll-margin-top:62px}
+
+/* ―― 目次の帯：英字の大文字。PCは表紙のすぐ下、進むと上に貼りつく ―― */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;min-height:66px;padding:0 26px;background:var(--paper) url("assets/img/washi.webp") 0 0/420px;color:var(--ink);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);box-shadow:0 3px 0 rgba(39,34,30,.12)}
+.bar-logo .logo-w{display:none}
+.bar-logo{flex:none;display:block}
+.bar-logo img{height:26px;width:auto}
+.gnav{flex:1;display:flex;justify-content:center;gap:clamp(18px,2.6vw,40px);font-family:var(--en);font-weight:700;font-size:clamp(16px,1.4vw,20px);letter-spacing:.2em}
+.gnav a{position:relative;text-decoration:none;white-space:nowrap;padding:20px 0 18px;opacity:.82}
+.gnav a:hover{opacity:1}
+.gnav a[aria-current="page"]{opacity:1;color:var(--shu)}
+.gnav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:.2em;bottom:10px;height:3px;background:var(--shu)}
+.lang{flex:none;display:flex;border:1px solid currentColor;font-family:var(--head)}
+.lang button{font:inherit;font-size:15px;color:inherit;background:none;border:0;padding:5px 13px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.menu-btn{display:none;flex:none;font:inherit;font-family:var(--en);font-weight:700;font-size:16px;letter-spacing:.2em;color:inherit;background:none;border:1px solid currentColor;padding:6px 12px 6px 14px;min-height:40px;cursor:pointer}
+.menu{position:fixed;inset:0;z-index:40;background:var(--paper) url("assets/img/washi.webp") 0 0/420px;color:var(--ink);overflow:auto;padding:70px 28px 40px}
+.menu[hidden]{display:none}
+.menu nav{display:grid;gap:4px;max-width:420px;margin-inline:auto}
+.menu nav a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;text-decoration:none;padding:13px 4px;border-bottom:1px solid var(--rule)}
+.menu nav b{font-family:var(--en);font-weight:700;font-size:26px;letter-spacing:.18em}
+.menu nav small{font-family:var(--head);font-size:14px;color:var(--ink-soft);letter-spacing:.1em}
+.menu nav a[aria-current="page"] b{color:var(--shu)}
+.menu-close{position:absolute;top:14px;right:16px;font:inherit;font-family:var(--head);font-size:15px;color:inherit;background:none;border:1px solid currentColor;padding:6px 16px;min-height:40px;cursor:pointer}
+@media (max-width:1339px){
+  .gnav{display:none}
+  .menu-btn{display:block}
+  .bar{justify-content:space-between;gap:10px;min-height:56px;padding:0 14px}
+  .bar-logo{margin-right:auto}
+  .bar-logo img{height:22px}
+  .lang button{font-size:13px;padding:4px 8px;min-height:34px}
+}
+@media (max-width:700px){
+  .bar{position:fixed;left:0;right:0}
+  .bar:not(.solid){color:var(--cream);border-color:transparent;box-shadow:none;background:linear-gradient(180deg,rgba(18,14,11,.78),rgba(18,14,11,0));text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .bar:not(.solid) .logo-k{display:none}
+  .bar:not(.solid) .logo-w{display:block}
+  .bar:not(.solid) .lang button[aria-pressed="true"]{background:var(--cream);color:var(--ink);text-shadow:none}
+  .view:not(#view-top){padding-top:56px}
+}
+
+/* ―― ページの題：大きな英字＋小さな日本語 ―― */
+.pt{margin:0 0 38px;display:grid;justify-items:center;gap:8px;text-align:center}
+.pt-en{font-family:var(--en);font-weight:700;font-size:clamp(34px,5.4vw,58px);letter-spacing:.24em;text-indent:.24em;line-height:1.15}
+.pt-ja{display:flex;align-items:center;gap:12px;font-family:var(--head);font-size:15px;letter-spacing:.3em;color:var(--shu)}
+.pt-ja::before,.pt-ja::after{content:"";width:34px;height:1px;background:currentColor}
+.night .pt-ja{color:#f0b9ae}
+
+/* ―― トップ：お知らせ・ムービー・人物の入口 ―― */
+.top-grid{display:grid;gap:40px}
+.top-grid .pt{justify-items:start;text-align:left}
+.top-grid .pt-en{text-indent:0}
+.news-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.news-head .pt{margin-bottom:22px}
+.news-head img{height:clamp(92px,11vw,128px);width:auto;margin-bottom:-1px}
+.news{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.news li{display:grid;grid-template-columns:7.2em 1fr;gap:6px 16px;padding:14px 4px;border-bottom:1px solid var(--rule);font-size:16.5px;line-height:1.8}
+.news time{font-family:var(--head);color:var(--shu);letter-spacing:.06em}
+.movie-card{position:relative;display:block;align-self:center;border:1px solid var(--ink);padding:6px;background:var(--card);text-decoration:none}
+.movie-card img{width:100%}
+.movie-card-label{position:absolute;left:6px;right:6px;bottom:6px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:26px 16px 12px;color:var(--cream);font-family:var(--en);font-weight:700;font-size:22px;letter-spacing:.2em;background:linear-gradient(180deg,rgba(18,14,11,0),rgba(18,14,11,.86))}
+.movie-card-label small{font-family:var(--head);font-weight:500;font-size:14px;letter-spacing:.14em}
+.lineup{margin-top:56px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end}
+.lineup a{display:grid;justify-items:center;gap:8px;text-decoration:none;font-family:var(--head);font-size:clamp(11px,1.5vw,16px);letter-spacing:.08em;text-align:center;line-height:1.4}
+.lineup img{height:clamp(104px,19vw,230px);width:auto;max-width:100%;object-fit:contain;object-position:center bottom}
+.lineup a{padding-bottom:10px;border-bottom:2px solid transparent}
+.lineup a:hover{border-bottom-color:var(--shu)}
+@media (max-width:560px){.lineup{gap:6px}.lineup a,.cv-tabs button{font-size:11px;letter-spacing:0;white-space:nowrap}}
+@media (min-width:900px){.top-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:start}}
+
+/* ―― 表紙：絵の中に、言葉と短冊を置く ―― */
+.cover{position:relative;background:var(--paper);color:var(--cream);overflow:hidden}
+.cover-wide{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 80px)}
+.cover[hidden]{display:none}
+.cover-wide img{width:100%;height:100%;object-fit:cover;object-position:center bottom}
+.cover-tall{display:none}
+.catch{position:absolute;margin:0;writing-mode:vertical-rl;font-weight:700;letter-spacing:.08em;line-height:1.55;color:#fffaf0;text-shadow:0 2px 4px rgba(14,10,8,.85),0 0 22px rgba(14,10,8,.7),0 0 44px rgba(14,10,8,.45)}
+.catch .ph{display:block}
+.catch .ph:nth-child(2){padding-top:1em}
+.catch .ph:nth-child(3){padding-top:2em}
+.catch .ph:nth-child(4){padding-top:3em}
+.genre{display:block;padding-top:.3em;margin-right:.9em;font-family:var(--head);font-weight:500;font-size:max(13px,.36em);letter-spacing:.3em;line-height:1.6}
+.cover-wide .catch{top:9%;right:35.2%;font-size:min(3.8vw,6.6vh,64px)}
+/* 短冊（発売の知らせ） */
+.tanzaku{position:absolute;top:0;margin:0;padding:64px .62em 1.9em;writing-mode:vertical-rl;font-family:var(--head);font-weight:500;letter-spacing:.2em;line-height:1.5;color:var(--ink);background:var(--paper) url("assets/img/washi.webp") 0 0/260px;box-shadow:0 6px 18px rgba(14,10,8,.4);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - .8em),0 100%)}
+.tanzaku i{font-style:normal;color:var(--shu)}
+.cover-wide .tanzaku{right:4.4%;font-size:max(14px,min(1.7vw,3vh,28px));padding-top:max(26px,min(2.4vw,4vh))}
+@media (max-width:700px){
+  .cover-wide{display:none}
+  .cover-tall{display:block}
+  .koma{position:relative;background-image:url("assets/img/hero_2400.webp");background-repeat:no-repeat}
+  .koma-a{aspect-ratio:8/9;background-size:200% auto;background-position:left top;clip-path:polygon(0 0,100% 0,100% 93%,0 100%)}
+  .koma-b{aspect-ratio:1000/1406;background-size:250% auto;background-position:right top;margin-top:-5.5%;clip-path:polygon(0 5%,100% 0,100% 100%,0 100%)}
+ .koma-a .tanzaku{right:14px;font-size:max(16px,4.5vw);padding-top:62px}
+  .koma-b .catch{top:9%;right:4%;font-size:7.4vw}
+
+  .koma-a .tanzaku{padding-top:70px}
+}
+
+/* ―― 和紙の区画 ―― */
+.sec{position:relative;padding:64px 0 76px;background:var(--paper)}
+.sec::before{content:"";position:absolute;inset:0;background:url("assets/img/washi.webp") 0 0/420px;opacity:.5;pointer-events:none}
+.sec>*{position:relative}
+.sec.deep{background:var(--paper-deep)}
+
+/* ―― PV ―― */
+.pv-frame{border:1px solid var(--ink);padding:6px;background:var(--card)}
+.pv-frame video{width:100%;aspect-ratio:16/9;background:#000}
+
+/* ―― 物語：夜の花瀬温泉駅 ―― */
+.night{position:relative;color:var(--cream);background:#14110f url("assets/img/bg13yo.webp") center/cover no-repeat;padding:76px 0 88px}
+.night::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,14,11,.82),rgba(18,14,11,.62) 45%,rgba(18,14,11,.86))}
+.night>*{position:relative}
+
+.story{font-size:17px;line-height:2.3;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.story p{margin:0 0 1.5em}
+.story .lead{font-weight:700;font-size:1.2em;letter-spacing:.06em}
+.story .heard{padding-left:1em;border-left:2px solid var(--shu)}
+.story .last{margin-bottom:0}
+@media (min-width:900px){
+  .night{padding:86px 0 110px}
+  .story-box{display:flex;justify-content:center}
+  .story{writing-mode:vertical-rl;height:30em;width:fit-content;margin-inline:auto}
+  .story p{margin:0 0 0 2.2em}
+  .story .heard{padding:1em 0 0;border-left:0;border-top:2px solid var(--shu)}
+}
+.night{min-height:calc(100vh - 80px)}
+
+/* ―― 花瀬の景色の帯 ―― */
+.vista{position:relative;background:#26323a url("assets/img/bg09.webp") center 40%/cover no-repeat;height:clamp(220px,42vw,520px);display:flex;align-items:flex-end}
+.vista::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(18,14,11,.72))}
+.vista p{position:relative;margin:0 auto;width:min(1080px,100% - 40px);padding-bottom:26px;color:var(--cream);font-weight:700;font-size:clamp(18px,3vw,28px);letter-spacing:.14em;line-height:1.7;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+
+/* ―― 登場人物：場面の中に立たせる ―― */
+.epi{margin:-8px 0 30px;font-size:17px;line-height:2}
+.epi small{display:block;font-family:var(--head);font-size:12px;color:var(--ink-soft);letter-spacing:.12em}
+.cv-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 auto 30px;padding:0;list-style:none;max-width:760px}
+.cv-tabs button{width:100%;display:grid;justify-items:center;gap:7px;font:inherit;font-family:var(--head);font-size:clamp(11px,1.5vw,15px);letter-spacing:.06em;line-height:1.35;color:var(--ink-soft);background:none;border:0;padding:0;cursor:pointer}
+.cv-tabs img{width:min(100%,112px);aspect-ratio:1;border-radius:50%;background:var(--card);border:3px solid rgba(39,34,30,.22);opacity:.75}
+.cv-tabs button[aria-selected="true"]{color:var(--ink)}
+.cv-tabs button[aria-selected="true"] img{border-color:var(--shu);opacity:1}
+.cv-body{display:grid;gap:22px}
+.cv-scene{position:relative;overflow:hidden;aspect-ratio:4/5;background:#2a3038;border:1px solid var(--ink)}
+.cv-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cv-fig{position:absolute;left:50%;top:3%;height:142%;width:auto;max-width:none;transform:translateX(-50%);transition:opacity .45s ease}
+.cv-fig.is-out{opacity:0;transition:none}
+.cv-quote{position:absolute;top:18px;left:14px;margin:0;writing-mode:vertical-rl;font-weight:700;font-size:clamp(17px,2.3vw,23px);letter-spacing:.14em;line-height:1.7;color:#fffaf0;text-shadow:0 2px 4px rgba(14,10,8,.85),0 0 18px rgba(14,10,8,.75)}
+.cv-quote .ph{display:block}
+.cv-quote .ph+.ph{padding-top:1.4em}
+.cv-sd{justify-self:end;grid-row:1 / span 2;grid-column:2;height:clamp(96px,13vw,132px);width:auto}
+.cv-panel{grid-template-columns:1fr auto;column-gap:14px}
+.cv-panel>*{grid-column:1 / -1}
+.cv-panel>.role{grid-column:1;align-self:end}
+.cv-panel>.cv-h{grid-column:1;align-self:start}
+.cv-panel>.cv-sd{grid-column:2}
+.cv-h{margin:0;font-family:var(--head);font-weight:500;font-size:clamp(30px,4.4vw,42px);letter-spacing:.16em;line-height:1.3}
+.cv-side{display:grid;gap:14px;align-content:start}
+.cv-panel{display:grid;gap:12px;align-content:start}
+.cv-panel[hidden]{display:none}
+.role{font-family:var(--head);font-size:12px;color:var(--shu);letter-spacing:.14em}
+.memo{margin:0;font-size:16.5px;line-height:2.1}
+.outfits{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.outfits .lbl{font-family:var(--head);font-size:12px;color:var(--ink-soft);letter-spacing:.14em;margin-right:4px}
+.outfits button{font:inherit;font-family:var(--head);font-size:14px;color:var(--ink);background:none;border:1px solid var(--rule);padding:4px 14px;min-height:40px;cursor:pointer}
+.outfits button[aria-pressed="true"]{border-color:var(--shu);color:var(--shu);box-shadow:inset 0 -2px 0 var(--shu)}
+/* ゲームの会話の枠に寄せた、声の枠 */
+.msg{position:relative;margin-top:16px;background:var(--card);border:1px solid var(--ink);padding:24px 18px 16px;display:grid;gap:12px}
+.msg-name{position:absolute;top:-15px;left:14px;background:var(--shu);color:#fff6ea;font-family:var(--head);font-size:13px;letter-spacing:.14em;padding:2px 14px}
+.msg-line{margin:0;font-size:17px;line-height:1.9}
+.voice{width:fit-content;display:inline-flex;align-items:center;gap:8px;font:inherit;font-family:var(--head);font-size:14px;color:var(--ink);background:none;border:1px solid var(--ink);padding:5px 16px 5px 12px;cursor:pointer;min-height:40px}
+.voice::before{content:"";border-left:10px solid var(--shu);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.voice[data-on="1"]{background:var(--ink);color:var(--card)}
+.voice[data-on="1"]::before{border:0;width:10px;height:10px;background:var(--card)}
+@media (min-width:820px){
+  .cv-body{grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:48px;align-items:center}
+  .cv-side{max-width:480px}
+}
+
+/* ―― 若鉄の部長と、花瀬の人たち ―― */
+.subs{margin-top:64px;display:grid;grid-template-columns:repeat(2,1fr);gap:26px 16px}
+.subs h3{grid-column:1/-1;margin:0;font-family:var(--head);font-weight:500;font-size:18px;letter-spacing:.2em;display:flex;align-items:center;gap:14px}
+.subs h3::after{content:"";flex:1;height:1px;background:var(--rule)}
+.sub{display:grid;gap:6px;align-content:start}
+.sub img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--card);border:1px solid var(--rule)}
+.sub h4{margin:4px 0 0;font-family:var(--head);font-weight:500;font-size:17px;letter-spacing:.14em;line-height:1.5}
+.sub .who{margin:0;font-size:13px;color:var(--ink-soft);line-height:1.7}
+.sub .quote{margin:2px 0 0;font-size:14.5px;line-height:1.8}
+@media (min-width:640px){.subs{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1000px){.subs{grid-template-columns:repeat(6,1fr)}}
+.note{margin:34px 0 0;font-size:13px;color:var(--ink-soft)}
+
+/* ―― ページの切り替え ―― */
+.view[hidden]{display:none}
+.cg-grid{display:grid;grid-template-columns:1fr;gap:16px;margin:0;padding:0;list-style:none}
+.cg-grid button{display:block;width:100%;padding:5px;background:var(--card);border:1px solid var(--ink);cursor:zoom-in}
+.cg-grid img{width:100%;aspect-ratio:16/9;object-fit:cover}
+@media (min-width:640px){.cg-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.cg-grid{grid-template-columns:repeat(3,1fr)}}
+.lb{border:0;padding:0;background:transparent;max-width:min(96vw,1600px);max-height:96vh}
+.lb::backdrop{background:rgba(18,14,11,.88)}
+.lb img{max-width:96vw;max-height:86vh;width:auto;margin-inline:auto}
+.lb button{display:block;margin:10px auto 0;font:inherit;font-family:var(--head);font-size:14px;color:var(--cream);background:none;border:1px solid rgba(246,241,230,.6);padding:6px 22px;min-height:40px;cursor:pointer}
+.plain{max-width:760px}
+.plain p{margin:0 0 1.2em}
+.with-sd{margin-inline:auto;display:grid;grid-template-columns:auto 1fr;column-gap:26px;align-items:center}
+.with-sd img{grid-row:1 / span 2;height:clamp(140px,22vw,220px);width:auto}
+.with-sd p{font-size:17px}
+.with-sd p:first-of-type{align-self:end}
+.with-sd p:last-of-type{align-self:start}
+.spec{max-width:820px;margin:0;border-top:1px solid var(--ink)}
+.spec div{display:grid;grid-template-columns:8.5em 1fr;gap:6px 18px;padding:13px 4px;border-bottom:1px solid var(--rule)}
+.spec dt{font-family:var(--head);font-size:14px;color:var(--ink-soft);letter-spacing:.08em}
+.spec dd{margin:0;font-size:16px;line-height:1.8}
+
+/* ―― 末尾 ―― */
+footer{position:relative;background:var(--paper-deep);color:var(--ink-soft);border-top:1px solid var(--ink);padding:44px 0 56px;font-size:13px;line-height:1.9}
+footer::before{content:"";position:absolute;inset:0;background:url("assets/img/washi.webp") 0 0/420px;opacity:.5;pointer-events:none}
+footer .wrap{position:relative;display:grid;gap:18px}
+footer .logos{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+footer .logos img{height:54px;width:auto}
+footer .logos img.t{height:30px}
+footer p{margin:0}
+footer .copy{color:var(--ink);font-family:var(--head);font-size:12px;letter-spacing:.04em}
+
+/* ―― 見本のあいだだけの箱（公開の前に外す） ―― */
+
+@media (max-width:520px){
+  .sec{padding:48px 0 58px}
+  .spec div{grid-template-columns:1fr;gap:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cv-fig{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="cover" id="cover">
+  <h1 class="vh"><span class="ja">ホーム越しの刹那　わすれな花瀬</span><span class="zh">月台彼端的一瞬　勿忘花濑</span></h1>
+
+  <!-- 横長の画面：一枚の絵の中に置く -->
+  <div class="cover-wide">
+    <img src="assets/img/hero_2400.webp" width="2400" height="1350" alt="ホームを通過する列車の向こうに立つ着物の少女と、振り向く秋津栞">
+    <p class="catch">
+      <span class="ja js-catch-ja"><span class="ph">発車のベルが</span><span class="ph">鳴るまえに、</span><span class="ph">言えるだろうか。</span></span>
+      <span class="zh js-catch-zh"><span class="ph">发车的铃声</span><span class="ph">响起之前，</span><span class="ph">能说出口吗。</span></span>
+      <span class="genre"><span class="ja">青春と鉄道の恋愛群像劇</span><span class="zh">勿忘花濑　青春与铁道的恋爱群像剧</span></span>
+    </p>
+    <p class="tanzaku"><span class="ja">二〇二七年 <i>初春</i> 発売予定</span><span class="zh">二〇二七年 <i>初春</i> 预定发售</span></p>
+  </div>
+
+  <!-- 縦長の画面：振り向く秋津 → ホームの向こうの少女、の二コマ -->
+  <div class="cover-tall" aria-hidden="true">
+    <div class="koma koma-a">
+      <p class="tanzaku"><span class="ja">二〇二七年 <i>初春</i> 発売予定</span><span class="zh">二〇二七年 <i>初春</i> 预定发售</span></p>
+    </div>
+    <div class="koma koma-b">
+      <p class="catch">
+        <span class="ja js-catch-ja"><span class="ph">発車のベルが</span><span class="ph">鳴るまえに、</span><span class="ph">言えるだろうか。</span></span>
+        <span class="zh js-catch-zh"><span class="ph">发车的铃声</span><span class="ph">响起之前，</span><span class="ph">能说出口吗。</span></span>
+        <span class="genre"><span class="ja">青春と鉄道の恋愛群像劇</span><span class="zh">勿忘花濑　青春与铁道的恋爱群像剧</span></span>
+      </p>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <a class="bar-logo" href="#top"><img class="logo-k" src="assets/img/logo_title_ink.png" width="1400" height="247" alt="わすれな花瀬"><img class="logo-w" src="assets/img/logo_title.png" width="1400" height="247" alt=""></a>
+  <nav class="gnav" aria-label="目次">
+    <a href="#top" data-view="top">TOP</a>
+    <a href="#news" data-view="news">NEWS</a>
+    <a href="#story" data-view="story">STORY</a>
+    <a href="#chara" data-view="chara">CHARACTER</a>
+    <a href="#movie" data-view="movie">MOVIE</a>
+    <a href="#cg" data-view="cg">GALLERY</a>
+    <a href="#special" data-view="special">SPECIAL</a>
+    <a href="#product" data-view="product">SPEC</a>
+  </nav>
+  <div class="lang" role="group" aria-label="言語 / 语言">
+    <button type="button" data-lang="ja" aria-pressed="true">日本語</button>
+    <button type="button" data-lang="zh-Hans" aria-pressed="false">中文</button>
+  </div>
+  <button type="button" class="menu-btn" id="menu-open" aria-expanded="false" aria-controls="menu">MENU</button>
+</div>
+
+<div class="menu" id="menu" hidden>
+  <button type="button" class="menu-close" id="menu-close"><span class="ja">閉じる</span><span class="zh">关闭</span></button>
+  <nav aria-label="目次">
+    <a href="#top" data-view="top"><b>TOP</b><small><span class="ja">トップ</span><span class="zh">首页</span></small></a>
+    <a href="#news" data-view="news"><b>NEWS</b><small><span class="ja">お知らせ</span><span class="zh">最新消息</span></small></a>
+    <a href="#story" data-view="story"><b>STORY</b><small><span class="ja">物語</span><span class="zh">故事</span></small></a>
+    <a href="#chara" data-view="chara"><b>CHARACTER</b><small><span class="ja">登場人物</span><span class="zh">登场人物</span></small></a>
+    <a href="#movie" data-view="movie"><b>MOVIE</b><small><span class="ja">ムービー</span><span class="zh">影像</span></small></a>
+    <a href="#cg" data-view="cg"><b>GALLERY</b><small><span class="ja">ギャラリー</span><span class="zh">画廊</span></small></a>
+    <a href="#special" data-view="special"><b>SPECIAL</b><small><span class="ja">特典</span><span class="zh">特典</span></small></a>
+    <a href="#product" data-view="product"><b>SPEC</b><small><span class="ja">製品情報</span><span class="zh">产品信息</span></small></a>
+  </nav>
+</div>
+
+<div class="view" id="view-top">
+<main>
+<section class="sec" id="news">
+  <div class="wrap top-grid">
+    <div>
+      <div class="news-head"><h2 class="pt"><span class="pt-en">NEWS</span><span class="pt-ja"><span class="ja">お知らせ</span><span class="zh">最新消息</span></span></h2><img src="assets/img/sd_shiina.webp" height="560" loading="lazy" alt=""></div>
+      <ul class="news">
+        <li><time datetime="2026-11-29">2026.11.29</time><span><span class="ja">公式サイト（予告版）を公開しました。</span><span class="zh">官方网站（预告版）已上线。</span></span></li>
+        <li><time datetime="2026-11-27">2026.11.27</time><a href="#movie"><span class="ja">PVを公開しました。</span><span class="zh">PV已公开。</span></a></li>
+      </ul>
+    </div>
+    <a class="movie-card" href="#movie">
+      <img class="ja" src="assets/video/poster_ja.jpg" width="1280" height="720" loading="lazy" alt="">
+      <img class="zh" src="assets/video/poster_zh.jpg" width="1280" height="720" loading="lazy" alt="">
+      <span class="movie-card-label">MOVIE<small><span class="ja">PVを見る</span><span class="zh">观看PV</span></small></span>
+    </a>
+  </div>
+  <div class="wrap">
+    <div class="lineup"><a href="#chara" data-pick="akitsu"><img src="assets/img/sd_akitsu.webp" height="560" loading="lazy" alt=""><span class="ja">秋津 栞</span><span class="zh">秋津 栞</span></a><a href="#chara" data-pick="hinata"><img src="assets/img/sd_hinata.webp" height="560" loading="lazy" alt=""><span class="ja">雲雀 ひなた</span><span class="zh">云雀 日向</span></a><a href="#chara" data-pick="kotoha"><img src="assets/img/sd_kotoha.webp" height="560" loading="lazy" alt=""><span class="ja">八坂 琴葉</span><span class="zh">八坂 琴叶</span></a><a href="#chara" data-pick="takano"><img src="assets/img/sd_takano.webp" height="560" loading="lazy" alt=""><span class="ja">高野 奏海</span><span class="zh">高野 奏海</span></a><a href="#chara" data-pick="ayano"><img src="assets/img/sd_ayano.webp" height="560" loading="lazy" alt=""><span class="ja">綾乃</span><span class="zh">绫乃</span></a></div>
+  </div>
+</section>
+<div class="vista" role="img" aria-label="花瀬の渓谷と赤い鉄橋">
+  <p><span class="ja"><span class="ph">山あいの温泉町、花瀬。</span><span class="ph">五泊六日の夏が、はじまる。</span></span><span class="zh"><span class="ph">山间的温泉小镇，花濑。</span><span class="ph">六天五夜的夏天，开始了。</span></span></p>
+</div>
+</main>
+</div>
+
+<div class="view" id="view-story" hidden>
+<section class="night" id="story">
+  <div class="wrap">
+    <h2 class="pt"><span class="pt-en">STORY</span><span class="pt-ja"><span class="ja">物語</span><span class="zh">故事</span></span></h2>
+    <div class="story ja">
+      <p class="lead">夏祭の夜に走る最終列車には、古い噂がある。</p>
+      <p>七月。若宮高校鉄旅同好会「若鉄」の五人と、監督役の三年生がひとり。六人は、五泊六日の合宿に出る。行き先は、秋津栞の故郷。山あいの温泉町、花瀬。</p>
+      <p>旅館の手伝い、登山鉄道、川下り、提灯の坂の夏祭。線路ばかり撮ってきた清瀬澄矢のカメラに、この夏、線路ではないものが写りはじめる。</p>
+      <p class="heard">花瀬温泉の駅で、清瀬は知らない少女の声を聞く。<br>「動くよ」</p>
+      <p class="last">言えなかったことを、今度は言えるだろうか。</p>
+    </div>
+    <div class="story zh">
+      <p class="lead">夏日祭之夜开出的末班列车，流传着一个古老的传说。</p>
+      <p>七月。若宫高中铁旅同好会“若铁”的五名社员，加上一位负责监督的高三学姐。六个人踏上了六天五夜的合宿之旅。目的地是秋津栞的故乡——山间的温泉小镇，花濑。</p>
+      <p>在旅馆帮忙，坐登山铁道，漂流，还有挂满灯笼的坡道上的夏日祭。一直只拍铁轨的清濑澄矢，这个夏天，相机里开始出现铁轨以外的东西。</p>
+      <p class="heard">在花濑温泉站，清濑听见一个陌生少女的声音。<br>“要开了哦。”</p>
+      <p class="last">没能说出口的话，这一次，能说出口吗。</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="view" id="view-chara" hidden>
+<section class="sec deep" id="chara">
+  <div class="wrap">
+    <h2 class="pt"><span class="pt-en">CHARACTER</span><span class="pt-ja"><span class="ja">登場人物</span><span class="zh">登场人物</span></span></h2>
+    <p class="epi">
+      <span class="ja">「僕は、人の顔より先に、音を覚える。」</span><span class="zh">“比起人的长相，我先记住的是声音。”</span>
+      <small><span class="ja">清瀬 澄矢（二年・語り手。画面には出ません）</span><span class="zh">清濑 澄矢（高二・讲述者，不出现在画面中）</span></small>
+    </p>
+
+    <ul class="cv-tabs" role="tablist">
+      <li><button type="button" role="tab" id="tab-akitsu" aria-controls="cp-akitsu" aria-selected="true" data-who="akitsu" data-qja="今日の急行、一両目、混んでるよ。｜三両目にしよう" data-qzh="今天快车的一号车厢很挤哦。｜去三号车厢吧。"><img src="assets/img/ic_akitsu.webp" width="240" height="240" alt=""><span class="ja">秋津 栞</span><span class="zh">秋津 栞</span></button></li>
+      <li><button type="button" role="tab" id="tab-hinata" aria-controls="cp-hinata" aria-selected="false" data-who="hinata" data-qja="栞！｜購買のメロンパン、最後の二個！" data-qzh="栞！｜小卖部的菠萝包，最后两个！"><img src="assets/img/ic_hinata.webp" width="240" height="240" alt=""><span class="ja">雲雀 ひなた</span><span class="zh">云雀 日向</span></button></li>
+      <li><button type="button" role="tab" id="tab-kotoha" aria-controls="cp-kotoha" aria-selected="false" data-who="kotoha" data-qja="清瀬先輩。｜今日も、部室ですよね" data-qzh="清濑学长。｜今天也去社团活动室吧？"><img src="assets/img/ic_kotoha.webp" width="240" height="240" alt=""><span class="ja">八坂 琴葉</span><span class="zh">八坂 琴叶</span></button></li>
+      <li><button type="button" role="tab" id="tab-takano" aria-controls="cp-takano" aria-selected="false" data-who="takano" data-qja="……今日の五時までなのだ。｜待ってるのだ" data-qzh="……截止到今天五点的说。｜我等着的说。"><img src="assets/img/ic_takano.webp" width="240" height="240" alt=""><span class="ja">高野 奏海</span><span class="zh">高野 奏海</span></button></li>
+      <li><button type="button" role="tab" id="tab-ayano" aria-controls="cp-ayano" aria-selected="false" data-who="ayano" data-qja="" data-qzh=""><img src="assets/img/ic_ayano.webp" width="240" height="240" alt=""><span class="ja">綾乃</span><span class="zh">绫乃</span></button></li>
+    </ul>
+
+    <div class="cv-body">
+      <div class="cv-scene">
+        <img class="cv-bg" id="cv-bg" src="assets/img/bg12.webp" width="1400" height="786" alt="">
+        <img class="cv-fig" id="cv-img" src="assets/img/ch_akitsu_a.webp" width="788" height="1400" alt="">
+        <p class="cv-quote"><span class="ja" id="cv-q-ja"><span class="ph">今日の急行、一両目、混んでるよ。</span><span class="ph">三両目にしよう</span></span><span class="zh" id="cv-q-zh"><span class="ph">今天快车的一号车厢很挤哦。</span><span class="ph">去三号车厢吧。</span></span></p>
+      </div>
+
+      <div class="cv-side">
+        <div class="cv-panel" role="tabpanel" id="cp-akitsu" aria-labelledby="tab-akitsu">
+          <span class="role"><span class="ja">二年・若鉄</span><span class="zh">高二・若铁</span></span>
+          <img class="cv-sd" src="assets/img/sd_akitsu.webp" height="560" loading="lazy" alt="">
+          <h3 class="cv-h"><span class="ja">秋津 栞</span><span class="zh">秋津 栞</span></h3>
+          <p class="memo"><span class="ja">毎朝、練石の乗り換えで会う。どの車両に乗るかは、たいてい秋津が決める。返事が早くて、紙の角を揃える。花瀬に着いてから、言葉が丁寧になった。</span><span class="zh">每天早上，在练石换乘时都会遇到她。上哪节车厢，多半是秋津说了算。回答很快，纸的边角一定对齐。到了花濑以后，她说话变得客气了。</span></p>
+          <div class="outfits" role="group"><span class="lbl"><span class="ja">衣装</span><span class="zh">服装</span></span><button type="button" data-who="akitsu" data-fit="a" aria-pressed="true"><span class="ja">私服</span><span class="zh">便服</span></button><button type="button" data-who="akitsu" data-fit="b" aria-pressed="false"><span class="ja">浴衣</span><span class="zh">浴衣</span></button><button type="button" data-who="akitsu" data-fit="c" aria-pressed="false"><span class="ja">着物</span><span class="zh">和服</span></button></div>
+          <div class="msg">
+            <span class="msg-name"><span class="ja">秋津</span><span class="zh">秋津</span></span>
+            <p class="msg-line"><span class="ja">「今日の急行、一両目、混んでるよ。三両目にしよう」</span><span class="zh">“今天快车的一号车厢很挤哦。去三号车厢吧。”</span></p>
+            <button class="voice" type="button" data-src="assets/voice/akitsu.mp3"><span class="ja">声を聞く</span><span class="zh">听声音</span></button>
+          </div>
+        </div>
+
+        <div class="cv-panel" role="tabpanel" id="cp-hinata" aria-labelledby="tab-hinata" hidden>
+          <span class="role"><span class="ja">二年・若鉄</span><span class="zh">高二・若铁</span></span>
+          <img class="cv-sd" src="assets/img/sd_hinata.webp" height="560" loading="lazy" alt="">
+          <h3 class="cv-h"><span class="ja">雲雀 ひなた</span><span class="zh">云雀 日向</span></h3>
+          <p class="memo"><span class="ja">走る。声が大きい。写真は、いつも斜め。購買のメロンパンは、二個とも買う。一年のときは部室に一度も来なかったのに、今は来る。理由は、言わない。</span><span class="zh">爱跑。嗓门大。拍的照片总是歪的。小卖部的菠萝包，两个都要买。高一时一次也没来过活动室，现在却会来。理由，她不说。</span></p>
+          <div class="outfits" role="group"><span class="lbl"><span class="ja">衣装</span><span class="zh">服装</span></span><button type="button" data-who="hinata" data-fit="a" aria-pressed="true"><span class="ja">私服</span><span class="zh">便服</span></button><button type="button" data-who="hinata" data-fit="b" aria-pressed="false"><span class="ja">浴衣</span><span class="zh">浴衣</span></button></div>
+          <div class="msg">
+            <span class="msg-name"><span class="ja">ひなた</span><span class="zh">日向</span></span>
+            <p class="msg-line"><span class="ja">「栞！　購買のメロンパン、最後の二個！」</span><span class="zh">“栞！小卖部的菠萝包，最后两个！”</span></p>
+            <button class="voice" type="button" data-src="assets/voice/hinata.mp3"><span class="ja">声を聞く</span><span class="zh">听声音</span></button>
+          </div>
+        </div>
+
+        <div class="cv-panel" role="tabpanel" id="cp-kotoha" aria-labelledby="tab-kotoha" hidden>
+          <span class="role"><span class="ja">一年・若鉄</span><span class="zh">高一・若铁</span></span>
+          <img class="cv-sd" src="assets/img/sd_kotoha.webp" height="560" loading="lazy" alt="">
+          <h3 class="cv-h"><span class="ja">八坂 琴葉</span><span class="zh">八坂 琴叶</span></h3>
+          <p class="memo"><span class="ja">幼なじみ。いつも半歩前に立って、首をかしげて笑う。学校は、僕の行くところに決めたらしい。言ったことは、やる。</span><span class="zh">青梅竹马。总是站在半步之前，歪着头笑。上哪所学校，好像是照着我选的。说过的事，一定会做。</span></p>
+          <div class="outfits" role="group"><span class="lbl"><span class="ja">衣装</span><span class="zh">服装</span></span><button type="button" data-who="kotoha" data-fit="a" aria-pressed="true"><span class="ja">私服</span><span class="zh">便服</span></button><button type="button" data-who="kotoha" data-fit="b" aria-pressed="false"><span class="ja">浴衣</span><span class="zh">浴衣</span></button></div>
+          <div class="msg">
+            <span class="msg-name"><span class="ja">琴葉</span><span class="zh">琴叶</span></span>
+            <p class="msg-line"><span class="ja">「清瀬先輩。今日も、部室ですよね」</span><span class="zh">“清濑学长。今天也去社团活动室吧？”</span></p>
+            <button class="voice" type="button" data-src="assets/voice/kotoha.mp3"><span class="ja">声を聞く</span><span class="zh">听声音</span></button>
+          </div>
+        </div>
+
+        <div class="cv-panel" role="tabpanel" id="cp-takano" aria-labelledby="tab-takano" hidden>
+          <span class="role"><span class="ja">三年・生徒会／弓道部</span><span class="zh">高三・学生会／弓道部</span></span>
+          <img class="cv-sd" src="assets/img/sd_takano.webp" height="560" loading="lazy" alt="">
+          <h3 class="cv-h"><span class="ja">高野 奏海</span><span class="zh">高野 奏海</span></h3>
+          <p class="memo"><span class="ja">三年。生徒会で、弓道部で、若鉄の部員ではない。だから部室でも座らない。合宿には、監督として来た。語尾は「のだ」。</span><span class="zh">高三。学生会，弓道部，不是若铁的社员，所以在活动室里也不坐下。合宿是以监督的身份来的。句尾总带着“的说”。</span></p>
+          <div class="outfits" role="group"><span class="lbl"><span class="ja">衣装</span><span class="zh">服装</span></span><button type="button" data-who="takano" data-fit="a" aria-pressed="true"><span class="ja">私服</span><span class="zh">便服</span></button><button type="button" data-who="takano" data-fit="b" aria-pressed="false"><span class="ja">浴衣</span><span class="zh">浴衣</span></button></div>
+          <div class="msg">
+            <span class="msg-name"><span class="ja">高野</span><span class="zh">高野</span></span>
+            <p class="msg-line"><span class="ja">「……今日の五時までなのだ。待ってるのだ」</span><span class="zh">“……截止到今天五点的说。我等着的说。”</span></p>
+            <button class="voice" type="button" data-src="assets/voice/takano.mp3"><span class="ja">声を聞く</span><span class="zh">听声音</span></button>
+          </div>
+        </div>
+
+        <div class="cv-panel" role="tabpanel" id="cp-ayano" aria-labelledby="tab-ayano" hidden>
+          <span class="role"><span class="ja">花瀬の少女</span><span class="zh">花濑的少女</span></span>
+          <img class="cv-sd" src="assets/img/sd_ayano.webp" height="560" loading="lazy" alt="">
+          <h3 class="cv-h"><span class="ja">綾乃</span><span class="zh">绫乃</span></h3>
+          <p class="memo"><span class="ja">花瀬で会った、着物の少女。苗字は言わない。指を折って数える。つぶあんが好きらしい。</span><span class="zh">在花濑遇见的，穿和服的少女。不肯说自己的姓。数数时会扳手指。好像喜欢红豆粒馅。</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="subs">
+      <h3><span class="ja">若鉄の部長と、花瀬の人たち</span><span class="zh">若铁的社长，和花濑的人们</span></h3>
+      <div class="sub"><img src="assets/img/sub_shiina.webp" width="480" height="480" loading="lazy" alt="">
+        <h4><span class="ja">椎名 智</span><span class="zh">椎名 智</span></h4>
+        <p class="who"><span class="ja">三年・若鉄の部長</span><span class="zh">高三・若铁的社长</span></p>
+        <p class="quote"><span class="ja">「分からない。分からないから、書いておく」</span><span class="zh">“不知道。正因为不知道，才要写下来。”</span></p></div>
+      <div class="sub"><img src="assets/img/sub_kaede.webp" width="480" height="480" loading="lazy" alt="">
+        <h4><span class="ja">葉月 楓</span><span class="zh">叶月 枫</span></h4>
+        <p class="who"><span class="ja">饅頭屋の娘・秋津のいちばん古い友だち</span><span class="zh">馒头店的女儿・秋津最老的朋友</span></p>
+        <p class="quote"><span class="ja">「毎日来てね！」</span><span class="zh">“每天都要来哦！”</span></p></div>
+      <div class="sub"><img src="assets/img/sub_riku.webp" width="480" height="480" loading="lazy" alt="">
+        <h4><span class="ja">佐々木 陸</span><span class="zh">佐佐木 陆</span></h4>
+        <p class="who"><span class="ja">川下りの案内</span><span class="zh">漂流的向导</span></p>
+        <p class="quote"><span class="ja">「……天気予報は、川を見てない」</span><span class="zh">“……天气预报，可不看河。”</span></p></div>
+      <div class="sub"><img src="assets/img/sub_yuzuki.webp" width="480" height="480" loading="lazy" alt="">
+        <h4><span class="ja">柚木 まこと</span><span class="zh">柚木 真琴</span></h4>
+        <p class="who"><span class="ja">観光協会・町の動画を撮っている</span><span class="zh">观光协会・一直在拍小镇的视频</span></p>
+        <p class="quote"><span class="ja">「いいね、それ使おう」</span><span class="zh">“不错，这个可以用。”</span></p></div>
+      <div class="sub"><img src="assets/img/sub_momose.webp" width="480" height="480" loading="lazy" alt="">
+        <h4><span class="ja">百瀬 喜咲</span><span class="zh">百濑 喜咲</span></h4>
+        <p class="who"><span class="ja">川沿いの古本喫茶</span><span class="zh">河边的旧书咖啡店</span></p>
+        <p class="quote"><span class="ja">「知ってるわ。いい役は、降りなくていいのよ」</span><span class="zh">“我知道呀。好角色，是不用下台的。”</span></p></div>
+      <div class="sub"><img src="assets/img/sub_hozumi.webp" width="480" height="480" loading="lazy" alt="">
+        <h4><span class="ja">穂積 ものか</span><span class="zh">穗积 物香</span></h4>
+        <p class="who"><span class="ja">秋津屋の若い仲居・花鉄が好き</span><span class="zh">秋津屋年轻的女侍・喜欢花铁</span></p>
+        <p class="quote"><span class="ja">「だから、私も、旗を立てる側になりたくて」</span><span class="zh">“所以，我也想成为举旗的那一边。”</span></p></div>
+    </div>
+    <p class="note"><span class="ja">※ 声は合成音声です。画面と内容は開発中のものです。</span><span class="zh">※ 语音为合成语音。画面与内容均为开发中版本。</span></p>
+  </div>
+</section>
+</div>
+
+<div class="view" id="view-movie" hidden>
+<section class="sec" id="pv">
+  <div class="wrap">
+    <h2 class="pt"><span class="pt-en">MOVIE</span><span class="pt-ja"><span class="ja">ムービー</span><span class="zh">影像</span></span></h2>
+    <div class="pv-frame ja">
+      <video controls playsinline preload="none" poster="assets/video/poster_ja.jpg" src="assets/video/pv_ja.mp4"></video>
+    </div>
+    <div class="pv-frame zh">
+      <video controls playsinline preload="none" poster="assets/video/poster_zh.jpg" src="assets/video/pv_zh.mp4"></video>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="view" id="view-cg" hidden>
+<section class="sec">
+  <div class="wrap">
+    <h2 class="pt"><span class="pt-en">GALLERY</span><span class="pt-ja"><span class="ja">ギャラリー</span><span class="zh">画廊</span></span></h2>
+    <ul class="cg-grid">
+      <li><button type="button" data-full="assets/img/cg03.webp"><img src="assets/img/cg03_s.webp" width="640" height="360" loading="lazy" alt=""></button></li>
+      <li><button type="button" data-full="assets/img/cg04.webp"><img src="assets/img/cg04_s.webp" width="640" height="360" loading="lazy" alt=""></button></li>
+      <li><button type="button" data-full="assets/img/cg11.webp"><img src="assets/img/cg11_s.webp" width="640" height="360" loading="lazy" alt=""></button></li>
+      <li><button type="button" data-full="assets/img/cg13.webp"><img src="assets/img/cg13_s.webp" width="640" height="360" loading="lazy" alt=""></button></li>
+      <li><button type="button" data-full="assets/img/cg14.webp"><img src="assets/img/cg14_s.webp" width="640" height="360" loading="lazy" alt=""></button></li>
+      <li><button type="button" data-full="assets/img/cg18.webp"><img src="assets/img/cg18_s.webp" width="640" height="360" loading="lazy" alt=""></button></li>
+    </ul>
+    <p class="note"><span class="ja">※ 絵を押すと大きく見られます。開発中のもので、製品版では変わることがあります。</span><span class="zh">※ 点击图片可以放大。均为开发中画面，正式版可能会有变动。</span></p>
+  </div>
+</section>
+</div>
+
+<div class="view" id="view-special" hidden>
+<section class="sec">
+  <div class="wrap">
+    <h2 class="pt"><span class="pt-en">SPECIAL</span><span class="pt-ja"><span class="ja">特典</span><span class="zh">特典</span></span></h2>
+    <div class="plain with-sd">
+      <img src="assets/img/sd_hozumi.webp" height="560" loading="lazy" alt="">
+      <p><span class="ja">特典は、ただいま準備中です。</span><span class="zh">特典正在准备中。</span></p>
+      <p><span class="ja">内容が決まりしだい、このページでお知らせします。</span><span class="zh">内容确定后，会在本页面公布。</span></p>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="view" id="view-product" hidden>
+<section class="sec">
+  <div class="wrap">
+    <h2 class="pt"><span class="pt-en">SPEC</span><span class="pt-ja"><span class="ja">製品情報</span><span class="zh">产品信息</span></span></h2>
+    <dl class="spec">
+      <div><dt><span class="ja">タイトル</span><span class="zh">标题</span></dt><dd><span class="ja">ホーム越しの刹那　わすれな花瀬</span><span class="zh">月台彼端的一瞬　勿忘花濑</span></dd></div>
+      <div><dt><span class="ja">ジャンル</span><span class="zh">类型</span></dt><dd><span class="ja">青春と鉄道の恋愛群像劇（ADV）</span><span class="zh">青春与铁道的恋爱群像剧（ADV）</span></dd></div>
+      <div><dt><span class="ja">対象</span><span class="zh">对象</span></dt><dd><span class="ja">一般向け</span><span class="zh">一般向</span></dd></div>
+      <div><dt><span class="ja">発売日</span><span class="zh">发售日</span></dt><dd><span class="ja">2027年 初春 予定</span><span class="zh">预定 2027年 初春</span></dd></div>
+      <div><dt><span class="ja">価格</span><span class="zh">价格</span></dt><dd><span class="ja">未定</span><span class="zh">未定</span></dd></div>
+      <div><dt><span class="ja">販売</span><span class="zh">销售平台</span></dt><dd><span class="ja">未定（決まりしだいお知らせします）</span><span class="zh">未定（确定后公布）</span></dd></div>
+      <div><dt><span class="ja">対応機種</span><span class="zh">对应平台</span></dt><dd><span class="ja">Windows／Mac（予定）</span><span class="zh">Windows／Mac（预定）</span></dd></div>
+      <div><dt><span class="ja">言語</span><span class="zh">语言</span></dt><dd><span class="ja">日本語／簡体字中国語（声は日本語）</span><span class="zh">日语／简体中文（语音为日语）</span></dd></div>
+      <div><dt><span class="ja">声</span><span class="zh">语音</span></dt><dd><span class="ja">あり（合成音声）</span><span class="zh">有（合成语音）</span></dd></div>
+      <div><dt><span class="ja">主題歌</span><span class="zh">主题曲</span></dt><dd>OP「発車のベルが鳴るまえに」／ED「次は、自分で」</dd></div>
+      <div><dt><span class="ja">原作</span><span class="zh">原作</span></dt><dd>内嶋つまる／若宮高校鉄旅同好会／STAR ARINA</dd></div>
+      <div><dt><span class="ja">ゲーム製作</span><span class="zh">游戏制作</span></dt><dd>JHGame</dd></div>
+      <div><dt><span class="ja">プロデューサー</span><span class="zh">制作人</span></dt><dd>内嶋つまる</dd></div>
+    </dl>
+    <p class="note"><span class="ja">※ 内容は予定で、変わることがあります。</span><span class="zh">※ 以上内容为预定，可能会有变动。</span></p>
+  </div>
+</section>
+</div>
+
+<dialog class="lb" id="lb"><img id="lb-img" src="" alt=""><button type="button" id="lb-close"><span class="ja">閉じる</span><span class="zh">关闭</span></button></dialog>
+
+<footer id="end">
+  <div class="wrap">
+    <div class="logos">
+      <img src="assets/img/logo_series_ink.png" width="1400" height="573" loading="lazy" alt="ホーム越しの刹那">
+      <img class="t" src="assets/img/logo_title_ink.png" width="1400" height="247" loading="lazy" alt="わすれな花瀬">
+    </div>
+    <p><span class="ja">この作品はフィクションです。実在の場所・人物・団体とは関係ありません。登場人物は全員18歳以上です。</span><span class="zh">本作品纯属虚构，与实际存在的地点、人物、团体无关。登场人物均已满18岁。</span></p>
+    <p class="copy">© 2026 内嶋つまる/若宮高校鉄旅同好会/STAR ARINA/JiemHaeGroup/JHGame</p>
+  </div>
+</footer>
+
+<!-- 見本のあいだだけ。公開の前に、この箱ごと外す -->
+<script>
+(function(){
+  var root=document.documentElement;
+  var KEY="hanase-site-lang";
+
+  // 「｜」で区切った文を、行ごとの箱に入れる
+  function fill(el,text){
+    el.textContent="";
+    if(!text){return;}
+    text.split("｜").forEach(function(part){
+      var s=document.createElement("span");s.className="ph";s.textContent=part;el.appendChild(s);
+    });
+  }
+
+  // 声
+  var cur=null,curBtn=null;
+  function stopVoice(){
+    if(cur){try{cur.pause();}catch(e){}}
+    if(curBtn){curBtn.removeAttribute("data-on");}
+    cur=null;curBtn=null;
+  }
+  document.querySelectorAll(".voice").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(curBtn===b){stopVoice();return;}
+      stopVoice();
+      var a=new Audio(b.dataset.src);
+      cur=a;curBtn=b;b.setAttribute("data-on","1");
+      a.addEventListener("ended",function(){if(cur===a)stopVoice();});
+      a.addEventListener("error",function(){if(cur===a)stopVoice();});
+      var p=a.play();
+      if(p&&p.catch){p.catch(function(){if(cur===a)stopVoice();});}
+    });
+  });
+
+  // 言語
+  function setLang(l,save){
+    root.lang=l;
+    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===l?"true":"false");});
+    document.title=(l==="ja")?"ホーム越しの刹那　わすれな花瀬｜公式サイト":"月台彼端的一瞬　勿忘花濑｜官方网站";
+    document.querySelectorAll("video").forEach(function(v){try{v.pause();}catch(e){}});
+    stopVoice();
+    if(save){try{localStorage.setItem(KEY,l);}catch(e){}}
+  }
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.addEventListener("click",function(){setLang(b.dataset.lang,true);});
+  });
+  var first=null;
+  try{first=localStorage.getItem(KEY);}catch(e){}
+  if(first!=="ja"&&first!=="zh-Hans"){
+    first=/^zh\b/i.test(navigator.language||"")?"zh-Hans":"ja";
+  }
+  setLang(first,false);
+
+  // 人物：場面（背景）と立ち絵と衣装
+  var SCENE={
+    akitsu:{a:"bg12",b:"bg26m",c:"bg01"},
+    hinata:{a:"bg19",b:"bg10m"},
+    kotoha:{a:"bg10",b:"bg26m"},
+    takano:{a:"bg26",b:"bg10m"},
+    ayano:{a:"bg13"}
+  };
+  var fit={},who="akitsu";
+  var fig=document.getElementById("cv-img"),bg=document.getElementById("cv-bg");
+  function draw(){
+    var f=fit[who]||"a";
+    var src="assets/img/ch_"+who+"_"+f+".webp";
+    bg.src="assets/img/"+SCENE[who][f]+".webp";
+    fig.classList.add("is-out");
+    var im=new Image();
+    im.onload=im.onerror=function(){
+      fig.src=src;
+      requestAnimationFrame(function(){requestAnimationFrame(function(){fig.classList.remove("is-out");});});
+    };
+    im.src=src;
+  }
+  function show(w){
+    who=w;
+    document.querySelectorAll(".cv-tabs button").forEach(function(b){
+      var on=b.dataset.who===w;
+      b.setAttribute("aria-selected",on?"true":"false");
+      if(on){
+        fill(document.getElementById("cv-q-ja"),b.dataset.qja);
+        fill(document.getElementById("cv-q-zh"),b.dataset.qzh);
+      }
+    });
+    document.querySelectorAll(".cv-panel").forEach(function(p){p.hidden=(p.id!=="cp-"+w);});
+    stopVoice();
+    draw();
+  }
+  document.querySelectorAll(".cv-tabs button").forEach(function(b){
+    b.addEventListener("click",function(){show(b.dataset.who);});
+  });
+  document.querySelectorAll(".outfits button").forEach(function(b){
+    b.addEventListener("click",function(){
+      fit[b.dataset.who]=b.dataset.fit;
+      b.parentNode.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+      draw();
+    });
+  });
+
+  // ページの切り替え（トップ／CG／特典／製品情報）
+  var VIEWS=["story","chara","movie","cg","special","product"];
+  var coverEl=document.getElementById("cover"),menuEl=document.getElementById("menu"),menuBtn=document.getElementById("menu-open");
+  function setMenu(open){menuEl.hidden=!open;menuBtn.setAttribute("aria-expanded",open?"true":"false");}
+  menuBtn.addEventListener("click",function(){setMenu(true);});
+  document.getElementById("menu-close").addEventListener("click",function(){setMenu(false);});
+  menuEl.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){setMenu(false);});});
+  document.querySelectorAll(".lineup a").forEach(function(a){a.addEventListener("click",function(){show(a.dataset.pick);});});
+  var curView="top",barEl=document.querySelector(".bar");
+  function paintBar(){barEl.classList.toggle("solid",curView!=="top"||window.scrollY>40);}
+  window.addEventListener("scroll",paintBar,{passive:true});
+  function route(scroll){
+    var id=(location.hash||"").slice(1);
+    var v=VIEWS.indexOf(id)>=0?id:"top";
+    document.querySelectorAll(".view").forEach(function(el){el.hidden=(el.id!=="view-"+v);});
+    coverEl.hidden=(v!=="top");
+    var mark=(v==="top"&&id==="news")?"news":v;
+    document.querySelectorAll(".gnav a, .menu nav a").forEach(function(a){
+      if(a.dataset.view===mark){a.setAttribute("aria-current","page");}else{a.removeAttribute("aria-current");}
+    });
+    document.querySelectorAll("video").forEach(function(x){try{x.pause();}catch(e){}});
+    stopVoice();
+    curView=v;paintBar();
+    if(!scroll){return;}
+    var t=(v==="top"&&id&&id!=="top")?document.getElementById(id):null;
+    if(t){t.scrollIntoView();}else{window.scrollTo({top:0,left:0,behavior:"instant"});}
+  }
+  window.addEventListener("hashchange",function(){route(true);});
+  route(false);
+
+  // CGを大きく見る
+  var lb=document.getElementById("lb"),lbImg=document.getElementById("lb-img");
+  document.querySelectorAll(".cg-grid button").forEach(function(b){
+    b.addEventListener("click",function(){
+      lbImg.src=b.dataset.full;
+      if(lb.showModal){lb.showModal();}else{lb.setAttribute("open","");}
+    });
+  });
+  function closeLb(){if(lb.close){lb.close();}else{lb.removeAttribute("open");}}
+  document.getElementById("lb-close").addEventListener("click",closeLb);
+  lb.addEventListener("click",function(e){if(e.target===lb){closeLb();}});
+
+})();
+</script>
+</body>
+</html>
