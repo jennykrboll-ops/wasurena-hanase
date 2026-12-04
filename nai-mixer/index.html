@@ -71,6 +71,9 @@ label{font-size:12px;color:var(--sub);display:block;margin:0 0 3px;font-weight:7
 .shot{text-align:left;font-size:14px;font-weight:500;white-space:normal;background:var(--card);display:flex;gap:8px;align-items:baseline}
 .shot.on{background:var(--acc-soft);border-color:var(--acc);color:var(--acc);font-weight:700}
 .shot.done::after{content:"✓";margin-left:auto;color:var(--acc);font-weight:700}
+#aiList{margin-top:10px;border:1px solid var(--acc);border-radius:10px;padding:10px;background:var(--acc-soft);font-size:13px}
+#aiList b{display:block;margin:6px 0 2px}#aiList b:first-child{margin-top:0}
+#aiList div{padding:3px 0;border-top:1px solid var(--line);word-break:break-word}#aiList small{color:var(--sub);font-family:var(--mono);font-size:11.5px;display:block}
 .tidy .chip,.tidy .shot{border-style:dashed;border-color:var(--err);color:var(--err);background:var(--card)}
 .tidy .chip::after,.tidy .shot::after{content:"×";margin-left:8px;font-weight:700;color:var(--err)}
 .tidy .armed{background:var(--err);color:#fff;border-style:solid}.tidy .armed::after{color:#fff;content:"消す？"}
@@ -122,6 +125,19 @@ dialog::backdrop{background:rgba(8,12,20,.55)}
     <div class="note" id="tidyNote" hidden>整理中：消したい部品やショットを押すと「消す？」になり、もう一度押すと消えます。終わったら「整理を終える」を押してください。</div>
     <div class="note">倉庫はこのスマホの中に保存されます。「追加」で取り込むと、今の倉庫に重なっていきます（上書きはしません）。</div>
   </div>
+  <details class="card" id="aiCard">
+    <summary><h2>AIに頼んで足す</h2><span class="sum" id="aiSum"></span></summary>
+    <div class="body">
+      <label for="aiReq">足したいものを日本語で書く</label>
+      <textarea id="aiReq" style="min-height:84px;font:15px/1.6 var(--font)" placeholder="例：ひなたの夏私服を3種類と、足湯で笑っているショットを2つ足して"></textarea>
+      <div class="row" style="margin-top:8px"><button id="aiGo">AIに書いてもらう</button><button id="aiSet">AIの設定</button></div>
+      <div class="note">AIが書くのは倉庫に足す部品とショットだけです。中身を確かめてから倉庫に入れます。画像の生成は始まりません。</div>
+      <div id="aiOut" hidden>
+        <div id="aiList"></div>
+        <div class="row" style="margin-top:8px"><button id="aiTake">倉庫に重ねる</button><button id="aiDrop">捨てる</button></div>
+      </div>
+    </div>
+  </details>
   <div class="card" id="shotCard" hidden>
     <h2>ショット</h2>
     <div class="shots" id="shots"></div>
@@ -226,6 +242,25 @@ dialog::backdrop{background:rgba(8,12,20,.55)}
     <button id="tokDel">削除</button><button id="tokCancel">やめる</button><button id="tokSave">保存</button></div>
 </dialog>
 
+<dialog id="adlg">
+  <h2>AIの設定</h2>
+  <label for="aiProv">使うAI</label>
+  <select id="aiProv">
+    <option value="anthropic">Claude（Anthropic）</option>
+    <option value="openai">ChatGPT（OpenAI）</option>
+    <option value="gemini">Gemini（Google）</option>
+    <option value="custom">その他（OpenAI互換の窓口）</option>
+  </select>
+  <div id="aiBaseBox" hidden><label for="aiBase" style="margin-top:10px">窓口のURL（https://… /v1 まで）</label><input id="aiBase" type="url" autocomplete="off" autocapitalize="off" placeholder="https://example.com/v1"></div>
+  <label for="aiKey" style="margin-top:10px">APIキー</label>
+  <input id="aiKey" type="password" autocomplete="off" placeholder="そのAIの開発者向けページで発行したキー">
+  <label for="aiModel" style="margin-top:10px">モデル名</label>
+  <input id="aiModel" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <p class="note">キーはこのスマホの中にだけ保存され、選んだAIの窓口にだけ送られます。利用料はそのAIの会社から、あなたに請求されます。NovelAIのトークンとは別のものです。</p>
+  <p id="aMsg" class="note"></p>
+  <div class="row" style="margin-top:10px;justify-content:flex-end"><button id="aiDel">キーを削除</button><button id="aiCancel">やめる</button><button id="aiSave">保存</button></div>
+</dialog>
+
 <dialog id="pdlg">
   <h2>倉庫に追加</h2>
   <label for="pTarget">取り込み先</label>
@@ -286,7 +321,9 @@ function mergePack(dst, src) {      // 上書きしない。新しい部品・�
   });
   (src.shots || []).forEach(sh => {
     const picks = {};
-    Object.keys(sh.picks || {}).forEach(k => { const m = rename[k]; if (!m) return; const v = sh.picks[k], f = l => m.labels[l] || l;
+    Object.keys(sh.picks || {}).forEach(k => { const m = rename[k], v = sh.picks[k];
+      if (!m) { if (dst.categories.some(c => c.id === k)) picks[k] = v; return; }      // 取り込む側にない棚（倉庫に元からある棚）はそのまま使う
+      const f = l => m.labels[l] || l;
       picks[m.id] = Array.isArray(v) ? v.map(f) : f(v); });
     const ns = Object.assign({}, sh, {picks}), key = o => JSON.stringify([o.picks, o.extra || '', o.seed == null ? '' : o.seed]);
     dst.shots = dst.shots || [];
@@ -388,6 +425,89 @@ function label() {
   if (linkLabel) return linkLabel;
   if (pack && shotIx >= 0) return pack.shots[shotIx].label || 'shot';
   const a = []; (pack ? pack.categories : []).forEach(c => a.push(...picks[c.id])); return a.slice(0, 3).join('-') || 'image';
+}
+
+/* ---------- AIに頼んで倉庫へ足す（LLMのAPI）。書くのは文章だけで、画像の生成はしない ---------- */
+const AI_DEFAULT = {anthropic: 'claude-sonnet-5-5', openai: 'gpt-6.2-sol', gemini: 'gemini-3.7-flash', custom: ''};
+const AI_NAME = {anthropic: 'Claude', openai: 'ChatGPT', gemini: 'Gemini', custom: 'その他'};
+const AI_SYSTEM = `あなたはNovelAI（アニメ絵の画像生成）用のプロンプト倉庫に、部品とショットを書き足す係です。
+利用者の要望を読み、倉庫に「追加する分だけ」を次のJSONで返してください。JSON以外の文字（説明、前置き、コードブロックの記号）は一切書かないこと。
+
+{"categories":[{"id":"棚のID","name":"棚の名前","multi":false,"items":[{"label":"短い日本語の名前","text":"英語のタグをカンマ区切り"}]}],
+ "shots":[{"label":"ショットの名前","picks":{"棚のID":"部品のlabel"},"extra":"追加タグ（任意）"}]}
+
+決まり：
+- text は Danbooru 式の英語タグをカンマ区切りで書く。文章にしない。日本語を入れない。
+- 既存の棚に足すときは、その棚の id をそのまま使う。新しい棚は、既存のどれにも当てはまらないときだけ作る。
+- すでに倉庫にある label と同じ名前の部品は作らない。
+- as_character が true の棚はキャラの外見用。text は "girl, " か "boy, " で始め、髪・瞳など変わらない特徴だけを書く。既存キャラの外見は書き換えない。
+- shots の picks には、既存の部品か、今回足す部品の label を一字一句同じに書く。multi が true の棚は配列で書く。
+- 頼まれていない棚や部品を勝手に増やさない。数の指定があれば守る。
+- 部品もショットも足すものがなければ {"categories":[],"shots":[]} を返す。`;
+let aiCfg = ls.get('nai_llm', null) || {provider: 'anthropic', key: '', model: '', base: ''}, aiBusy = false, aiDraft = null;
+function aiSums() { $('aiSum').textContent = aiCfg.key ? AI_NAME[aiCfg.provider] + '・' + (aiCfg.model || AI_DEFAULT[aiCfg.provider]) : 'AI未設定'; }
+function aiDialogSync() { const p = $('aiProv').value; $('aiBaseBox').hidden = p !== 'custom'; $('aiModel').placeholder = AI_DEFAULT[p] || 'モデル名を入れる'; }
+async function aiCall(system, user) {
+  const c = aiCfg, model = c.model || AI_DEFAULT[c.provider]; let url, headers, body, pick;
+  if (!model) throw new Error('AIの設定でモデル名を入れてください。');
+  if (c.provider === 'anthropic') { url = 'https://api.anthropic.com/v1/messages';
+    headers = {'x-api-key': c.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true', 'content-type': 'application/json'};
+    body = {model, max_tokens: 8000, system, messages: [{role: 'user', content: user}]};
+    pick = j => (j.content || []).filter(b => b.type === 'text').map(b => b.text).join(''); }
+  else if (c.provider === 'gemini') { url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
+    headers = {'x-goog-api-key': c.key, 'content-type': 'application/json'};
+    body = {systemInstruction: {parts: [{text: system}]}, contents: [{role: 'user', parts: [{text: user}]}], generationConfig: {responseMimeType: 'application/json'}};
+    pick = j => (((j.candidates || [])[0] || {}).content || {parts: []}).parts.map(p => p.text || '').join(''); }
+  else { const base = c.provider === 'openai' ? 'https://api.openai.com/v1' : String(c.base || '').replace(/\/+$/, '');
+    if (!/^https:\/\//.test(base)) throw new Error('AIの設定で、窓口のURLを https:// から入れてください。');
+    url = base + '/chat/completions'; headers = {Authorization: 'Bearer ' + c.key, 'content-type': 'application/json'};
+    body = {model, messages: [{role: 'system', content: system}, {role: 'user', content: user}]};
+    pick = j => ((((j.choices || [])[0] || {}).message || {}).content) || ''; }
+  let r; try { r = await fetch(url, {method: 'POST', headers, body: JSON.stringify(body)}); }
+  catch (e) { throw new Error('AIの窓口に届きませんでした（電波、またはこのAIがブラウザからの利用を受け付けていない可能性）。'); }
+  let j = null; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) { const m = j && j.error ? (j.error.message || JSON.stringify(j.error)) : ''; 
+    throw new Error('AIの応答 HTTP ' + r.status + ' ' + ({401: 'キーが無効です', 403: 'このキーでは使えません', 404: 'モデル名が違う可能性があります', 429: '利用上限か混雑です'}[r.status] || '') + ' ' + String(m).slice(0, 200)); }
+  const text = pick(j || {}); if (!text.trim()) throw new Error('AIから中身のない返事が来ました。もう一度試してください。'); return text;
+}
+function aiParse(text) {
+  const a = text.indexOf('{'), b = text.lastIndexOf('}'); if (a < 0 || b <= a) throw new Error('AIの返事を読み取れませんでした。');
+  let o; try { o = JSON.parse(text.slice(a, b + 1)); } catch (e) { throw new Error('AIの返事が途中で崩れていました。もう一度試してください。'); }
+  const out = {categories: [], shots: []}, S = v => typeof v === 'string' ? v.trim() : '';
+  (Array.isArray(o.categories) ? o.categories : []).forEach(c => { if (!c || !Array.isArray(c.items)) return;
+    const items = c.items.map(it => ({label: S(it && it.label).slice(0, 40), text: S(it && it.text)})).filter(it => it.label && it.text);
+    const id = S(c.id) || S(c.name); if (!id || !items.length) return;
+    const n = {id, name: S(c.name) || id, multi: !!c.multi, items}; if (c.as_character) n.as_character = true; out.categories.push(n); });
+  (Array.isArray(o.shots) ? o.shots : []).forEach(s => { if (!s || typeof s.picks !== 'object' || !s.picks) return; const label = S(s.label).slice(0, 60); if (!label) return;
+    const picks = {}; Object.keys(s.picks).forEach(k => { const v = s.picks[k]; if (typeof v === 'string') picks[k] = v; else if (Array.isArray(v)) picks[k] = v.filter(x => typeof x === 'string'); });
+    const n = {label, picks}; if (S(s.extra)) n.extra = S(s.extra); out.shots.push(n); });
+  if (!out.categories.length && !out.shots.length) throw new Error('AIは、足すものがないと答えました。要望をもう少し具体的に書いてみてください。');
+  return out;
+}
+function aiPreview() {
+  const box = $('aiList'); box.replaceChildren(); $('aiOut').hidden = !aiDraft; if (!aiDraft) return;
+  aiDraft.categories.forEach(c => { const known = pack.categories.find(x => x.id === c.id || (x.name || x.id) === c.name);
+    box.append(el('b', {}, (known ? '棚「' + (known.name || known.id) + '」に足す' : '新しい棚「' + c.name + '」')));
+    c.items.forEach(it => { const d = el('div', {}, it.label); d.append(el('small', {}, it.text)); box.append(d); }); });
+  if (aiDraft.shots.length) { box.append(el('b', {}, 'ショット'));
+    aiDraft.shots.forEach(s => { const d = el('div', {}, s.label); d.append(el('small', {}, Object.keys(s.picks).map(k => [].concat(s.picks[k]).join('＋')).filter(Boolean).join(' / ') + (s.extra ? ' / ' + s.extra : ''))); box.append(d); }); }
+}
+async function aiAsk() {
+  if (aiBusy) return; const want = $('aiReq').value.trim();
+  if (NATIVE) { msg('この版のアプリでは、AIに頼む機能にまだ対応していません。', 'err'); return; }
+  if (!pack) { msg('先に倉庫を選んでください。', 'err'); return; }
+  if (!aiCfg.key) { msg('先に「AIの設定」でAPIキーを入れてください。', 'err'); return; }
+  if (!want) { msg('足したいものを書いてください。', 'err'); return; }
+  aiBusy = true; $('aiGo').disabled = true; $('aiGo').textContent = 'AIが書いています…'; msg('AIに頼んでいます。10〜30秒ほどかかります。');
+  try {
+    const now = {名前: $('pack').value, 先頭に付くタグ: pack.prefix || '', 末尾に付くタグ: pack.suffix || '',
+      棚: pack.categories.map(c => ({id: c.id, name: c.name || c.id, multi: !!c.multi, as_character: !!c.as_character,
+        items: c.items.slice(0, 80).map(it => c.as_character ? {label: it.label, text: it.text} : it.label)})),
+      既存のショット名: (pack.shots || []).slice(0, 60).map(s => s.label)};
+    aiDraft = aiParse(await aiCall(AI_SYSTEM, '【今の倉庫】\n' + JSON.stringify(now) + '\n\n【要望】\n' + want));
+    aiPreview(); msg('AIの案ができました。中身を確かめて、よければ「倉庫に重ねる」を押してください。'); $('aiOut').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  } catch (e) { msg(e.message, 'err'); }
+  aiBusy = false; $('aiGo').disabled = false; $('aiGo').textContent = 'AIに書いてもらう';
 }
 
 /* ---------- 設定まわり ---------- */
@@ -739,7 +859,22 @@ function takeInbox() {
 /* ---------- 画面の操作 ---------- */
 function setTidy(on) { tidy = on; armed = ''; $('tidy').textContent = on ? '整理を終える' : '部品を整理'; $('tidyNote').hidden = !on; if (pack) { renderShots(); renderCats(); } }
 $('tidy').onclick = () => setTidy(!tidy);
-$('pack').onchange = () => { setTidy(false); usePack(); };
+$('aiGo').onclick = aiAsk;
+$('aiDrop').onclick = () => { aiDraft = null; aiPreview(); msg('AIの案を捨てました。'); };
+$('aiTake').onclick = () => { if (!aiDraft || !pack) return; const name = $('pack').value, st = mergePack(pack, aiDraft);
+  if (!savePacks()) return; aiDraft = null; aiPreview(); picks = Object.assign({}, ...pack.categories.map(c => ({[c.id]: picks[c.id] || []}))); renderShots(); renderCats(); compose(); msg(mergeMsg(name, st)); };
+$('aiSet').onclick = () => { $('aiProv').value = aiCfg.provider; $('aiKey').value = ''; $('aiKey').placeholder = aiCfg.key ? '保存済み（変えるときだけ入力）' : 'そのAIの開発者向けページで発行したキー';
+  $('aiModel').value = aiCfg.model || ''; $('aiBase').value = aiCfg.base || ''; $('aMsg').textContent = ''; aiDialogSync(); $('adlg').showModal(); };
+$('aiProv').onchange = () => { $('aiModel').value = ''; aiDialogSync(); };
+$('aiCancel').onclick = () => $('adlg').close();
+$('aiSave').onclick = () => { const p = $('aiProv').value, k = $('aiKey').value.trim() || (p === aiCfg.provider ? aiCfg.key : ''), base = $('aiBase').value.trim();
+  if (!k) { $('aMsg').textContent = 'APIキーを入れてください。'; return; }
+  if (p === 'custom' && !/^https:\/\//.test(base)) { $('aMsg').textContent = '窓口のURLは https:// から入れてください。'; return; }
+  if (p === 'custom' && !$('aiModel').value.trim()) { $('aMsg').textContent = 'モデル名を入れてください。'; return; }
+  aiCfg = {provider: p, key: k, model: $('aiModel').value.trim(), base: p === 'custom' ? base : ''};
+  const ok = ls.set('nai_llm', aiCfg); $('aiKey').value = ''; $('adlg').close(); aiSums(); msg(ok ? 'AIの設定を保存しました。' : 'AIの設定を保存できませんでした。', ok ? '' : 'err'); };
+$('aiDel').onclick = () => { aiCfg = {provider: aiCfg.provider, key: '', model: aiCfg.model, base: aiCfg.base}; ls.set('nai_llm', aiCfg); $('adlg').close(); aiSums(); msg('AIのキーを削除しました。'); };
+$('pack').onchange = () => { setTidy(false); aiDraft = null; aiPreview(); usePack(); };
 $('prev').onclick = () => selectShot(Math.max(0, shotIx - 1));
 $('next').onclick = () => selectShot(Math.min((pack.shots || []).length - 1, shotIx + 1));
 $('extra').oninput = compose;
@@ -807,7 +942,7 @@ $('delPack').onclick = () => { const n = $('pack').value; if (!n) return;
 
 MODELS.forEach(m => $('model').append(el('option', {value: m}, m)));
 SAMPLERS.forEach(s => $('sampler').append(el('option', {value: s}, s)));
-showToken(); loadPacks(); modeUI(); histRender(); readLink();
+showToken(); loadPacks(); modeUI(); aiSums(); histRender(); readLink();
 </script>
 </body>
 </html>
