@@ -178,7 +178,7 @@ dialog::backdrop{background:rgba(8,12,20,.55)}
     </div>
   </details>
   <details class="card" id="imgCard">
-    <summary><h2>画像を使う機能</h2><span class="sum" id="imgSum"></span></summary>
+    <summary><h2>img2img・部分修正</h2><span class="sum" id="imgSum"></span></summary>
     <div class="body">
     <label for="mode">生成のしかた</label>
     <select id="mode">
@@ -205,8 +205,13 @@ dialog::backdrop{background:rgba(8,12,20,.55)}
         <div><label for="inpStr">描き直しの強さ（0.01〜1）</label><input id="inpStr" type="number" min="0.01" max="1" step="0.01" value="1" inputmode="decimal"></div>
       </div>
     </div>
-    <label style="margin-top:14px">精密参考（Precise Reference）</label>
-    <input id="refFile" type="file" accept="image/png,image/jpeg,image/webp" aria-label="参考画像を追加">
+    </div>
+  </details>
+  <details class="card" id="refCard">
+    <summary><h2>精密参考</h2><span class="sum" id="refSum"></span></summary>
+    <div class="body">
+    <label for="refFile">参考にする画像を追加（立ち絵など）</label>
+    <input id="refFile" type="file" accept="image/png,image/jpeg,image/webp">
     <div id="refs"></div>
     <div class="note" id="refNote">参考画像は最大4枚。有効な1枚につき5 Anlasを消費します（無料枠の対象外）。参考画像はこの画面を閉じると消えます。</div>
     </div>
@@ -516,7 +521,8 @@ function syncSize() { const v = $('w').value + 'x' + $('h').value;
 function sums() {
   $('setSum').textContent = $('model').value.replace('nai-diffusion-', 'V').replace('-full', ' Full').replace('-curated', ' Curated').replace('V4-5', 'V4.5') + '・' + $('w').value + '×' + $('h').value + '・' + $('steps').value + '歩';
   const m = $('mode').value, n = refs.filter(r => r.on).length;
-  $('imgSum').textContent = (m === 'i2i' ? '画像をもとに生成' : m === 'inp' ? '部分修正' : '使わない') + (n ? '・参考' + n + '枚' : '');
+  $('imgSum').textContent = m === 'i2i' ? '画像をもとに生成' : m === 'inp' ? '部分修正' : '使わない';
+  $('refSum').textContent = !refs.length ? '使わない' : m === 'inp' ? '部分修正中は送らない' : n ? n + '枚・+' + (n * 5) + ' Anlas' : '全部オフ';
 }
 function cost() {
   sums();
@@ -884,7 +890,7 @@ $('size').onchange = () => { const v = $('size').value; if (v !== 'custom') { co
 $('mode').onchange = modeUI;
 $('baseFile').onchange = async () => { const f = $('baseFile').files[0]; if (!f) return; try { await setBase(f); msg(''); } catch (e) { msg(e.message, 'err'); } };
 $('refFile').onchange = async () => { const f = $('refFile').files[0]; $('refFile').value = ''; if (!f || refs.length >= REF_MAX) return;
-  try { const img = await loadImage(f); refs.push({img, url: URL.createObjectURL(f), type: 'character&style', outfit: true, strength: 1, on: true}); renderRefs(); cost(); msg(''); }
+  try { const img = await loadImage(f); refs.push({img, url: URL.createObjectURL(f), type: 'character&style', outfit: true, strength: 1, on: true}); renderRefs(); cost(); msg('参考画像を追加しました。種類と強さを選べます。'); }
   catch (e) { msg(e.message, 'err'); } };
 $('mPaint').onclick = () => { erasing = false; $('mPaint').classList.add('on'); $('mErase').classList.remove('on'); };
 $('mErase').onclick = () => { erasing = true; $('mErase').classList.add('on'); $('mPaint').classList.remove('on'); };
