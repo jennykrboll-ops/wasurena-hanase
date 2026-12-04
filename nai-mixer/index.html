@@ -71,6 +71,11 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 
 <main>
 <section>
+  <div class="card" id="inbox" hidden style="border-color:var(--acc)">
+    <h2>リンクから届きました</h2>
+    <div id="inboxText" style="font-size:14px"></div>
+    <div class="row" style="margin-top:8px"><button id="inboxOk">入力する</button><button id="inboxNo">捨てる</button></div>
+  </div>
   <div class="card">
     <h2>プロンプトパック</h2>
     <div class="row"><select id="pack"></select><button id="addPack">追加</button><button id="delPack">削除</button></div>
@@ -127,8 +132,10 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     <div class="note">画像の長押しでも「写真に保存」できます。</div>
   </div>
   <div class="card">
-    <h2>履歴（このスマホ内・直近40枚）</h2>
+    <h2>履歴（このスマホ内・直近300枚）</h2>
+    <div class="note" id="histCount" style="margin:0 0 8px"></div>
     <div class="hist" id="hist"></div>
+    <button id="histMore" style="margin-top:8px;width:100%" hidden>さらに表示</button>
     <div class="note">履歴はブラウザの保存領域にあり、消えることがあります。残したい画像は必ず写真に保存してください。</div>
   </div>
 </section>
@@ -156,7 +163,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 const API = 'https://image.novelai.net';   // 送り先は固定。変更できる仕組みは置かない
 const MODELS = ['nai-diffusion-5-full','nai-diffusion-5-curated','nai-diffusion-4-5-full','nai-diffusion-4-5-curated'];
 const SAMPLERS = ['k_euler_ancestral','k_euler','k_dpmpp_2s_ancestral','k_dpmpp_2m_sde','k_dpmpp_2m','k_dpmpp_sde'];
-const MIN_INTERVAL = 3000, HIST_MAX = 40;
+const MIN_INTERVAL = 3000, HIST_MAX = 300, HIST_PAGE = 30;
 const SAMPLE = {"title":"サンプル（書式の見本）","settings":{"model":"nai-diffusion-5-full","width":832,"height":1216,"steps":28,"scale":5,"sampler":"k_euler_ancestral"},"prefix":"1girl, solo","suffix":"very aesthetic, masterpiece, no text","negative":"lowres, bad anatomy, bad hands, extra digits, jpeg artifacts, worst quality, blurry, watermark, signature","categories":[{"id":"character","name":"キャラ","multi":false,"items":[{"label":"金髪ロング","text":"blonde hair, very long hair, teal eyes, pale skin"},{"label":"黒髪ボブ","text":"black hair, bob cut, brown eyes"}]},{"id":"outfit","name":"衣装","multi":false,"items":[{"label":"振袖","text":"furisode, floral print kimono, obi, hair ornament"},{"label":"巫女","text":"miko, white kosode, red hakama"},{"label":"白ワンピース","text":"white dress, sundress, straw hat"}]},{"id":"scene","name":"場所・時間","multi":false,"items":[{"label":"神社の朝","text":"shrine, torii, stone path, morning light, winter"},{"label":"夏の海辺","text":"beach, ocean, blue sky, cumulonimbus cloud, summer"},{"label":"白背景","text":"white background, simple background"}]},{"id":"pose","name":"構図・表情","multi":true,"items":[{"label":"全身","text":"full body, standing"},{"label":"上半身","text":"upper body"},{"label":"微笑み","text":"smile, looking at viewer"},{"label":"振り向き","text":"looking back, from behind"}]}],"shots":[{"label":"01 神社・振袖・全身","picks":{"character":"金髪ロング","outfit":"振袖","scene":"神社の朝","pose":["全身","微笑み"]}},{"label":"02 神社・巫女・振り向き","picks":{"character":"金髪ロング","outfit":"巫女","scene":"神社の朝","pose":["上半身","振り向き"]}},{"label":"03 海辺・白ワンピース","picks":{"character":"金髪ロング","outfit":"白ワンピース","scene":"夏の海辺","pose":["全身","微笑み"]},"extra":"wind, floating hair"}]};
 
 const $ = id => document.getElementById(id);
@@ -239,7 +246,7 @@ function currentChars() {
   return out;
 }
 function compose() {
-  if (!pack) return;
+  if (!pack) return; linkLabel = '';
   const parts = [];
   if (pack.prefix) parts.push(pack.prefix);
   pack.categories.forEach(c => { if (c.as_character) return;
@@ -251,6 +258,7 @@ function compose() {
   $('charBox').textContent = ch.length ? 'キャラ欄: ' + ch.map((c, i) => '【' + (i + 1) + '】' + c.prompt).join('　') : '';
 }
 function label() {
+  if (linkLabel) return linkLabel;
   if (pack && shotIx >= 0) return pack.shots[shotIx].label || 'shot';
   const a = []; (pack ? pack.categories : []).forEach(c => a.push(...picks[c.id])); return a.slice(0, 3).join('-') || 'image';
 }
@@ -398,18 +406,69 @@ async function saveCurrent() {
 let dbp = null;
 function db() { return dbp || (dbp = new Promise((ok, ng) => { try { const q = indexedDB.open('nai_mixer', 1);
   q.onupgradeneeded = () => q.result.createObjectStore('hist', {keyPath: 'id'}); q.onsuccess = () => ok(q.result); q.onerror = () => ng(q.error); } catch (e) { ng(e); } })); }
-async function histAll() { try { const d = await db(); return await new Promise((ok, ng) => { const q = d.transaction('hist').objectStore('hist').getAll();
-  q.onsuccess = () => ok(q.result.sort((a, b) => b.id - a.id)); q.onerror = () => ng(q.error); }); } catch (e) { return []; } }
-async function histAdd(rec) { try { const d = await db(); const all = await histAll();
-  await new Promise((ok, ng) => { const tx = d.transaction('hist', 'readwrite'), st = tx.objectStore('hist'); st.put(rec);
-    all.slice(HIST_MAX - 1).forEach(o => st.delete(o.id)); tx.oncomplete = ok; tx.onerror = () => ng(tx.error); tx.onabort = () => ng(tx.error); });
-  return true; } catch (e) { return false; } }
-let histUrls = [];
-async function histRender() {
-  const all = await histAll(); histUrls.forEach(u => URL.revokeObjectURL(u)); histUrls = [];
-  $('hist').replaceChildren(...all.map(r => { const u = URL.createObjectURL(r.blob); histUrls.push(u);
+function idb(req) { return new Promise((ok, ng) => { req.onsuccess = () => ok(req.result); req.onerror = () => ng(req.error); }); }
+function txDone(tx) { return new Promise((ok, ng) => { tx.oncomplete = () => ok(); tx.onerror = () => ng(tx.error); tx.onabort = () => ng(tx.error); }); }
+async function histKeys() { try { const d = await db(); return await idb(d.transaction('hist').objectStore('hist').getAllKeys()); } catch (e) { return []; } }
+async function histAdd(rec) {
+  try {
+    const d = await db();
+    let tx = d.transaction('hist', 'readwrite'); tx.objectStore('hist').put(rec); await txDone(tx);
+    const keys = await histKeys();                       // 古い順。画像本体は読まず、番号だけ見る
+    if (keys.length > HIST_MAX) { tx = d.transaction('hist', 'readwrite'); const st = tx.objectStore('hist');
+      keys.slice(0, keys.length - HIST_MAX).forEach(k => st.delete(k)); await txDone(tx); }
+    return true;
+  } catch (e) { return false; }
+}
+async function histPage(beforeId, n) {                   // 新しい順に n 枚だけ読む
+  try { const d = await db();
+    return await new Promise((ok, ng) => { const out = [], range = beforeId == null ? null : IDBKeyRange.upperBound(beforeId, true);
+      const q = d.transaction('hist').objectStore('hist').openCursor(range, 'prev');
+      q.onsuccess = () => { const c = q.result; if (c && out.length < n) { out.push(c.value); c.continue(); } else ok(out); };
+      q.onerror = () => ng(q.error); });
+  } catch (e) { return []; }
+}
+let histUrls = [], histLast = null, histShown = 0;
+async function histRender(more) {
+  if (!more) { histUrls.forEach(u => URL.revokeObjectURL(u)); histUrls = []; histLast = null; histShown = 0; $('hist').replaceChildren(); }
+  const page = await histPage(histLast, HIST_PAGE), total = (await histKeys()).length;
+  page.forEach(r => { const u = URL.createObjectURL(r.blob); histUrls.push(u); histLast = r.id; histShown++;
     const i = el('img', {src: u, alt: r.label, loading: 'lazy'});
-    i.onclick = () => { show(r); $('prompt').value = r.prompt; $('neg').value = r.negative; $('result').scrollIntoView({behavior: 'smooth'}); }; return i; }));
+    i.onclick = () => { show(r); $('prompt').value = r.prompt; $('neg').value = r.negative; $('result').scrollIntoView({behavior: 'smooth'}); };
+    $('hist').append(i); });
+  $('histCount').textContent = total ? total + '枚保存中（上限' + HIST_MAX + '枚。超えると古い順に消えます）' : 'まだありません。';
+  $('histMore').hidden = histShown >= total;
+  if (navigator.storage && navigator.storage.estimate) { try { const e = await navigator.storage.estimate();
+    if (e.usage != null) $('histCount').textContent += '　使用量 約' + Math.round(e.usage / 1048576) + 'MB'; } catch (e) {} }
+}
+
+/* ---------- リンクで届いたプロンプト（#p=...）。入力するだけで、生成はしない ---------- */
+let linkLabel = '', inbox = null;
+function readLink() {
+  const m = location.hash.match(/^#p=([A-Za-z0-9_\-]+)/); if (!m) return;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  try {
+    const b = atob(m[1].replace(/-/g, '+').replace(/_/g, '/')), u = new Uint8Array(b.length);
+    for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    const o = JSON.parse(new TextDecoder().decode(u));
+    if (o && Array.isArray(o.categories)) { inbox = {kind: 'pack', data: validPack(o)};
+      $('inboxText').textContent = 'リンクからパック「' + (o.title || 'パック') + '」が届きました。このiPhoneに取り込みますか？'; $('inboxOk').textContent = '取り込む'; }
+    else if (o && typeof o.prompt === 'string' && o.prompt.trim()) { inbox = {kind: 'prompt', data: o};
+      $('inboxText').textContent = 'リンクからプロンプト' + (o.label ? '「' + String(o.label).slice(0, 40) + '」' : '') + 'が届きました。入力欄に入れますか？（生成はされません）'; $('inboxOk').textContent = '入力する'; }
+    else throw new Error('中身が空です');
+    $('inbox').hidden = false; $('inbox').scrollIntoView({block: 'start'});
+  } catch (e) { msg('リンクの中身を読めませんでした: ' + e.message, 'err'); }
+}
+function takeInbox() {
+  if (!inbox) return; const o = inbox.data;
+  if (inbox.kind === 'pack') { const name = String(o.title || 'パック').slice(0, 40); packs[name] = o;
+    const kept = ls.set('nai_packs', packs); ls.set('nai_pack_cur', name); loadPacks();
+    msg(kept ? 'パック「' + name + '」を取り込みました。' : '保存領域が足りず、取り込めませんでした。', kept ? '' : 'err'); }
+  else { shotIx = -1; renderShots(); $('prompt').value = o.prompt.trim();
+    if (typeof o.negative === 'string') $('neg').value = o.negative;
+    $('seed').value = o.seed != null && /^\d+$/.test(String(o.seed)) ? String(o.seed) : '';
+    linkLabel = o.label ? String(o.label) : 'link';
+    msg('プロンプトを入力しました。内容を確かめてから、生成ボタンを押してください。'); $('prompt').scrollIntoView({block: 'center'}); }
+  inbox = null; $('inbox').hidden = true;
 }
 
 /* ---------- 画面の操作 ---------- */
@@ -419,7 +478,11 @@ $('next').onclick = () => selectShot(Math.min((pack.shots || []).length - 1, sho
 $('extra').oninput = compose;
 $('size').onchange = () => { const v = $('size').value; if (v !== 'custom') { const [w, h] = v.split('x'); $('w').value = w; $('h').value = h; } cost(); };
 ['w', 'h'].forEach(i => $(i).oninput = syncSize); $('steps').oninput = cost;
-$('go').onclick = generate;
+$('go').onclick = () => { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); generate(); };
+$('histMore').onclick = () => histRender(true);
+$('inboxOk').onclick = takeInbox;
+$('inboxNo').onclick = () => { inbox = null; $('inbox').hidden = true; };
+window.addEventListener('hashchange', readLink);
 $('balBtn').onclick = balance;
 $('save').onclick = saveCurrent;
 $('keepSeed').onclick = () => { if (current) $('seed').value = current.seed; };
@@ -449,7 +512,7 @@ $('delPack').onclick = () => { const n = $('pack').value; if (!n) return;
 
 MODELS.forEach(m => $('model').append(el('option', {value: m}, m)));
 SAMPLERS.forEach(s => $('sampler').append(el('option', {value: s}, s)));
-showToken(); loadPacks(); cost(); histRender();
+showToken(); loadPacks(); cost(); histRender(); readLink();
 </script>
 </body>
 </html>
