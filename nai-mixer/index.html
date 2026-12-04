@@ -57,6 +57,16 @@ label{font-size:12px;color:var(--sub);display:block;margin-bottom:2px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .row>select,.row>input{flex:1;min-width:0}
 .note{font-size:12px;color:var(--sub);margin-top:6px}
+#stage{position:relative;margin-top:8px;border:1px solid var(--line);border-radius:8px;overflow:hidden;line-height:0}
+#baseCv{width:100%;height:auto;display:block}
+#maskCv{position:absolute;inset:0;width:100%;height:100%;opacity:.5;touch-action:none;cursor:crosshair}
+#maskCv.off{pointer-events:none;display:none}
+.ref{display:grid;grid-template-columns:64px 1fr;gap:8px;border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:8px}
+.ref img{width:64px;height:64px;object-fit:cover;border-radius:6px}
+.ref.offed{opacity:.5}
+.ref .row{gap:6px}.ref select{flex:1;min-width:120px}.ref input[type=number]{width:84px;flex:none}
+.ref label.ck{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;color:var(--ink)}.ref label.ck input{width:auto}
+input[type=range]{padding:0}
 dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);max-width:480px;width:92%}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 </style>
@@ -120,6 +130,38 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     <div id="cost"></div>
   </div>
   <div class="card">
+    <h2>画像を使う機能</h2>
+    <label for="mode">生成のしかた</label>
+    <select id="mode">
+      <option value="t2i">文字だけで生成（通常）</option>
+      <option value="i2i">画像をもとに生成（img2img）</option>
+      <option value="inp">部分修正（塗った所だけ描き直す）</option>
+    </select>
+    <div id="baseBox" hidden>
+      <label for="baseFile" style="margin-top:10px">もとにする画像</label>
+      <input id="baseFile" type="file" accept="image/png,image/jpeg,image/webp">
+      <div class="note" id="baseInfo">画像を選ぶと、サイズは画像の縦横比に合わせて自動で決まります。</div>
+      <div id="stage" hidden><canvas id="baseCv"></canvas><canvas id="maskCv" class="off"></canvas></div>
+      <div id="maskTools" hidden>
+        <div class="row" style="margin-top:8px"><button id="mPaint" class="chip on" type="button">塗る</button><button id="mErase" class="chip" type="button">消す</button><button id="mClear" type="button">全部消す</button></div>
+        <label for="mSize" style="margin-top:8px">ペンの太さ</label>
+        <input id="mSize" type="range" min="16" max="240" step="8" value="72">
+        <div class="note">赤く塗った所だけが描き直されます。画像の上では指でスクロールできないので、画像の外側をなぞってください。</div>
+      </div>
+      <div class="grid" id="i2iOpts" style="margin-top:8px" hidden>
+        <div><label for="i2iStr">変化の強さ（0.01〜0.99）</label><input id="i2iStr" type="number" min="0.01" max="0.99" step="0.01" value="0.7" inputmode="decimal"></div>
+        <div><label for="i2iNoise">ノイズ（0〜0.99）</label><input id="i2iNoise" type="number" min="0" max="0.99" step="0.01" value="0" inputmode="decimal"></div>
+      </div>
+      <div class="grid" id="inpOpts" style="margin-top:8px" hidden>
+        <div><label for="inpStr">描き直しの強さ（0.01〜1）</label><input id="inpStr" type="number" min="0.01" max="1" step="0.01" value="1" inputmode="decimal"></div>
+      </div>
+    </div>
+    <h2 style="margin-top:14px">精密参考（Precise Reference）</h2>
+    <input id="refFile" type="file" accept="image/png,image/jpeg,image/webp" aria-label="参考画像を追加">
+    <div id="refs"></div>
+    <div class="note" id="refNote">参考画像は最大4枚。有効な1枚につき5 Anlasを消費します（無料枠の対象外）。参考画像はこの画面を閉じると消えます。</div>
+  </div>
+  <div class="card">
     <button id="go" type="button">この内容で1枚生成する</button>
     <div id="msg"></div>
     <div class="note">1回押すごとに1枚だけ生成します。連続・自動生成の機能はありません（NovelAIのAPI方針に合わせています）。</div>
@@ -128,7 +170,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     <h2>結果</h2>
     <img id="img" alt="生成結果">
     <div class="meta" id="meta"></div>
-    <div class="row" style="margin-top:8px"><button id="save">保存・共有</button><button id="keepSeed">このシードを固定</button><button id="clearSeed">ランダムに戻す</button></div>
+    <div class="row" style="margin-top:8px"><button id="save">保存・共有</button><button id="toI2I">これをもとに生成</button><button id="toInp">これを部分修正</button><button id="keepSeed">このシードを固定</button><button id="clearSeed">ランダムに戻す</button></div>
     <div class="note">画像の長押しでも「写真に保存」できます。</div>
   </div>
   <div class="card">
@@ -201,7 +243,7 @@ function usePack() {
   if (s.sampler && SAMPLERS.includes(s.sampler)) $('sampler').value = s.sampler;
   if (s.width) $('w').value = s.width; if (s.height) $('h').value = s.height;
   if (s.steps) $('steps').value = s.steps; if (s.scale != null) $('scale').value = s.scale;
-  syncSize(); $('neg').value = pack.negative || ''; $('extra').value = ''; $('seed').value = '';
+  syncSize(); if (typeof renderBase === 'function') renderBase(); $('neg').value = pack.negative || ''; $('extra').value = ''; $('seed').value = '';
   renderShots(); renderCats(); compose();
 }
 function renderShots() {
@@ -268,6 +310,10 @@ function syncSize() { const v = $('w').value + 'x' + $('h').value;
   $('size').value = [...$('size').options].some(o => o.value === v) ? v : 'custom'; cost(); }
 function cost() {
   const free = (+$('w').value) * (+$('h').value) <= 1048576 && +$('steps').value <= 28;
+  const nref = typeof activeRefs === 'function' && $('mode').value !== 'inp' ? activeRefs().length : 0;
+  $('refNote').textContent = '参考画像は最大4枚。有効な1枚につき5 Anlasを消費します（無料枠の対象外）。参考画像はこの画面を閉じると消えます。'
+    + ($('mode').value === 'inp' && refs.length ? ' 部分修正のときは参考画像を送りません。' : '');
+  if (nref) { $('cost').className = 'warn'; $('cost').textContent = '⚠ 精密参考 ' + nref + '枚で、この1枚に ' + (nref * 5) + ' Anlas' + (free ? '' : ' 以上') + ' を消費します。'; return; }
   $('cost').className = free ? '' : 'warn';
   $('cost').textContent = free ? 'Opusプランなら無料枠の目安内です（ステップ28以下・約100万画素以下）。確実な消費量は残高確認で見てください。'
                                : '⚠ 無料枠の目安を超えています。Anlasを消費する可能性が高い設定です。';
@@ -319,6 +365,131 @@ function buildBody() {
     reference_image_multiple: [], reference_information_extracted_multiple: [], reference_strength_multiple: [],
     extra_noise_seed: seed, v4_prompt: cap(prompt, true), v4_negative_prompt: cap(negative, false)}}};
 }
+/* ---------- 画像を使う機能（img2img・部分修正・精密参考） ---------- */
+const INPAINT_MODEL = {'nai-diffusion-5-full': 'nai-diffusion-5-full-inpainting', 'nai-diffusion-5-curated': 'nai-diffusion-4-5-curated-inpainting',
+                       'nai-diffusion-4-5-full': 'nai-diffusion-4-5-full-inpainting', 'nai-diffusion-4-5-curated': 'nai-diffusion-4-5-curated-inpainting'};
+const REF_MAX = 4, REF_TYPES = [['character&style', 'キャラ＆絵柄'], ['character', 'キャラ'], ['style', '絵柄'], ['costume', '衣装（V5のみ）']];
+let baseImg = null, refs = [], erasing = false, drawing = false, lastPt = null;
+function loadImage(blob) { return new Promise((ok, ng) => { const u = URL.createObjectURL(blob), i = new Image();
+  i.onload = () => { URL.revokeObjectURL(u); ok(i); }; i.onerror = () => { URL.revokeObjectURL(u); ng(new Error('画像を読み込めませんでした。')); }; i.src = u; }); }
+function canvasBlob(cv) { return new Promise((ok, ng) => cv.toBlob(b => b ? ok(b) : ng(new Error('画像を書き出せませんでした。')), 'image/png')); }
+function fitSize(w, h) {            // 縦横比を保ち、無料枠の目安（約100万画素）に収め、64の倍数にそろえる
+  const k = Math.min(1, Math.sqrt(1048576 / (w * h)));
+  let W = Math.max(64, Math.floor(w * k / 64) * 64), H = Math.max(64, Math.floor(h * k / 64) * 64);
+  while (W * H > 1048576) { if (W >= H) W -= 64; else H -= 64; }
+  return [W, H];
+}
+function drawCover(ctx, img, W, H) { const k = Math.max(W / img.naturalWidth, H / img.naturalHeight), w = img.naturalWidth * k, h = img.naturalHeight * k;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h); }
+function sizeOk() { const W = +$('w').value, H = +$('h').value; return W >= 64 && H >= 64 && W % 64 === 0 && H % 64 === 0 ? [W, H] : null; }
+function renderBase() {
+  const sz = sizeOk(); $('stage').hidden = !(baseImg && sz); if (!baseImg || !sz) return;
+  const [W, H] = sz, b = $('baseCv'), m = $('maskCv');
+  b.width = W; b.height = H; drawCover(b.getContext('2d'), baseImg, W, H);
+  if (m.width !== W || m.height !== H) { m.width = W; m.height = H; }      // 大きさが変わるとマスクは消える
+  $('baseInfo').textContent = '送る大きさ: ' + W + '×' + H + '（もとの画像 ' + baseImg.naturalWidth + '×' + baseImg.naturalHeight + '。はみ出す分は中央で切り取ります）';
+}
+async function setBase(blob) {
+  baseImg = await loadImage(blob); const [W, H] = fitSize(baseImg.naturalWidth, baseImg.naturalHeight);
+  $('w').value = W; $('h').value = H; syncSize(); $('maskCv').width = 0; renderBase();
+}
+function modeUI() {
+  const m = $('mode').value; $('baseBox').hidden = m === 't2i'; $('i2iOpts').hidden = m !== 'i2i'; $('inpOpts').hidden = m !== 'inp';
+  $('maskTools').hidden = m !== 'inp'; $('maskCv').classList.toggle('off', m !== 'inp'); renderBase(); cost();
+}
+function maskPt(e) { const c = $('maskCv'), r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; }
+function maskStroke(a, b) { const c = $('maskCv'), x = c.getContext('2d');
+  x.globalCompositeOperation = erasing ? 'destination-out' : 'source-over'; x.strokeStyle = '#ff2d20'; x.fillStyle = '#ff2d20';
+  x.lineWidth = +$('mSize').value; x.lineCap = 'round'; x.lineJoin = 'round';
+  x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); }
+async function exportMask() {       // 8×8のマス目ごとに白（描き直す）か黒（残す）にそろえた、もとの画像と同じ大きさのPNG
+  const c = $('maskCv'), W = c.width, H = c.height, src = c.getContext('2d').getImageData(0, 0, W, H).data;
+  const o = document.createElement('canvas'); o.width = W; o.height = H; const ox = o.getContext('2d'), out = ox.createImageData(W, H), d = out.data; let white = 0;
+  for (let by = 0; by < H; by += 8) for (let bx = 0; bx < W; bx += 8) {
+    let hit = false;
+    for (let y = by; y < by + 8 && !hit; y++) for (let x = bx; x < bx + 8; x++) if (src[(y * W + x) * 4 + 3] > 40) { hit = true; break; }
+    if (hit) white++; const v = hit ? 255 : 0;
+    for (let y = by; y < by + 8; y++) for (let x = bx; x < bx + 8; x++) { const i = (y * W + x) * 4; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+  }
+  ox.putImageData(out, 0, 0); return {blob: await canvasBlob(o), white, total: (W / 8) * (H / 8)};
+}
+function refBucket(img, v5) {       // 参考画像を送る大きさ。V5は約100万画素の枠へ切り取り、V4.5は3種類の台紙へ黒い余白つきで収める
+  const a = img.naturalWidth / img.naturalHeight;
+  if (!v5) { const S = [[1024, 1536], [1536, 1024], [1472, 1472]]; return S.reduce((p, c) => Math.abs(c[0] / c[1] - a) < Math.abs(p[0] / p[1] - a) ? c : p); }
+  const P = []; for (let h = 4096; h >= 1024; h -= 64) P.push([Math.floor(1048576 / (h * 64)) * 64, h]);
+  const B = P.concat(P.slice(0, -1).reverse().map(b => [b[1], b[0]])), la = Math.log(a);
+  return B.reduce((p, c) => Math.abs(la - Math.log(c[0] / c[1])) < Math.abs(la - Math.log(p[0] / p[1])) ? c : p);
+}
+async function prepRef(img, v5) {
+  const [W, H] = refBucket(img, v5), c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  if (v5) drawCover(x, img, W, H);
+  else { x.fillStyle = '#000'; x.fillRect(0, 0, W, H); const k = Math.min(W / img.naturalWidth, H / img.naturalHeight), w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
+    x.imageSmoothingQuality = 'high'; x.drawImage(img, Math.round((W - w) / 2), Math.round((H - h) / 2), w, h); }
+  return canvasBlob(c);
+}
+function activeRefs() { return refs.filter(r => r.on); }
+function renderRefs() {
+  $('refs').replaceChildren(...refs.map((r, ix) => {
+    const d = el('div', {className: 'ref' + (r.on ? '' : ' offed')}), right = el('div'), row1 = el('div', {className: 'row'}), row2 = el('div', {className: 'row'});
+    const sel = el('select'); sel.setAttribute('aria-label', '参考の種類'); REF_TYPES.forEach(t => sel.append(el('option', {value: t[0]}, t[1]))); sel.value = r.type;
+    sel.onchange = () => { r.type = sel.value; renderRefs(); };
+    const st = el('input', {type: 'number', min: 0.1, max: 5, step: 0.05, value: r.strength}); st.setAttribute('aria-label', '強さ'); st.setAttribute('inputmode', 'decimal');
+    st.onchange = () => { const v = parseFloat(st.value); r.strength = isFinite(v) ? Math.min(5, Math.max(0.1, v)) : 1; st.value = r.strength; };
+    row1.append(sel, st);
+    if (r.type === 'character&style' || r.type === 'character') { const lb = el('label', {className: 'ck'}), ck = el('input', {type: 'checkbox', checked: r.outfit});
+      ck.onchange = () => { r.outfit = ck.checked; }; lb.append(ck, document.createTextNode('衣装も参照（V5）')); row2.append(lb); }
+    const tg = el('button', {type: 'button'}, r.on ? '使わない' : '使う'); tg.onclick = () => { r.on = !r.on; renderRefs(); cost(); };
+    const rm = el('button', {type: 'button'}, '外す'); rm.onclick = () => { URL.revokeObjectURL(r.url); refs.splice(ix, 1); renderRefs(); cost(); };
+    row2.append(tg, rm); row2.style.marginTop = '6px'; right.append(row1, row2); d.append(el('img', {src: r.url, alt: '参考画像 ' + (ix + 1)}), right); return d;
+  }));
+  $('refFile').hidden = refs.length >= REF_MAX;
+}
+let hmacKey = null;
+async function cacheKey(blob) {     // 公式画面と同じく、画像ごとの合言葉（その場かぎりの鍵で作る）を添える
+  try { if (!hmacKey) hmacKey = await crypto.subtle.importKey('raw', crypto.getRandomValues(new Uint8Array(32)), {name: 'HMAC', hash: 'SHA-256'}, false, ['sign']);
+    const sig = new Uint8Array(await crypto.subtle.sign('HMAC', hmacKey, await blob.arrayBuffer())); return [...sig].map(b => b.toString(16).padStart(2, '0')).join(''); }
+  catch (e) { return [...crypto.getRandomValues(new Uint8Array(32))].map(b => b.toString(16).padStart(2, '0')).join(''); }
+}
+async function attachImages(req) {  // 画像を使うときだけ、送る内容に画像を添える。使わなければ null
+  const mode = $('mode').value, p = req.body.parameters, use = mode === 'inp' ? [] : activeRefs();
+  if (mode === 't2i' && !use.length) return null;
+  if (NATIVE) throw new Error('この版のアプリでは、画像を使う機能にまだ対応していません。');
+  const form = new FormData(), add = (name, blob) => form.append(name, blob, 'blob');
+  if (mode !== 't2i') {
+    if (!baseImg) throw new Error('もとにする画像を選んでください。');
+    const sz = sizeOk(); if (!sz) throw new Error('幅と高さは64の倍数にしてください。');
+    renderBase(); const image = await canvasBlob($('baseCv'));
+    add('image', image); p.image = 'image'; p.image_cache_secret_key = await cacheKey(image);
+    if (mode === 'i2i') { const s = parseFloat($('i2iStr').value), n = parseFloat($('i2iNoise').value);
+      if (!(s >= 0.01 && s <= 0.99)) throw new Error('変化の強さは0.01〜0.99で入れてください。');
+      if (!(n >= 0 && n <= 0.99)) throw new Error('ノイズは0〜0.99で入れてください。');
+      req.body.action = 'img2img'; p.strength = s; p.noise = n; p.extra_noise_seed = req.seed; p.color_correct = true; }
+    else { const s = parseFloat($('inpStr').value);
+      if (!(s >= 0.01 && s <= 1)) throw new Error('描き直しの強さは0.01〜1で入れてください。');
+      const m = await exportMask(); if (!m.white) throw new Error('描き直したい所を画像の上で塗ってください。');
+      add('mask', m.blob); p.mask = 'mask'; p.mask_cache_secret_key = await cacheKey(m.blob);
+      req.body.model = INPAINT_MODEL[req.body.model] || req.body.model; req.body.action = 'infill';
+      p.strength = 0.7; p.noise = 0; p.inpaintImg2ImgStrength = s; p.add_original_image = false; p.extra_noise_seed = Math.max(0, req.seed - 1);
+      if (s !== 1) p.color_correct = true; }
+  }
+  if (use.length) {
+    const v5 = req.body.model.indexOf('nai-diffusion-5') === 0, list = [];
+    for (const r of use) { let t = r.type;
+      if (v5) { if (t === 'character&style' && !r.outfit) t = 'character&style_anyoutfit'; else if (t === 'character' && r.outfit) t = 'character_mainoutfit'; }
+      else if (t === 'costume') continue;            // V4.5には衣装の参考がない
+      list.push({r, t}); }
+    if (!list.length) throw new Error('このモデルで使える参考画像がありません（「衣装」はV5だけです）。');
+    p.director_reference_images_cached = []; p.director_reference_descriptions = []; p.director_reference_information_extracted = [];
+    p.director_reference_strength_values = []; p.director_reference_secondary_strength_values = [];
+    for (let i = 0; i < list.length; i++) { const b = await prepRef(list[i].r.img, v5), name = 'director_ref_' + i; add(name, b);
+      p.director_reference_images_cached.push({cache_secret_key: await cacheKey(b), data: name});
+      p.director_reference_descriptions.push({caption: {base_caption: list[i].t, char_captions: []}, legacy_uc: false});
+      p.director_reference_information_extracted.push(1); p.director_reference_strength_values.push(list[i].r.strength); p.director_reference_secondary_strength_values.push(0); }
+    p.normalize_reference_strength_multiple = true;
+  }
+  form.append('request', new Blob([JSON.stringify(req.body)], {type: 'application/json'}), 'blob');
+  return form;
+}
 async function inflateRaw(u8) {
   if (typeof DecompressionStream === 'undefined') throw new Error('このブラウザは古く、画像を展開できません。OSとブラウザを更新してください。');
   const ds = new DecompressionStream('deflate-raw');
@@ -366,9 +537,10 @@ async function generate() {             // 生成ボタンのクリックから�
   busy = true; $('go').disabled = true; $('go').textContent = '生成中…'; msg('NovelAIに1枚依頼しています。画面を閉じずにお待ちください。');
   const usedShot = shotIx, lbl = label(), t0 = Date.now();
   try {
-    let r;
-    try { r = await http(API + '/ai/generate-image', {method: 'POST',
-        headers: {Authorization: 'Bearer ' + token(), 'Content-Type': 'application/json'}, body: JSON.stringify(req.body)}); }
+    let r; const form = await attachImages(req);
+    try { r = await http(API + '/ai/generate-image', form
+        ? {method: 'POST', headers: {Authorization: 'Bearer ' + token()}, body: form}
+        : {method: 'POST', headers: {Authorization: 'Bearer ' + token(), 'Content-Type': 'application/json'}, body: JSON.stringify(req.body)}); }
     catch (e) { throw new Error('通信できませんでした（電波、または画面を閉じた可能性）。'); }
     if (!r.ok) {
       const hint = {401: 'トークンが無効です', 402: 'Anlasが不足しています', 429: '混雑または制限中です。少し待ってください', 500: 'サーバー側エラー（プロンプトや設定を確認）'}[r.status] || '';
@@ -476,8 +648,23 @@ $('pack').onchange = usePack;
 $('prev').onclick = () => selectShot(Math.max(0, shotIx - 1));
 $('next').onclick = () => selectShot(Math.min((pack.shots || []).length - 1, shotIx + 1));
 $('extra').oninput = compose;
-$('size').onchange = () => { const v = $('size').value; if (v !== 'custom') { const [w, h] = v.split('x'); $('w').value = w; $('h').value = h; } cost(); };
-['w', 'h'].forEach(i => $(i).oninput = syncSize); $('steps').oninput = cost;
+$('size').onchange = () => { const v = $('size').value; if (v !== 'custom') { const [w, h] = v.split('x'); $('w').value = w; $('h').value = h; } cost(); renderBase(); };
+['w', 'h'].forEach(i => $(i).oninput = () => { syncSize(); renderBase(); }); $('steps').oninput = cost;
+$('mode').onchange = modeUI;
+$('baseFile').onchange = async () => { const f = $('baseFile').files[0]; if (!f) return; try { await setBase(f); msg(''); } catch (e) { msg(e.message, 'err'); } };
+$('refFile').onchange = async () => { const f = $('refFile').files[0]; $('refFile').value = ''; if (!f || refs.length >= REF_MAX) return;
+  try { const img = await loadImage(f); refs.push({img, url: URL.createObjectURL(f), type: 'character&style', outfit: true, strength: 1, on: true}); renderRefs(); cost(); msg(''); }
+  catch (e) { msg(e.message, 'err'); } };
+$('mPaint').onclick = () => { erasing = false; $('mPaint').classList.add('on'); $('mErase').classList.remove('on'); };
+$('mErase').onclick = () => { erasing = true; $('mErase').classList.add('on'); $('mPaint').classList.remove('on'); };
+$('mClear').onclick = () => { const c = $('maskCv'); c.getContext('2d').clearRect(0, 0, c.width, c.height); };
+$('maskCv').addEventListener('pointerdown', e => { e.preventDefault(); drawing = true; lastPt = maskPt(e); maskStroke(lastPt, lastPt); try { $('maskCv').setPointerCapture(e.pointerId); } catch (x) {} });
+$('maskCv').addEventListener('pointermove', e => { if (!drawing) return; e.preventDefault(); const p = maskPt(e); maskStroke(lastPt, p); lastPt = p; });
+['pointerup', 'pointercancel', 'pointerleave'].forEach(n => $('maskCv').addEventListener(n, () => { drawing = false; }));
+async function useAsBase(m) { if (!current) return; try { $('mode').value = m; await setBase(current.blob); modeUI(); $('mode').scrollIntoView({behavior: 'smooth', block: 'start'});
+    msg(m === 'inp' ? 'この画像を部分修正のもとにしました。描き直したい所を塗ってください。' : 'この画像をもとにしました。'); } catch (e) { msg(e.message, 'err'); } }
+$('toI2I').onclick = () => useAsBase('i2i');
+$('toInp').onclick = () => useAsBase('inp');
 $('go').onclick = () => { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); generate(); };
 $('histMore').onclick = () => histRender(true);
 $('inboxOk').onclick = takeInbox;
@@ -512,7 +699,7 @@ $('delPack').onclick = () => { const n = $('pack').value; if (!n) return;
 
 MODELS.forEach(m => $('model').append(el('option', {value: m}, m)));
 SAMPLERS.forEach(s => $('sampler').append(el('option', {value: s}, s)));
-showToken(); loadPacks(); cost(); histRender(); readLink();
+showToken(); loadPacks(); modeUI(); histRender(); readLink();
 </script>
 </body>
 </html>
