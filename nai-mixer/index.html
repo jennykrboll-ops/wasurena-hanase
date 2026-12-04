@@ -89,7 +89,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   <div class="card">
     <h2>プロンプトパック</h2>
     <div class="row"><select id="pack"></select><button id="addPack">追加</button><button id="delPack">削除</button></div>
-    <div class="note">パックはこのスマホの中に保存されます。「追加」でファイルまたは貼り付けから取り込めます。</div>
+    <div class="note">倉庫はこのスマホの中に保存されます。「追加」で取り込むと、今の倉庫に重なっていきます（上書きはしません）。</div>
   </div>
   <div class="card" id="shotCard" hidden>
     <h2>ショットリスト（事前に決めた組み合わせ）</h2>
@@ -192,8 +192,10 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </dialog>
 
 <dialog id="pdlg">
-  <h2>パックを追加</h2>
-  <label>ファイルから（.json、複数可）</label>
+  <h2>倉庫に追加</h2>
+  <label for="pTarget">取り込み先</label>
+  <select id="pTarget"></select>
+  <label style="margin-top:10px">ファイルから（.json、複数可）</label>
   <input id="pFile" type="file" accept=".json,application/json,text/plain" multiple>
   <label style="margin-top:10px">または、中身を貼り付け</label>
   <textarea id="pText" placeholder='{"title": "...", "categories": [...]}' autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
@@ -225,6 +227,40 @@ function validPack(p) {
     c.items.forEach(it => { if (typeof it.label !== 'string' || typeof it.text !== 'string') throw new Error(c.id + ' の部品に label / text がありません'); }); });
   return p;
 }
+function freeName(name, taken) { let n = name, i = 2; while (taken(n)) n = name + ' (' + (i++) + ')'; return n; }
+function mergePack(dst, src) {      // 上書きしない。新しい部品・ショットだけを足し、名前が同じで中身が違うものは別名で並べる
+  const st = {cats: 0, items: 0, shots: 0, same: 0};
+  if (!dst.prefix && src.prefix) dst.prefix = src.prefix;
+  if (!dst.suffix && src.suffix) dst.suffix = src.suffix;
+  if (!dst.negative && src.negative) dst.negative = src.negative;
+  if (!dst.settings && src.settings) dst.settings = src.settings;
+  const rename = {};                // 取り込む側のラベル → 倉庫でのラベル（ショットの書き換え用）
+  src.categories.forEach(sc => {
+    let dc = dst.categories.find(c => c.id === sc.id) || dst.categories.find(c => (c.name || c.id) === (sc.name || sc.id));
+    if (!dc) { dc = {id: freeName(sc.id, n => dst.categories.some(c => c.id === n)), name: sc.name, multi: !!sc.multi, items: []};
+      if (sc.as_character) dc.as_character = true; dst.categories.push(dc); st.cats++; }
+    const map = rename[sc.id] = {id: dc.id, labels: {}};
+    sc.items.forEach(it => {
+      const hit = dc.items.find(d => d.label === it.label);
+      if (hit && hit.text === it.text) { st.same++; map.labels[it.label] = it.label; return; }
+      const same = dc.items.find(d => d.text === it.text && d.label.replace(/ \(\d+\)$/, '') === it.label);
+      if (same) { st.same++; map.labels[it.label] = same.label; return; }
+      const label = hit ? freeName(it.label, n => dc.items.some(d => d.label === n)) : it.label;
+      dc.items.push(Object.assign({}, it, {label})); map.labels[it.label] = label; st.items++;
+    });
+  });
+  (src.shots || []).forEach(sh => {
+    const picks = {};
+    Object.keys(sh.picks || {}).forEach(k => { const m = rename[k]; if (!m) return; const v = sh.picks[k], f = l => m.labels[l] || l;
+      picks[m.id] = Array.isArray(v) ? v.map(f) : f(v); });
+    const ns = Object.assign({}, sh, {picks}), key = o => JSON.stringify([o.picks, o.extra || '', o.seed == null ? '' : o.seed]);
+    dst.shots = dst.shots || [];
+    if (dst.shots.some(d => key(d) === key(ns))) { st.same++; return; }
+    ns.label = freeName(ns.label || 'ショット', n => dst.shots.some(d => d.label === n)); dst.shots.push(ns); st.shots++;
+  });
+  return st;
+}
+function mergeMsg(name, st) { return '倉庫「' + name + '」に重ねました。部品 +' + st.items + '、ショット +' + st.shots + (st.cats ? '、棚 +' + st.cats : '') + (st.same ? '（すでにある ' + st.same + ' 件はそのまま）' : '') + '。'; }
 function loadPacks() {
   packs = ls.get('nai_packs', null);
   if (!packs || !Object.keys(packs).length) { packs = {'サンプル': SAMPLE}; ls.set('nai_packs', packs); }
@@ -623,7 +659,7 @@ function readLink() {
     for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
     const o = JSON.parse(new TextDecoder().decode(u));
     if (o && Array.isArray(o.categories)) { inbox = {kind: 'pack', data: validPack(o)};
-      $('inboxText').textContent = 'リンクからパック「' + (o.title || 'パック') + '」が届きました。このiPhoneに取り込みますか？'; $('inboxOk').textContent = '取り込む'; }
+      $('inboxText').textContent = 'リンクから倉庫「' + (o.title || 'パック') + '」が届きました。取り込みますか？（同じ名前の倉庫があれば、上書きせず重ねます）'; $('inboxOk').textContent = '取り込む'; }
     else if (o && typeof o.prompt === 'string' && o.prompt.trim()) { inbox = {kind: 'prompt', data: o};
       $('inboxText').textContent = 'リンクからプロンプト' + (o.label ? '「' + String(o.label).slice(0, 40) + '」' : '') + 'が届きました。入力欄に入れますか？（生成はされません）'; $('inboxOk').textContent = '入力する'; }
     else throw new Error('中身が空です');
@@ -632,9 +668,10 @@ function readLink() {
 }
 function takeInbox() {
   if (!inbox) return; const o = inbox.data;
-  if (inbox.kind === 'pack') { const name = String(o.title || 'パック').slice(0, 40); packs[name] = o;
-    const kept = ls.set('nai_packs', packs); ls.set('nai_pack_cur', name); loadPacks();
-    msg(kept ? 'パック「' + name + '」を取り込みました。' : '保存領域が足りず、取り込めませんでした。', kept ? '' : 'err'); }
+  if (inbox.kind === 'pack') { const name = String(o.title || 'パック').slice(0, 40); let note;
+    if (packs[name]) note = mergeMsg(name, mergePack(packs[name], o)); else { packs[name] = o; note = '倉庫「' + name + '」を追加しました。'; }
+    const kept = ls.set('nai_packs', packs); ls.set('nai_pack_cur', name); if (!kept) packs = ls.get('nai_packs', packs); loadPacks();
+    msg(kept ? note : '保存領域が足りず、取り込めませんでした。', kept ? '' : 'err'); }
   else { shotIx = -1; renderShots(); $('prompt').value = o.prompt.trim();
     if (typeof o.negative === 'string') $('neg').value = o.negative;
     $('seed').value = o.seed != null && /^\d+$/.test(String(o.seed)) ? String(o.seed) : '';
@@ -679,18 +716,30 @@ $('tokCancel').onclick = () => $('dlg').close();
 $('tokSave').onclick = () => { const t = $('tokIn').value.trim(); if (!t) return; const ok = ls.set('nai_token', t); $('tokIn').value = ''; $('dlg').close(); showToken();
   msg(ok ? 'トークンを保存しました。' : 'トークンを保存できませんでした（プライベートブラウズでは保存できません）。', ok ? '' : 'err'); };
 $('tokDel').onclick = () => { ls.del('nai_token'); $('dlg').close(); showToken(); msg('トークンを削除しました。'); };
-$('addPack').onclick = () => { $('pText').value = ''; $('pFile').value = ''; $('pMsg').textContent = ''; $('pdlg').showModal(); };
+$('addPack').onclick = () => { $('pText').value = ''; $('pFile').value = ''; $('pMsg').textContent = '';
+  const cur = $('pack').value, t = $('pTarget'); t.replaceChildren();
+  if (cur) t.append(el('option', {value: 'merge'}, '今の倉庫「' + cur + '」に重ねる（上書きしない）'));
+  t.append(el('option', {value: 'new'}, '別の倉庫として追加する'));
+  t.value = cur && cur !== 'サンプル' ? 'merge' : 'new';
+  $('pdlg').showModal(); };
 $('pCancel').onclick = () => $('pdlg').close();
 $('pSave').onclick = async () => {
   const srcs = [];
   for (const f of $('pFile').files) srcs.push({name: f.name.replace(/\.[^.]+$/, ''), text: await f.text()});
   if ($('pText').value.trim()) srcs.push({name: '', text: $('pText').value});
   if (!srcs.length) { $('pMsg').textContent = 'ファイルを選ぶか、中身を貼り付けてください。'; return; }
-  let last = '';
-  try { for (const s of srcs) { const p = validPack(JSON.parse(s.text)); const name = (p.title || s.name || 'パック').slice(0, 40); packs[name] = p; last = name; } }
-  catch (e) { $('pMsg').textContent = '取り込めませんでした: ' + e.message; return; }
-  if (!ls.set('nai_packs', packs)) { $('pMsg').textContent = '保存領域が足りません。'; return; }
-  ls.set('nai_pack_cur', last); $('pdlg').close(); loadPacks(); msg('パック「' + last + '」を取り込みました。');
+  const cur = $('pack').value, merge = $('pTarget').value === 'merge' && packs[cur]; let last = '', note = '';
+  try {
+    const parsed = srcs.map(s => ({name: s.name, p: validPack(JSON.parse(s.text))}));      // 先に全部を確かめてから取り込む
+    for (const s of parsed) {
+      if (merge) { note = mergeMsg(cur, mergePack(packs[cur], s.p)); last = cur; }
+      else { const base = String(s.p.title || s.name || 'パック').slice(0, 40);
+        if (packs[base]) { note = mergeMsg(base, mergePack(packs[base], s.p)); last = base; }           // 同じ名前の倉庫があれば、消さずに重ねる
+        else { packs[base] = s.p; last = base; note = '倉庫「' + base + '」を追加しました。'; } }
+    }
+  } catch (e) { $('pMsg').textContent = '取り込めませんでした: ' + e.message; packs = ls.get('nai_packs', packs); return; }
+  if (!ls.set('nai_packs', packs)) { $('pMsg').textContent = '保存領域が足りません。'; packs = ls.get('nai_packs', packs); return; }
+  ls.set('nai_pack_cur', last); $('pdlg').close(); loadPacks(); msg(note);
 };
 let delArmed = 0;
 $('delPack').onclick = () => { const n = $('pack').value; if (!n) return;
