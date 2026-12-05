@@ -535,7 +535,7 @@ async function aiFetchModels() {
         .filter(id => /^gemini-/.test(id) && !/(tts|image|live|embedding|audio|robotics)/.test(id)); }
     else { url = (p === 'openai' ? 'https://api.openai.com/v1' : base) + '/models'; headers = {Authorization: 'Bearer ' + key};
       pick = j => (j.data || []).map(m => m.id).filter(id => p !== 'openai' || (/^(gpt-|chat-latest|o\d)/.test(id) && !/(audio|realtime|image|transcribe|tts|embedding|moderation|search)/.test(id))); }
-    const r = await fetch(url, {headers}); let j = null; try { j = await r.json(); } catch (e) {}
+    const r = await http(url, {headers}); let j = null; try { j = JSON.parse(new TextDecoder().decode(r.bytes)); } catch (e) {}
     if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + String(j && j.error ? (j.error.message || '') : '').slice(0, 120));
     const ids = pick(j || {}).filter(x => typeof x === 'string' && x).sort().reverse().slice(0, 80);
     if (!ids.length) throw new Error(T('使えるモデルが見つかりませんでした。'));
@@ -561,9 +561,9 @@ async function aiCall(system, user) {
     url = base + '/chat/completions'; headers = {Authorization: 'Bearer ' + c.key, 'content-type': 'application/json'};
     body = {model, messages: [{role: 'system', content: system}, {role: 'user', content: user}]};
     pick = j => ((((j.choices || [])[0] || {}).message || {}).content) || ''; }
-  let r; try { r = await fetch(url, {method: 'POST', headers, body: JSON.stringify(body)}); }
+  let r; try { r = await http(url, {method: 'POST', headers, body: JSON.stringify(body)}); }
   catch (e) { throw new Error(T('AIの窓口に届きませんでした（電波、またはこのAIがブラウザからの利用を受け付けていない可能性）。')); }
-  let j = null; try { j = await r.json(); } catch (e) {}
+  let j = null; try { j = JSON.parse(new TextDecoder().decode(r.bytes)); } catch (e) {}
   if (!r.ok) { const m = j && j.error ? (j.error.message || JSON.stringify(j.error)) : ''; 
     throw new Error(T('AIの応答 HTTP ') + r.status + ' ' + ({401: T('キーが無効です'), 403: T('このキーでは使えません'), 404: T('モデル名が違う可能性があります'), 429: T('利用上限か混雑です')}[r.status] || '') + ' ' + String(m).slice(0, 200)); }
   const text = pick(j || {}); if (!text.trim()) throw new Error(T('AIから中身のない返事が来ました。もう一度試してください。')); return text;
@@ -618,7 +618,6 @@ function aiParsePrompt(text) {
 }
 async function aiAsk(mode) {          // mode: 'pack'＝倉庫に足す案を作る ／ 'prompt'＝プロンプト欄に直接書く。どちらも画像は生成しない
   if (aiBusy) return; const want = $('aiReq').value.trim(), btn = $(mode === 'prompt' ? 'aiWrite' : 'aiGo'), label = btn.textContent;
-  if (NATIVE) { msg(T('この版のアプリでは、AIに頼む機能にまだ対応していません。'), 'err'); return; }
   if (!pack) { msg(T('先に倉庫を選んでください。'), 'err'); return; }
   if (!aiCfg.key) { msg(T('先に「AIの設定」でAPIキーを入れてください。'), 'err'); return; }
   if (!want) { msg(T('頼みたいことを書いてください。'), 'err'); return; }
@@ -670,12 +669,20 @@ function b64ToBytes(b) { const s = atob(b), u = new Uint8Array(s.length); for (l
 function blobToB64(blob) { return new Promise((ok, ng) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = () => ng(r.error); r.readAsDataURL(blob); }); }
 async function http(url, opt) {
   opt = opt || {};
-  if (NATIVE) {
-    const r = await window.webkit.messageHandlers.nai.postMessage({op: 'fetch', url, method: opt.method || 'GET', headers: opt.headers || {}, body: opt.body || null});
+  if (NATIVE) {                       // 画像つき（multipart）もそのまま渡せるよう、本文は丸ごとbase64にして本体へ渡す
+    const headers = Object.assign({}, opt.headers || {}); let bodyB64 = null;
+    if (opt.body != null) { const resp = new Response(opt.body);
+      if (typeof FormData !== 'undefined' && opt.body instanceof FormData) headers['Content-Type'] = resp.headers.get('content-type');
+      bodyB64 = await blobToB64(await resp.blob()); }
+    const r = await window.webkit.messageHandlers.nai.postMessage({op: 'fetch', url, method: opt.method || 'GET', headers, bodyB64});
     return {status: r.status, ok: r.status >= 200 && r.status < 300, bytes: b64ToBytes(r.body || '')};
   }
   const r = await fetch(url, opt);
   return {status: r.status, ok: r.ok, bytes: new Uint8Array(await r.arrayBuffer())};
+}
+async function copyText(text) {
+  if (NATIVE) { await window.webkit.messageHandlers.nai.postMessage({op: 'copy', text}); return; }
+  await navigator.clipboard.writeText(text);
 }
 async function balance() {
   if (!token()) { msg(T('先にトークンを設定してください。'), 'err'); return; }
@@ -798,7 +805,6 @@ async function cacheKey(blob) {     // 公式画面と同じく、画像ごと�
 async function attachImages(req) {  // 画像を使うときだけ、送る内容に画像を添える。使わなければ null
   const mode = $('mode').value, p = req.body.parameters, use = mode === 'inp' ? [] : activeRefs();
   if (mode === 't2i' && !use.length) return null;
-  if (NATIVE) throw new Error(T('この版のアプリでは、画像を使う機能にまだ対応していません。'));
   const form = new FormData(), add = (name, blob) => form.append(name, blob, 'blob');
   if (mode !== 't2i') {
     if (!baseImg) throw new Error(T('もとにする画像を選んでください。'));
@@ -1104,7 +1110,7 @@ $('save').onclick = saveCurrent;
 $('keepSeed').onclick = () => { const v = current && current.seed != null ? current.seed : curInfo && curInfo.seed; if (v != null) $('seed').value = v; };
 $('reuse').onclick = reuseInfo;
 $('copyInfo').onclick = async () => { const i = curInfo; if (!i || !i.prompt) { msg(T('この画像にはプロンプトの記録が見つかりませんでした。'), 'err'); return; }
-  try { await navigator.clipboard.writeText([i.prompt].concat(i.chars).join('\n')); msg(T('プロンプトをコピーしました。')); } catch (e) { msg(T('コピーできませんでした。枠の中を長押しして選んでください。'), 'err'); } };
+  try { await copyText([i.prompt].concat(i.chars).join('\n')); msg(T('プロンプトをコピーしました。')); } catch (e) { msg(T('コピーできませんでした。枠の中を長押しして選んでください。'), 'err'); } };
 $('metaFile').onchange = async () => { const f = $('metaFile').files[0]; $('metaFile').value = ''; if (!f) return;
   let m = null; try { m = await metaFromPng(f); } catch (e) {}
   if (!m || !m.prompt) { msg(T('この画像にはプロンプトの記録が見つかりませんでした。'), 'err'); return; }
