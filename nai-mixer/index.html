@@ -443,14 +443,14 @@ function renderCats() {
   $('cats').replaceChildren(...pack.categories.map(c => {
     const d = el('div', {className:'cat'});
     const t = el('div', {className:'t'}, c.name || c.id);
-    t.append(el('small', {}, (c.multi ? T('複数可') : T('1つ')) + (c.as_character ? T('・キャラ欄へ') : '')));
+    t.append(el('small', {}, T('複数可') + (c.as_character ? T('・キャラ欄へ') : '')));
     const chips = el('div', {className:'chips'});
     c.items.forEach(it => {
       const key = 'i' + c.id + '\u0000' + it.label;
       const b = el('button', {className:'chip' + (!tidy && picks[c.id].includes(it.label) ? ' on' : '') + (tidy && armed === key ? ' armed' : ''), type:'button'}, it.label);
       b.onclick = () => { if (tidy) { tidyTap(key, () => removeItem(c, it.label)); return; }
         const a = picks[c.id], k = a.indexOf(it.label);
-        if (k >= 0) a.splice(k, 1); else if (c.multi) a.push(it.label); else picks[c.id] = [it.label];
+        if (k >= 0) a.splice(k, 1); else a.push(it.label);   // どの棚でもいくつでも選べる
         shotIx = -1; renderShots(); renderCats(); compose(); };
       chips.append(b);
     });
@@ -501,7 +501,7 @@ const AI_SYSTEM = `あなたはNovelAI（アニメ絵の画像生成）用のプ
 - 既存の棚に足すときは、その棚の id をそのまま使う。新しい棚は、既存のどれにも当てはまらないときだけ作る。
 - すでに倉庫にある label と同じ名前の部品は作らない。
 - as_character が true の棚はキャラの外見用。text は "girl, " か "boy, " で始め、髪・瞳など変わらない特徴だけを書く。既存キャラの外見は書き換えない。
-- shots の picks には、既存の部品か、今回足す部品の label を一字一句同じに書く。multi が true の棚は配列で書く。
+- shots の picks には、既存の部品か、今回足す部品の label を一字一句同じに書く。どの棚も複数選べるので、複数のときは配列で書く。
 - 頼まれていない棚や部品を勝手に増やさない。数の指定があれば守る。
 - 部品もショットも足すものがなければ {"categories":[],"shots":[]} を返す。`;
 let aiCfg = ls.get('nai_llm', null) || {provider: 'anthropic', key: '', model: '', base: ''}, aiBusy = false, aiDraft = null;
