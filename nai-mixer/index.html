@@ -136,6 +136,12 @@ label{font-size:12.5px;color:var(--sub);display:block;margin:0 0 4px;font-weight
 /* iPhoneアプリで本物のガラスのバーを出しているときは、画面側のバーを隠す */
 .nbar #bar{display:none}
 #result>h2{display:none}
+/* 生成を押した直後：ほかのパネルを閉じて、出来上がる大きさの枠を先に見せる */
+#pending{position:relative;border-radius:20px;background:var(--fill);overflow:hidden;display:grid;place-items:center;color:var(--sub);font-size:14px;width:100%;max-width:calc(62dvh * var(--r,.667));margin:0 auto}
+#pending[hidden]{display:none}
+#pending::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--ink) 9%,transparent) 50%,transparent 70%);transform:translateX(-100%);animation:sweep 1.5s linear infinite}
+@keyframes sweep{to{transform:translateX(100%)}}
+#result.pending>:not(#pending){display:none}
 #photo{background:var(--acc);color:var(--card);border-color:var(--acc);font-weight:700}
 #msg.err{color:var(--err);font-weight:700}
 #cost{font-size:12px;color:var(--warn);font-weight:700}#cost:not(.warn){display:none}
@@ -198,7 +204,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 #infoC div{font:400 13.5px/1.65 var(--font);border-left:2px solid var(--ink);padding-left:10px}
 #stage{border:0;border-radius:16px}.ref{border:0;border-radius:16px;background:var(--fill)}
 /* 写真の壁 */
-.hist{gap:5px}.tile{border-radius:22px}
+.hist{gap:5px;grid-auto-flow:dense;align-items:start}.tile{border-radius:22px}
+.tile.wide{grid-column:span 2}
 .tile span{font-size:16px;font-weight:700;padding:34px 14px 12px;letter-spacing:.01em}
 #histCount{font-size:12px}
 /* 下のバー */
@@ -359,6 +366,7 @@ dialog{border:0;border-radius:26px;padding:22px;background:var(--bg)}
   <div class="shead"><b>結果</b><button class="ib sm" type="button" data-close aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="card" id="result" hidden>
     <h2>結果</h2>
+    <div id="pending" hidden><span>生成中…</span></div>
     <img id="img" alt="生成結果">
     <div class="meta" id="meta"></div>
     <div class="row" style="margin-top:8px"><button id="photo" hidden>写真に保存</button><button id="save">保存・共有</button><button id="toI2I">これをもとに生成</button><button id="toInp">これを部分修正</button><button id="keepSeed">このシードを固定</button><button id="clearSeed">ランダムに戻す</button></div>
@@ -1026,6 +1034,7 @@ async function generate() {             // 生成ボタンのクリックから�
   let req; try { req = buildBody(); } catch (e) { msg(e.message, 'err'); return; }
   busy = true; $('go').disabled = true; $('go').textContent = T('生成中…'); msg(T('NovelAIに1枚依頼しています。画面を閉じずにお待ちください。'));
   const usedShot = shotIx, lbl = label(), t0 = Date.now();
+  setPending(true, req.body.parameters.width, req.body.parameters.height); openSheet('view');   // 押したらすぐ結果の場所へ切り替える
   try {
     let r; const form = await attachImages(req);
     try { r = await http(API + '/ai/generate-image', form
@@ -1043,12 +1052,12 @@ async function generate() {             // 生成ボタンのクリックから�
                  chars: bp.v4_prompt.caption.char_captions.map(c => c.char_caption).filter(Boolean),
                  settings: {width: bp.width, height: bp.height, steps: bp.steps, scale: bp.scale, sampler: bp.sampler, cfg_rescale: bp.cfg_rescale},
                  negative: req.body.parameters.negative_prompt, model: req.body.model, sec: Math.round((Date.now() - t0) / 100) / 10, blob};
-    show(rec); openSheet('view');
+    setPending(false); show(rec); openSheet('view');
     if (usedShot >= 0) { done.add(usedShot); renderShots(); }
     const kept = await histAdd(rec);
     msg(kept ? T('生成しました。残したい画像は「保存・共有」で写真に入れてください。') : T('生成しました（履歴には保存できませんでした。今すぐ写真に保存してください）。'));
     histRender();
-  } catch (e) { msg(e.message, 'err'); }
+  } catch (e) { setPending(false); if (sheetOpen === 'view') openSheet(''); msg(e.message, 'err'); }
   lastDone = Date.now(); busy = false; $('go').textContent = T('生成');
   setTimeout(() => { $('go').disabled = false; }, MIN_INTERVAL);
 }
@@ -1160,6 +1169,9 @@ async function histRender(more) {
   page.forEach(r => { const u = URL.createObjectURL(r.blob); histUrls.push(u); histLast = r.id; histShown++;
     const i = el('img', {src: u, alt: r.label, loading: 'lazy'});
     const t = el('button', {className: 'tile', type: 'button'}); t.append(i); if (r.label) t.append(el('span', {}, r.label));
+    const fit = (w, h) => { if (!(w > 0 && h > 0)) return; t.style.aspectRatio = w + ' / ' + h; t.classList.toggle('wide', w / h > 1.15); };
+    if (r.settings) fit(r.settings.width, r.settings.height);
+    i.addEventListener('load', () => fit(i.naturalWidth, i.naturalHeight));       // 記録と実物が違っても、実物の形に合わせる
     t.onclick = () => { show(r); openSheet('view'); };
     $('hist').append(t); });
   $('wallHint').hidden = total > 0; $('histNote').hidden = !total;
@@ -1261,9 +1273,14 @@ $('save').onclick = saveCurrent; $('sharePack').onclick = sharePack;
 /* ---------- 収納パネルと下のバー ---------- */
 const SHEETS = {pack: 'shPack', ai: 'shAI', prompt: 'shPrompt', set: 'shSet', view: 'shView'}, NAVS = {pack: 'navPack', ai: 'navAI', prompt: 'navPrompt', set: 'navSet'};
 const NBAR = NATIVE && !!window.NAI_NATIVE_BAR;      // iPhoneアプリが本物のガラスのバーを出しているか
-let sheetOpen = '';
+let sheetOpen = '', pendingView = false;
+function setPending(on, w, h) {                  // 生成中の枠を出す／消す
+  pendingView = on; $('result').classList.toggle('pending', on); $('pending').hidden = !on;
+  if (on) { $('result').hidden = false; $('pending').style.aspectRatio = (w || 2) + ' / ' + (h || 3); $('pending').style.setProperty('--r', (w || 2) / (h || 3)); }
+  else if (!current) $('result').hidden = true;
+}
 function openSheet(k, toggle) {                     // 開くだけ。生成はしない
-  if (k === 'view' && !current) k = '';
+  if (k === 'view' && !current && !pendingView) k = '';
   sheetOpen = (toggle && sheetOpen === k) ? '' : (k || '');
   Object.keys(SHEETS).forEach(n => { const on = n === sheetOpen, e = $(SHEETS[n]); if (on && !e.classList.contains('open')) e.querySelector('.panel').scrollTop = 0; e.classList.toggle('open', on);
     if (NAVS[n]) $(NAVS[n]).classList.toggle('on', on); });
