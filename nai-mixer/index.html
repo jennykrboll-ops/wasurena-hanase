@@ -1791,7 +1791,7 @@ function barSync() {                               // バーの表示を今の�
   $('peek').textContent = p || T('ここにプロンプトが入ります'); $('peek').classList.toggle('empty', !p);
   if (!NBAR) return;
   const st = {op: 'bar', peek: p.slice(0, 120), hint: T('ここにプロンプトが入ります'), msg: $('msg').textContent, err: $('msg').className === 'err',
-    cost: $('cost').classList.contains('warn') ? $('cost').textContent : '', busy: $('go').disabled, go: $('go').textContent, open: sheetOpen};
+    cost: $('cost').classList.contains('warn') ? $('cost').textContent : '', busy: $('go').disabled, go: $('go').textContent, open: sheetOpen, intro: !!document.getElementById('intro')};
   const j = JSON.stringify(st); if (j === barSent) return; barSent = j;
   try { window.webkit.messageHandlers.nai.postMessage(st); } catch (e) {}
 }
