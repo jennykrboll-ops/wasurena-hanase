@@ -2,57 +2,358 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>JiemHaeGroup｜JHG</title>
-<meta name="description" content="JiemHaeGroup（JHG）の入口。STAR ARINA、MINKYU、瀾匯社、JHGame。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JHG｜JiemHaeGroup</title>
+<meta name="description" content="JiemHaeGroupは、2015年に始まった創作団体です。MINKYUとSTAR ARINAの作品を紹介しています。">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="jhg/icon.png">
 <link rel="apple-touch-icon" href="jhg/icon.png">
+<meta property="og:title" content="JHG｜JiemHaeGroup">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jiemhae.co.uk/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@700;900&family=Shippori+Mincho+B1:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" media="print" onload="this.media='all'">
 <style>
-/* サークルの持ち色は黒地に白。ロゴはすべて黒地で作られているので、地は真っ黒にしてつなぎ目を消す */
-:root{--ink:#f4f4f2;--sub:#9a9a96;--line:rgba(255,255,255,.16);
-  --serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Songti SC",serif;--sans:"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif}
+/* 設計: 既存ロゴ(黒地に白の細線、STAR ARINAの金の光)に合わせ、黒・白・金だけで組む。ページ左端を一本の白い川が流れる。MINKYU(白の細線の束)とSTAR ARINA(金)の二本が冒頭で合わさり、以後の内容はすべて川から枝分かれする。箱・丸ボタン・影は使わず、文字と罫線だけで組む。地は黒の一色で、明暗の切替は持たない。 */
+:root{
+  color-scheme:dark;
+  --paper:#000000; --ink:#f4f2ec; --ink-soft:#aba89f; --line:#2c2a26;
+  --river:#f4f2ec; --minkyu:#f4f2ec; --arina:#d4b67e; --gold:#d4b67e;
+  --font-display:"Shippori Mincho B1","Noto Serif SC","Hiragino Mincho ProN","Yu Mincho","Songti SC","SimSun",serif;
+  --font-body:"Zen Kaku Gothic New","Noto Sans SC","Hiragino Sans","Yu Gothic","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --font-mono:"DM Mono",ui-monospace,monospace;
+  --bank:6%; --pad:clamp(20px,5vw,72px);
+}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;background:#000}
-body{margin:0;background:#000;color:var(--ink);font:400 16px/1.9 var(--sans)}
-img{display:block;max-width:100%;height:auto}
-.top{min-height:min(92svh,820px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(40px,env(safe-area-inset-top)) 28px 36px;text-align:center}
-.top img{width:min(78vw,520px)}
-.top h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.lead{font:400 clamp(17px,4.4vw,23px)/2.1 var(--serif);letter-spacing:.08em;margin:clamp(30px,7vw,56px) 0 0}
-.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-/* 主要ビジュアルには題名も権利表記も入っているので、上に文字を重ねない。案内は下に一行だけ */
-.work{display:block;color:var(--ink);text-decoration:none}
-.work img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;background:#111}
-.work span{display:block;padding:14px 4px 0;font-size:15px;text-align:center;letter-spacing:.06em}
-.work:hover span,.work:focus-visible span{text-decoration:underline;text-underline-offset:6px}
-a:focus-visible{outline:2px solid #fff;outline-offset:4px}
-.brands{display:grid;grid-template-columns:1fr 1fr;margin:clamp(44px,9vw,84px) 0 0;border-top:1px solid var(--line)}
-.brand{display:grid;place-items:center;padding:clamp(22px,5vw,44px) clamp(14px,4vw,40px);border-bottom:1px solid var(--line);min-height:150px}
-.brand:nth-child(odd){border-right:1px solid var(--line)}
-.brand img{width:min(100%,330px);max-height:130px;object-fit:contain}
-@media (max-width:520px){.brand{min-height:118px}}
-footer{max-width:1040px;margin:0 auto;padding:30px clamp(16px,4vw,40px) calc(34px + env(safe-area-inset-bottom));color:var(--sub);font-size:12.5px;text-align:center}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.9 var(--font-body)}
+html[lang="zh-Hans"] body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Zen Kaku Gothic New",system-ui,sans-serif}
+#drift{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.top,.hero,.meet,.river{position:relative;z-index:1}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+html:not([lang="zh-Hans"]) img.zh{display:none!important}
+.zh{display:none} html[lang="zh-Hans"] .zh{display:revert} html[lang="zh-Hans"] .ja{display:none}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance}
+a{color:inherit;text-underline-offset:.25em} :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.mono{font:400 12px/1.5 var(--font-mono);letter-spacing:.04em;color:var(--ink-soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<canvas id="drift" aria-hidden="true"></canvas>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;padding:18px var(--bank) 0;font-size:14px}
+.top nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin-right:auto}
+.top a{text-decoration:none} .top a:hover{text-decoration:underline}
+.lang{font:inherit;color:var(--ink-soft);background:none;border:0;padding:0;cursor:pointer}
+.lang b{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:.3em}
+</style>
 <header class="top">
-  <h1>JiemHaeGroup（JHG）</h1>
-  <img src="jhg/jhg.webp" width="1400" height="821" alt="JiemHaeGroup のロゴ">
-  <p class="lead">江と河が合流するように、<br>人々の思いが合流する。</p>
+  <nav aria-label="メインメニュー">
+    <a href="#works"><span class="ja">作品</span><span class="zh">作品</span></a>
+    <a href="#about"><span class="ja">JHGとは</span><span class="zh">关于JHG</span></a>
+  </nav>
+  <button class="lang" id="lang-toggle" type="button" aria-label="表示言語を切り替える"><span class="ja"><b>日本語</b>｜中文</span><span class="zh">日本語｜<b>中文</b></span></button>
 </header>
-<main class="wrap">
-  <a class="work" href="star-arina/hanase/">
-    <img src="jhg/hanase.webp" width="1600" height="1200" alt="駅のホームに並ぶ二人。『ホーム越しの刹那　わすれな花瀬』のメインビジュアル">
-    <span>『ホーム越しの刹那　わすれな花瀬』公式サイトを開く</span>
-  </a>
-  <div class="brands">
-    <div class="brand"><img src="jhg/star-arina.webp" width="900" height="455" alt="STAR ARINA（スターアリナ）" loading="lazy"></div>
-    <div class="brand"><img src="jhg/minkyu.webp" width="900" height="379" alt="MINKYU 閩南急行電鐵" loading="lazy"></div>
-    <div class="brand"><img src="jhg/rankai.webp" width="900" height="298" alt="瀾匯社 RANKAI CIRCLE" loading="lazy"></div>
-    <div class="brand"><img src="jhg/jhgame.webp" width="900" height="313" alt="JHGame" loading="lazy"></div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding:clamp(32px,7vw,96px) var(--bank) 0}
+.word{margin:0;line-height:0}.word img{animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both;display:block;width:clamp(200px,42vw,500px);height:auto}
+.who{margin:clamp(16px,2.5vw,32px) 0 0;max-width:26em;color:var(--ink-soft);font:500 clamp(16px,1.7vw,20px)/2 var(--font-display);letter-spacing:.06em;animation:rise 1.4s .5s both}
+.who b{color:var(--ink);font-weight:700}
+.creed{writing-mode:vertical-rl;margin:0;align-self:start;display:flex;flex-direction:column;gap:clamp(14px,2.2vw,30px)}
+.creed.zh{display:none} html[lang="zh-Hans"] .creed.zh{display:flex}
+.creed p{margin:0}
+.creed .mt{font:800 clamp(36px,5.6vw,72px)/1.3 var(--font-display);letter-spacing:.14em}
+.creed .sub{font:500 clamp(13px,1.45vw,18px)/2.1 var(--font-display);letter-spacing:.14em;color:var(--ink-soft);padding-top:.4em}
+.creed em{font-style:normal;color:var(--gold)}
+.creed{animation:unroll 2.4s .4s cubic-bezier(.45,0,.2,1) both}
+@keyframes unroll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+</style>
+<section class="hero home" id="top">
+  <div>
+    <h1 class="word"><img src="jhg/jhg.png" width="1400" height="831" alt="JHG JiemHaeGroup"></h1>
   </div>
+  <div class="creed ja"><p class="mt">人々と<em>繋がる</em></p><p class="sub">江と河が合流するように、<br>人々の思いが合流する。</p></div>
+  <div class="creed zh"><p class="mt">与人<em>相连</em></p><p class="sub">如江河汇流，<br>人们的心意也在此相汇。</p></div>
+</section>
+
+<style>
+.meet{position:relative;height:clamp(120px,18vw,220px);margin-top:clamp(96px,15vw,200px)}
+.meet svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.meet path{fill:none;vector-effect:non-scaling-stroke}
+.meet svg.px path{vector-effect:none}
+.meet .m,.meet .a{stroke-dasharray:1;animation:draw 2s 1.4s cubic-bezier(.5,0,.2,1) both}
+.meet .m{opacity:.6}
+.meet .f{stroke-dasharray:7 93;stroke-linecap:round;opacity:0;animation:run 4.6s linear infinite,fade .9s 3.2s forwards}
+.meet .fm{stroke:#ffffff;stroke-width:1.5} .meet .fa{stroke:#fff1cf;stroke-width:3;animation-duration:6.2s,.9s}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes run{from{stroke-dashoffset:7}to{stroke-dashoffset:-93}}
+.src{animation:fade 1.4s .9s both}
+.meet .m{stroke:var(--minkyu);stroke-width:1.5} .meet .a{stroke:var(--arina);stroke-width:3}
+.src{position:absolute;bottom:100%;margin-bottom:8px;width:auto}
+.src.sm{left:36%;height:clamp(28px,8vw,104px);transform:translateX(-17%)}
+.src.sa{left:70%;height:clamp(36px,10.4vw,135px);transform:translateX(-17.5%)}
+</style>
+<div class="meet home">
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path class="a" pathLength="1" data-x="70" data-c1="62" data-c2="34" d="M70 0 C70 62 6 34 6 100"/>
+    <path class="m" pathLength="1" data-x="35" data-c1="56" data-c2="40" d="M35 0 C35 56 6 40 6 100"/>
+    <path class="m" pathLength="1" data-x="36" data-c1="56" data-c2="40" d="M36 0 C36 56 6 40 6 100"/>
+    <path class="m" pathLength="1" data-x="37" data-c1="56" data-c2="40" d="M37 0 C37 56 6 40 6 100"/>
+    <path class="f fa" pathLength="100" data-x="70" data-c1="62" data-c2="34" d="M70 0 C70 62 6 34 6 100"/>
+    <path class="f fm" pathLength="100" style="animation-delay:-0.0s,3.2s" data-x="35" data-c1="56" data-c2="40" d="M35 0 C35 56 6 40 6 100"/>
+    <path class="f fm" pathLength="100" style="animation-delay:-1.3s,3.2s" data-x="36" data-c1="56" data-c2="40" d="M36 0 C36 56 6 40 6 100"/>
+    <path class="f fm" pathLength="100" style="animation-delay:-2.6s,3.2s" data-x="37" data-c1="56" data-c2="40" d="M37 0 C37 56 6 40 6 100"/>
+  </svg>
+  <img class="src sm" src="jhg/minkyu.png" width="900" height="243" alt="MINKYU 閩南急行電鐵">
+  <img class="src sa" src="jhg/star-arina.png" width="800" height="293" alt="STAR ARINA スターアリナ">
+</div>
+
+<style>
+.river::after{content:"";position:absolute;left:-3px;width:3px;height:180px;top:-180px;background:linear-gradient(transparent,var(--gold),transparent);animation:current 13s linear infinite}
+@keyframes current{from{top:-180px}to{top:100%}}
+.river{overflow:hidden;margin-left:calc(var(--bank) - 1.5px);border-left:3px solid var(--river);padding:8px var(--bank) 0 var(--pad)}
+.river>section{padding:clamp(40px,6vw,80px) 0}
+.river>section+section{border-top:1px solid var(--line)}
+.river h2{font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.3;margin-bottom:8px}
+.branch{position:relative;margin-top:clamp(32px,4vw,56px)}
+.branch::before{content:"";position:absolute;left:calc(-1 * var(--pad));top:calc(var(--lh) / 2 - 1px);width:calc(var(--pad) - 10px);height:2px;background:var(--c);transform-origin:left;transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
+.js .branch:not(.in)::before{transform:scaleX(0)}
+.branch h3{line-height:0}.branch h3 img{display:block;height:var(--lh);width:auto;max-width:100%;margin-left:var(--ox,0)}
+.list .t img{display:inline-block;height:1.75em;width:auto;vertical-align:-.45em;margin-right:.7em}
+.list .sub{padding-left:clamp(16px,3vw,40px)}
+.along{margin-top:28px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center}
+.along img{display:block;width:100%;height:auto;background:#fff}
+.along p{margin:8px 0 10px;max-width:26em;color:var(--ink-soft);font:500 clamp(15px,1.5vw,17px)/2.05 var(--font-display);letter-spacing:.04em}
+.along .ttl,.work .ttl{color:var(--ink);font:800 clamp(17px,2vw,22px)/1.6 var(--font-display);letter-spacing:.04em;margin:8px 0 0}
+.along .st{font-size:13px;font-weight:700;color:var(--c)}
+@media (max-width:640px){.along{grid-template-columns:1fr}}
+.kv{margin:28px 0 0;max-width:760px}.kv div{overflow:hidden;border:1px solid var(--line)}.kv img{display:block;width:100%;height:auto;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07) translate(-1.2%,.8%)}}.kv figcaption{margin-top:8px}
+.branch>p{margin:14px 0 0;max-width:30em;color:var(--ink-soft);font:500 clamp(15px,1.5vw,17px)/2.05 var(--font-display);letter-spacing:.04em}
+.list{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--ink)}
+.list li{border-bottom:1px solid var(--line)}
+.list li>a{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 20px;padding:16px 0;text-decoration:none;position:relative}
+.list li>a::after,.along::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.list li>a:hover::after,.list li>a:focus-visible::after,.along:hover::after{transform:scaleX(1)}
+.go{color:var(--ink-soft);transition:transform .35s,color .35s;display:inline-block}
+a:hover .go,a:focus-visible .go{transform:translateX(6px);color:var(--gold)}
+a.along{text-decoration:none;position:relative;padding-bottom:20px}
+.along .go{margin-left:14px}
+.kv a{display:block}
+.work{display:none}
+body[data-view] .home{display:none}
+body[data-view] .work.on{display:block;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.work .back{display:inline-block;text-decoration:none;font-size:14px;color:var(--ink-soft);margin-bottom:clamp(28px,5vw,56px)}
+.work .back:hover{color:var(--gold)}
+.work h2{font-size:clamp(30px,5vw,60px);line-height:1.3;margin:10px 0 0}
+.work h2 small{display:block;font:500 clamp(13px,1.4vw,16px)/1.8 var(--font-display);color:var(--ink-soft);letter-spacing:.08em;margin-top:10px}
+.work .logo{display:block;height:auto;width:min(100%,560px);margin-top:14px}
+.work .logo.plate{background:#fff}
+.work .meta{margin:18px 0 0;font-size:13px;font-weight:700;color:var(--c)}
+.work .body{margin:clamp(20px,3vw,36px) 0 0;max-width:30em;font:500 clamp(16px,1.7vw,19px)/2.1 var(--font-display);letter-spacing:.05em}
+.gates{list-style:none;margin:clamp(28px,4vw,44px) 0 0;padding:0;max-width:560px;border-top:1px solid var(--ink)}
+.gates li{border-bottom:1px solid var(--line)}
+.gates a{display:flex;align-items:baseline;gap:16px;padding:18px 0;text-decoration:none;position:relative}
+.gates a::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.gates a:hover::after,.gates a:focus-visible::after{transform:scaleX(1)}
+html:not([lang="zh-Hans"]) .gates a.zh{display:none}
+html[lang="zh-Hans"] .gates a.zh{display:flex}
+.gates .k{font:500 12px/1.5 var(--font-mono);letter-spacing:.06em;color:var(--ink-soft);flex:0 0 7.5em}
+.gates .n{font:800 clamp(17px,2vw,21px)/1.5 var(--font-display);flex:1}
+.work .out{display:inline-block;margin-top:28px;text-underline-offset:.35em}
+.work .out:hover{color:var(--gold)}
+.work figure{margin:clamp(28px,4vw,48px) 0 0;max-width:820px}
+.work figure img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.list .t{font:800 clamp(17px,2vw,21px)/1.5 var(--font-display);flex:1 1 14em}
+.list .t small{font:500 12px var(--font-mono);letter-spacing:.08em;color:var(--ink-soft);margin-right:.8em}
+.list .st{font-size:13px;font-weight:700;color:var(--c);white-space:nowrap}
+.list .mono{white-space:nowrap}
+</style>
+<main class="river">
+  <section id="works" class="home">
+    <h2><span class="ja">作品</span><span class="zh">作品</span></h2>
+
+    <div class="branch" style="--c:var(--minkyu);--lh:clamp(46px,6.4vw,76px);--ox:-.4%">
+      <h3><img src="jhg/minkyu.png" width="900" height="243" alt="MINKYU 閩南急行電鐵"></h3>
+      <p class="ja">MINKYUは、架空の私鉄「閩南急行電鐵」のこと。略して閩急。閩南の街から街へ電車を走らせ、沿線の街づくりまで手がけている会社だ。</p>
+      <p class="zh">MINKYU，指的是架空的民营铁路“闽南急行电铁”，简称闽急。电车在闽南的城与城之间穿行，这家公司连沿线的街区也一并经营。</p>
+      <a class="along" href="#asagiri">
+        <img src="jhg/asagiri-title.png" width="1250" height="672" alt="朝霧さんは蚵仔煎（オアチェン）がたまらない。〜閩急沿線のごはん日和〜">
+        <div>
+          <div class="mono"><span class="ja">沿線の物語</span><span class="zh">沿线的故事</span></div>
+          <p class="ja">この沿線が舞台。交換留学生の朝霧ひよりが、友だちや先輩と閩急に乗って、あちこちの街へ食べに出かける。</p>
+          <p class="zh ttl">无法抗拒海蛎煎诱惑的朝雾同学</p>
+          <p class="zh">故事就发生在这条沿线上。交换留学生朝雾同学和朋友、学姐一起坐着闽急，到各处的街上去吃东西。</p>
+          <span class="st"><span class="ja">企画中</span><span class="zh">企划中</span></span><span class="go" aria-hidden="true">→</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="branch" style="--c:var(--arina);--lh:clamp(60px,8.3vw,99px);--ox:-1.6%">
+      <h3><img src="jhg/star-arina.png" width="800" height="293" alt="STAR ARINA スターアリナ"></h3>
+      <p class="ja">同じ世界の、ちがう時代の話を集めたシリーズ。年表はつながっているけれど、一作ずつ完結しているので、気になったものから読んでほしい。</p>
+      <p class="zh">同一个世界、不同年代的故事。年表是连着的，但每一部都能单独读完，挑顺眼的那部开始就好。</p>
+      <ul class="list">
+        <li><a href="#stella"><span class="t"><small>STELLA</small><span class="ja">星と少女の章</span><span class="zh">星与少女之章</span></span><span class="st"><span class="ja">執筆中</span><span class="zh">写作中</span></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a href="#kairos"><span class="t"><small>KAIROS</small><span class="ja">ホーム越しの刹那</span><span class="zh">月台彼端的一瞬</span></span><span class="st"><span class="ja">連載</span><span class="zh">连载</span></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li class="sub"><a href="#hanase"><span class="t"><span class="ja"><img src="jhg/hanase-title.png" width="700" height="124" alt="わすれな花瀬"><small>ADVゲーム</small></span><span class="zh">勿忘花濑（ADV游戏）</span></span><span class="st"><span class="ja">制作中</span><span class="zh">制作中</span></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a href="#erinys"><span class="t"><small>ERINYS</small><span class="ja">人質たるものの復讐曲</span><span class="zh">质子的复仇曲</span></span><span class="go" aria-hidden="true">→</span></a></li>
+      </ul>
+      <figure class="kv"><a href="#hanase" aria-label="わすれな花瀬の紹介ページへ">
+        <div><img class="ja" src="jhg/hanase-visual.jpg" width="1200" height="675" alt="『ホーム越しの刹那 わすれな花瀬』のメインビジュアル。駅のホームで電車越しに向き合う二人"><img class="zh" src="jhg/hanase-visual-zh.jpg" width="1400" height="1050" alt="《月台彼端的一瞬 勿忘花濑》主视觉图"></div></a>
+        <figcaption class="mono"><span class="ja">ホーム越しの刹那　わすれな花瀬</span><span class="zh">月台彼端的一瞬　勿忘花濑</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+<style>
+.lead{margin:20px 0 0;max-width:30em;font:500 clamp(17px,2vw,22px)/2.1 var(--font-display);letter-spacing:.05em}
+.lead em{font-style:normal;color:var(--gold)}
+.facts{margin:clamp(28px,4vw,48px) 0 0;border-top:1px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.facts dt{font:800 17px/1.9 var(--font-display)}
+.facts dd{margin:0;max-width:34em;font:500 16px/1.9 var(--font-display);letter-spacing:.04em}
+@media (max-width:520px){.facts div{grid-template-columns:1fr;gap:0}}
+</style>
+  <section id="about" class="home">
+    <h2><span class="ja">JHGとは</span><span class="zh">关于JHG</span></h2>
+    <p class="lead ja">JiemHaeGroupは、2015年に始まった創作団体です。モチーフは<em>「人々と繋がる」</em>。作ったものをSNSに載せ、作品を通じて、世界のあちこちの人と繋がってきました。たくさんのファンに愛されて、いまも日々進化中です。</p>
+    <p class="lead zh">JiemHaeGroup是2015年开始的创作团体，母题是<em>“与人相连”</em>。把做好的东西发到社交网络上，靠着作品，和世界各地的人连在了一起。一路被很多粉丝喜欢着，现在也还在一天天变化。</p>
+    <dl class="facts">
+      <div>
+        <dt><span class="ja">創立</span><span class="zh">成立</span></dt>
+        <dd>2015年</dd>
+      </div>
+      <div>
+        <dt><span class="ja">活動</span><span class="zh">活动</span></dt>
+        <dd><span class="ja">小説、ADVゲーム、キャラクター企画。</span><span class="zh">小说、ADV游戏、角色企划。</span></dd>
+      </div>
+    </dl>
+  </section>
+
+<style>
+.end{display:flex;flex-wrap:wrap;gap:24px 56px;justify-content:flex-start;align-items:flex-end;padding-bottom:clamp(40px,6vw,72px)!important}
+</style>
+
+  <section class="work" id="asagiri" style="--c:var(--minkyu)">
+    <a class="back" href="#works">← <span class="ja">作品一覧</span><span class="zh">作品一览</span></a>
+    <div class="mono">MINKYU</div>
+    <img class="logo plate" src="jhg/asagiri-title.png" width="1267" height="739" alt="朝霧さんは蚵仔煎（オアチェン）がたまらない。〜閩急沿線のごはん日和〜">
+    <p class="zh ttl">无法抗拒海蛎煎诱惑的朝雾同学</p>
+    <p class="meta"><span class="ja">企画中</span><span class="zh">企划中</span></p>
+    <p class="body ja">交換留学生の朝霧ひよりが、友だちや先輩と閩急に乗って、あちこちの街へ食べに出かける。昔ながらの商店街、にぎやかな夜市、海辺の食堂。蚵仔煎を前にすると、朝霧さんはどうにも我慢がきかない。</p>
+    <p class="body zh">交换留学生朝雾同学和朋友、学姐一起坐着闽急，到各处的街上去吃东西。老商店街，热闹的夜市，海边的小馆子。海蛎煎一端上来，朝雾同学就怎么也忍不住了。</p>
+  </section>
+
+  <section class="work" id="stella" style="--c:var(--arina)">
+    <a class="back" href="#works">← <span class="ja">作品一覧</span><span class="zh">作品一览</span></a>
+    <div class="mono">STAR ARINA ／ STELLA</div>
+    <h2><span class="ja">星と少女の章</span><span class="zh">星与少女之章</span></h2>
+    <p class="meta"><span class="ja">長編小説 ／ 執筆中</span><span class="zh">长篇小说 ／ 写作中</span></p>
+    <p class="body ja">人前では歌えなかった時雨が、駅前で同い年の子の歌に足を止める。その子と同じクラスになり、音楽室でピアノを並べて弾くようになる。そこから、仲間と歌う毎日が始まる。</p>
+    <p class="body zh">在人前唱不出歌的时雨，在车站前被一个同龄女孩的歌声留住了脚步。后来两人成了同班同学，在音乐室里并肩弹起了钢琴。和伙伴们一起唱歌的日子，就从那里开始。</p>
+  </section>
+
+  <section class="work" id="kairos" style="--c:var(--arina)">
+    <a class="back" href="#works">← <span class="ja">作品一覧</span><span class="zh">作品一览</span></a>
+    <div class="mono">STAR ARINA ／ KAIROS</div>
+    <h2><span class="ja">ホーム越しの刹那</span><span class="zh">月台彼端的一瞬</span></h2>
+    <p class="meta"><span class="ja">小説 ／ 連載</span><span class="zh">小说 ／ 连载</span></p>
+    <p class="body ja">写真を撮る清瀬と、同じ高校の秋津。二人はカメラを持って、電車で小さな旅を重ねていく。大きな事件は起きない。ホームの向こうにいる人を、ただ見ている話。</p>
+    <p class="body zh">拍照的清濑，和同一所高中的秋津。两个人带着相机，坐电车做一次又一次的小旅行。没有什么大事发生。只是望着站台另一边的那个人。</p>
+    <ul class="gates">
+      <li><a href="#hanase"><span class="k"><span class="ja">ゲーム</span><span class="zh">游戏</span></span><span class="n"><span class="ja">わすれな花瀬</span><span class="zh">勿忘花濑</span></span><span class="go" aria-hidden="true">→</span></a></li>
+    </ul>
+  </section>
+
+  <section class="work" id="hanase" style="--c:var(--arina)">
+    <a class="back" href="#works">← <span class="ja">作品一覧</span><span class="zh">作品一览</span></a>
+    <div class="mono">STAR ARINA ／ KAIROS</div>
+    <h2><img class="ja" src="jhg/hanase-title.png" width="700" height="124" alt="わすれな花瀬" style="width:min(100%,520px);height:auto"><img class="zh" src="jhg/hanase-title-zh.png" width="976" height="656" alt="月台彼端的一瞬 勿忘花濑" style="width:min(100%,420px);height:auto"><small class="ja">ホーム越しの刹那</small></h2>
+    <p class="meta"><span class="ja">ADVゲーム ／ 制作中</span><span class="zh">ADV游戏 ／ 制作中</span></p>
+    <p class="body ja">夏休み、みんなで秋津の故郷へ行く。山に囲まれた温泉町、花瀬。五泊六日のあいだ、いつ、どこで、誰と過ごすかは自分で決める。小説を読んでいなくても遊べる。</p>
+    <p class="body zh">暑假，大家一起去秋津的故乡。群山环抱的温泉小镇，花濑。六天五夜，什么时候、在哪里、和谁一起过，都由自己决定。没读过小说也能玩。</p>
+    <ul class="gates">
+      <li><a class="ja" href="star-arina/hanase/"><span class="k"><span class="ja">公式サイト</span></span><span class="n"><span class="ja">ゲーム『わすれな花瀬』公式サイト</span></span><span class="go" aria-hidden="true">↗</span></a><a class="zh" href="star-arina/hanase/zh/"><span class="k"><span class="zh">官方网站</span></span><span class="n"><span class="zh">游戏《勿忘花濑》官方网站</span></span><span class="go" aria-hidden="true">↗</span></a></li>
+    </ul>
+    <figure><img class="ja" src="jhg/hanase-visual.jpg" width="1200" height="675" alt="『ホーム越しの刹那 わすれな花瀬』のメインビジュアル"><img class="zh" src="jhg/hanase-visual-zh.jpg" width="1400" height="1050" alt="《月台彼端的一瞬 勿忘花濑》主视觉图"></figure>
+  </section>
+
+  <section class="work" id="erinys" style="--c:var(--arina)">
+    <a class="back" href="#works">← <span class="ja">作品一覧</span><span class="zh">作品一览</span></a>
+    <div class="mono">STAR ARINA ／ ERINYS</div>
+    <h2><span class="ja">人質たるものの復讐曲</span><span class="zh">质子的复仇曲</span><small><span class="ja">魔法都市・狭盛にて、秘密を抱えた主従は運命に抗う</span><span class="zh">在魔法都市·狭盛，怀抱秘密的主从向命运抗争</span></small></h2>
+    <p class="meta"><span class="ja">小説</span><span class="zh">小说</span></p>
+    <p class="body ja">魔法の才がないからと、家にいちばん惜しまれなかった少年が、人質として北へ送られる。夜の海を渡る舟の上で、彼は復讐だけをやめないと決める。</p>
+    <p class="body zh">因为没有魔法的才能，他成了家里最不值得可惜的那一个，被当作质子送往北方。渡过夜海的船上，少年决定，唯独复仇不会停下。</p>
+    <ul class="gates">
+      <li><a href="https://kakuyomu.jp/works/2912051595382885288"><span class="k"><span class="ja">小説を読む</span><span class="zh">阅读小说</span></span><span class="n"><span class="ja">カクヨム</span><span class="zh">Kakuyomu</span></span><span class="go" aria-hidden="true">↗</span></a></li>
+    </ul>
+  </section>
+
+  <section class="end">
+    <div><img src="jhg/holdings.png" width="700" height="172" alt="江河ホールディングス JIEMHAE HOLDINGS" style="display:block;height:44px;width:auto;margin-bottom:10px"><div class="mono">© JHG (JiemHaeGroup)</div></div>
+  </section>
 </main>
-<footer>© JiemHaeGroup</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('lang-toggle');
+  function set(l){root.lang=l; try{localStorage.setItem('jhg-lang',l)}catch(e){}}
+  try{var s=localStorage.getItem('jhg-lang'); if(s==='zh-Hans'||s==='ja') root.lang=s}catch(e){}
+  btn.addEventListener('click',function(){set(root.lang==='ja'?'zh-Hans':'ja')});
+  root.classList.add('js');
+
+  // 作品の紹介ページ: アドレスの #名前 で切り替える
+  var works=['asagiri','stella','kairos','hanase','erinys'];
+  function route(){
+    var h=location.hash.replace('#',''), on=works.indexOf(h)>=0;
+    document.querySelectorAll('.work').forEach(function(w){w.classList.toggle('on',w.id===h)});
+    if(on){document.body.dataset.view=h; window.scrollTo(0,0);}
+    else if(document.body.dataset.view){delete document.body.dataset.view; if(typeof fit==='function') fit(); var t=h&&document.getElementById(h); if(t) t.scrollIntoView();}
+  }
+  window.addEventListener('hashchange',route);
+
+  // 合流の線を実寸で描き直す(線の太さと流れの速さを画面幅によらず一定にする)
+  var meet=document.querySelector('.meet'), svg=meet.querySelector('svg');
+  function fit(){
+    var w=meet.clientWidth, h=meet.clientHeight; if(!w||!h) return;
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);
+    svg.querySelectorAll('path').forEach(function(p){
+      var x=p.dataset.x*w/100, e=6*w/100;
+      p.setAttribute('d','M'+x+' 0 C'+x+' '+p.dataset.c1*h/100+' '+e+' '+p.dataset.c2*h/100+' '+e+' '+h);
+    });
+    svg.classList.add('px');
+  }
+  fit(); route(); if(window.ResizeObserver) new ResizeObserver(fit).observe(meet); else window.addEventListener('resize',fit);
+
+  // 見出しと川をつなぐ線は、画面に入ったときに伸びる
+  var br=document.querySelectorAll('.branch');
+  if(window.IntersectionObserver){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2});
+    br.forEach(function(b){io.observe(b)});
+  } else br.forEach(function(b){b.classList.add('in')});
+
+  // 背景: 右から左の川へ寄っていく光の粒
+  var cv=document.getElementById('drift'), cx=cv.getContext('2d'), W=0,H=0,D=1,ps=[];
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function size(){D=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0)}
+  function born(p,any){p.x=any?Math.random()*W:W+Math.random()*40;p.y=Math.random()*H;p.v=.12+Math.random()*.38;p.r=.5+Math.random()*1.3;p.a=.12+Math.random()*.45;p.g=Math.random()<.45;p.t=Math.random()*6.28;return p}
+  function tick(){
+    cx.clearRect(0,0,W,H); var bank=W*.06;
+    for(var i=0;i<ps.length;i++){var p=ps[i];
+      p.t+=.008; p.x-=p.v*(1+ (1-p.x/W)*1.4); p.y+=Math.sin(p.t)*.18+.05;
+      if(p.x<bank||p.y>H+10) born(p,false);
+      var fadeIn=Math.min(1,(p.x-bank)/120);
+      cx.globalAlpha=p.a*fadeIn; cx.fillStyle=p.g?'#d4b67e':'#f4f2ec';
+      cx.beginPath(); cx.arc(p.x,p.y,p.r,0,6.283); cx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  if(!calm){size(); var n=Math.round(Math.min(90,W*H/14000)); for(var i=0;i<n;i++) ps.push(born({},true)); window.addEventListener('resize',size); requestAnimationFrame(tick);}
+})();
+</script>
 </body>
 </html>
