@@ -29,6 +29,7 @@
   --ai-soft:#aab3c4;
   --cream:#f6f1e6;
   --foot:#d9cdb4;
+  --guide:clamp(100px,12vw,140px);
   --rule:rgba(39,34,30,.28);
   --body:"Kaisei Decol","Hiragino Mincho ProN","Yu Mincho",serif;
   --head:"Kiwi Maru","Kaisei Decol","Hiragino Maru Gothic ProN",serif;
@@ -103,7 +104,7 @@ section[id],header[id]{scroll-margin-top:62px}
 .top-grid .pt-en{text-indent:0}
 .news-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
 .news-head .pt{margin-bottom:22px}
-.news-head img{height:clamp(92px,11vw,128px);width:auto;margin-bottom:-1px}
+.news-head img{height:calc(var(--guide)*var(--k,1));width:auto;margin-bottom:-1px}
 .news{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
 .news li{display:grid;grid-template-columns:7.2em 1fr;gap:6px 16px;padding:14px 4px;border-bottom:1px solid var(--rule);font-size:16.5px;line-height:1.8}
 .news time{font-family:var(--head);color:var(--shu);letter-spacing:.06em}
@@ -198,7 +199,7 @@ section[id],header[id]{scroll-margin-top:62px}
 .cv-quote{position:absolute;top:18px;left:14px;margin:0;writing-mode:vertical-rl;font-weight:700;font-size:clamp(17px,2.3vw,23px);letter-spacing:.14em;line-height:1.7;color:#fffaf0;text-shadow:0 2px 4px rgba(14,10,8,.85),0 0 18px rgba(14,10,8,.75)}
 .cv-quote .ph{display:block}
 .cv-quote .ph+.ph{padding-top:1.4em}
-.cv-sd{justify-self:end;grid-row:1 / span 2;grid-column:2;height:clamp(96px,13vw,132px);width:auto}
+.cv-sd{justify-self:end;grid-row:1 / span 2;grid-column:2;height:calc(var(--guide)*var(--k,1));width:auto}
 .cv-panel{grid-template-columns:1fr auto;column-gap:14px}
 .cv-panel>*{grid-column:1 / -1}
 .cv-panel>.role{grid-column:1;align-self:end}
@@ -254,7 +255,7 @@ section[id],header[id]{scroll-margin-top:62px}
 .plain{max-width:760px}
 .plain p{margin:0 0 1.2em}
 .with-sd{margin-inline:auto;display:grid;grid-template-columns:auto 1fr;column-gap:26px;align-items:center}
-.with-sd img{grid-row:1 / span 2;height:clamp(140px,22vw,220px);width:auto}
+.with-sd img{grid-row:1 / span 2;height:calc(clamp(140px,22vw,220px)*var(--k,1));width:auto}
 .with-sd p{font-size:17px}
 .with-sd p:first-of-type{align-self:end}
 .with-sd p:last-of-type{align-self:start}
@@ -299,7 +300,8 @@ footer>.tear{top:-30px}
 .lineup a .nm{display:inline-block;margin-top:10px;padding:2px 12px 3px;background:rgba(251,248,241,.86);border:1px solid var(--rule);transition:border-color .3s,color .3s}
 .lineup a:hover .nm,.lineup a:focus-visible .nm{border-color:var(--shu);color:var(--shu)}
 .lineup a:hover img{filter:drop-shadow(0 0 6px rgba(255,250,240,.95))}
-.lineup img{height:clamp(110px,21vw,260px);transition:filter .3s}
+.lineup img{height:calc(clamp(70px,21vw,260px)*var(--k,1));max-width:none;transition:filter .3s}
+@media (max-width:640px){:root{--guide:84px}}
 /* 動画の入口：再生の印 */
 .movie-card{box-shadow:0 10px 26px rgba(39,34,30,.18)}
 .movie-card .play{position:absolute;left:14%;top:30%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:rgba(18,14,11,.42);border:2px solid rgba(255,250,240,.9);box-shadow:0 0 22px rgba(0,0,0,.35);transition:background .3s}
@@ -325,15 +327,15 @@ footer>.tear{top:-30px}
 .sub h4{margin-top:10px}
 /* ページの題の横に、ちびの案内役 */
 .pt-wrap{position:relative}
-.pt-wrap .guide{position:absolute;right:0;bottom:-6px;height:clamp(96px,13vw,150px);width:auto}
-@media (max-width:640px){.pt-wrap .pt{margin-bottom:28px}.pt-wrap .guide{height:84px;right:-4px;bottom:auto;top:-10px}}
+.pt-wrap .guide{position:absolute;right:0;bottom:-6px;height:calc(var(--guide)*var(--k,1));width:auto}
+@media (max-width:640px){.pt-wrap .pt{margin-bottom:28px}.pt-wrap .guide{right:-4px;bottom:auto;top:-10px}}
 .cg-grid button{transition:box-shadow .3s,border-color .3s}
 .cg-grid button:hover{border-color:var(--shu);box-shadow:0 10px 24px rgba(39,34,30,.22)}
 .with-sd img{filter:drop-shadow(0 8px 10px rgba(39,34,30,.18))}
 /* 末尾：制服の五人がホームに並ぶ */
 footer{margin-top:0;padding-top:8px;background:var(--foot);border-top:0}
 .parade{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,2vw,26px);padding:26px 0 0;margin-bottom:6px;border-bottom:3px double var(--ink)}
-.parade img{height:clamp(74px,10vw,128px);width:auto}
+.parade img{height:calc(clamp(74px,10vw,128px)*var(--k,1));width:auto}
 .pagetop{justify-self:end;font:inherit;font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.24em;color:var(--ink);background:none;border:1px solid var(--ink);padding:6px 14px;cursor:pointer;min-height:38px}
 .pagetop:hover{color:var(--shu);border-color:var(--shu)}
 footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
@@ -344,6 +346,7 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   .spec div{grid-template-columns:1fr;gap:0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cv-fig{transition:none}}
+@media (max-width:420px){.lineup{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.lineup a{white-space:normal}.lineup .nm{padding:2px 4px 3px;line-height:1.35;word-break:keep-all}}
 </style>
 </head>
 <body>
@@ -415,7 +418,7 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 <section class="sec" id="news">
   <div class="wrap top-grid">
     <div>
-      <div class="news-head"><h2 class="pt"><span class="pt-en">NEWS</span><span class="pt-ja"><span class="ja">お知らせ</span><span class="zh">最新消息</span></span></h2><img src="assets/img/sd_shiina.webp" height="2048" loading="lazy" alt=""></div>
+      <div class="news-head"><h2 class="pt"><span class="pt-en">NEWS</span><span class="pt-ja"><span class="ja">お知らせ</span><span class="zh">最新消息</span></span></h2><img style="--k:1.0" src="assets/img/sd_shiina.webp" height="2048" loading="lazy" alt=""></div>
       <ul class="news">
         <li><time datetime="2026-11-29">2026.11.29</time><span><span class="ja">公式サイト（予告版）を公開しました。</span><span class="zh">官方网站（预告版）已上线。</span></span></li>
         <li><time datetime="2026-11-27">2026.11.27</time><a href="#movie"><span class="ja">PVを公開しました。</span><span class="zh">PV已公开。</span></a></li>
@@ -429,7 +432,7 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   </div>
   <div class="wrap stage">
     <p class="stage-head"><b>CHARACTER</b><span><span class="ja">登場人物</span><span class="zh">登场人物</span></span></p>
-    <div class="lineup"><a href="#chara" data-pick="akitsu"><span class="fig"><img src="assets/img/sd_akitsu.webp" height="2048" loading="lazy" alt=""></span><span class="nm"><span class="ja">秋津 栞</span><span class="zh">秋津 栞</span></span></a><a href="#chara" data-pick="hinata"><span class="fig"><img src="assets/img/sd_hinata.webp" height="2048" loading="lazy" alt=""></span><span class="nm"><span class="ja">雲雀 ひなた</span><span class="zh">云雀 日向</span></span></a><a href="#chara" data-pick="kotoha"><span class="fig"><img src="assets/img/sd_kotoha.webp" height="2048" loading="lazy" alt=""></span><span class="nm"><span class="ja">八坂 琴葉</span><span class="zh">八坂 琴叶</span></span></a><a href="#chara" data-pick="takano"><span class="fig"><img src="assets/img/sd_takano.webp" height="2048" loading="lazy" alt=""></span><span class="nm"><span class="ja">高野 奏海</span><span class="zh">高野 奏海</span></span></a><a href="#chara" data-pick="ayano"><span class="fig"><img src="assets/img/sd_ayano.webp" height="2048" loading="lazy" alt=""></span><span class="nm"><span class="ja">綾乃</span><span class="zh">绫乃</span></span></a></div>
+    <div class="lineup"><a href="#chara" data-pick="akitsu"><span class="fig"><img style="--k:1.0" src="assets/img/sd_akitsu.webp" height="2048" loading="lazy" alt=""></span><span class="nm"><span class="ja">秋津 栞</span><span class="zh">秋津 栞</span></span></a><a href="#chara" data-pick="hinata"><span class="fig"><img style="--k:1.158" src="assets/img/sd_hinata.webp" height="2048" loading="lazy" alt=""></span><span class="nm"><span class="ja">雲雀 ひなた</span><span class="zh">云雀 日向</span></span></a><a href="#chara" data-pick="kotoha"><span class="fig"><img style="--k:0.957" src="assets/img/sd_kotoha.webp" height="2048" loading="lazy" alt=""></span><span class="nm"><span class="ja">八坂 琴葉</span><span class="zh">八坂 琴叶</span></span></a><a href="#chara" data-pick="takano"><span class="fig"><img style="--k:1.158" src="assets/img/sd_takano.webp" height="2048" loading="lazy" alt=""></span><span class="nm"><span class="ja">高野 奏海</span><span class="zh">高野 奏海</span></span></a><a href="#chara" data-pick="ayano"><span class="fig"><img style="--k:0.957" src="assets/img/sd_ayano.webp" height="2048" loading="lazy" alt=""></span><span class="nm"><span class="ja">綾乃</span><span class="zh">绫乃</span></span></a></div>
   </div>
 </section>
 <div class="vista" role="img" aria-label="花瀬の渓谷と赤い鉄橋"><span class="tear" aria-hidden="true"></span>
@@ -488,7 +491,7 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
         <span class="cv-mark" id="cv-mark" aria-hidden="true"><span class="ja">秋津 栞</span><span class="zh">秋津 栞</span></span>
         <div class="cv-panel" role="tabpanel" id="cp-akitsu" aria-labelledby="tab-akitsu">
           <span class="role"><span class="ja">二年・若鉄</span><span class="zh">高二・若铁</span></span>
-          <img class="cv-sd" src="assets/img/sd_akitsu.webp" height="2048" loading="lazy" alt="">
+          <img style="--k:1.0" class="cv-sd" src="assets/img/sd_akitsu.webp" height="2048" loading="lazy" alt="">
           <h3 class="cv-h"><span class="ja">秋津 栞</span><span class="zh">秋津 栞</span></h3>
           <p class="memo"><span class="ja">毎朝、練石の乗り換えで会う。どの車両に乗るかは、たいてい秋津が決める。返事が早くて、紙の角を揃える。花瀬に着いてから、言葉が丁寧になった。</span><span class="zh">每天早上，在练石换乘时都会遇到她。上哪节车厢，多半是秋津说了算。回答很快，纸的边角一定对齐。到了花濑以后，她说话变得客气了。</span></p>
           <div class="outfits" role="group"><span class="lbl"><span class="ja">衣装</span><span class="zh">服装</span></span><button type="button" data-who="akitsu" data-fit="a" aria-pressed="true"><span class="ja">私服</span><span class="zh">便服</span></button><button type="button" data-who="akitsu" data-fit="b" aria-pressed="false"><span class="ja">浴衣</span><span class="zh">浴衣</span></button><button type="button" data-who="akitsu" data-fit="c" aria-pressed="false"><span class="ja">着物</span><span class="zh">和服</span></button></div>
@@ -501,7 +504,7 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 
         <div class="cv-panel" role="tabpanel" id="cp-hinata" aria-labelledby="tab-hinata" hidden>
           <span class="role"><span class="ja">二年・若鉄</span><span class="zh">高二・若铁</span></span>
-          <img class="cv-sd" src="assets/img/sd_hinata.webp" height="2048" loading="lazy" alt="">
+          <img style="--k:1.158" class="cv-sd" src="assets/img/sd_hinata.webp" height="2048" loading="lazy" alt="">
           <h3 class="cv-h"><span class="ja">雲雀 ひなた</span><span class="zh">云雀 日向</span></h3>
           <p class="memo"><span class="ja">走る。声が大きい。写真は、いつも斜め。購買のメロンパンは、二個とも買う。一年のときは部室に一度も来なかったのに、今は来る。理由は、言わない。</span><span class="zh">爱跑。嗓门大。拍的照片总是歪的。小卖部的菠萝包，两个都要买。高一时一次也没来过活动室，现在却会来。理由，她不说。</span></p>
           <div class="outfits" role="group"><span class="lbl"><span class="ja">衣装</span><span class="zh">服装</span></span><button type="button" data-who="hinata" data-fit="a" aria-pressed="true"><span class="ja">私服</span><span class="zh">便服</span></button><button type="button" data-who="hinata" data-fit="b" aria-pressed="false"><span class="ja">浴衣</span><span class="zh">浴衣</span></button></div>
@@ -514,7 +517,7 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 
         <div class="cv-panel" role="tabpanel" id="cp-kotoha" aria-labelledby="tab-kotoha" hidden>
           <span class="role"><span class="ja">一年・若鉄</span><span class="zh">高一・若铁</span></span>
-          <img class="cv-sd" src="assets/img/sd_kotoha.webp" height="2048" loading="lazy" alt="">
+          <img style="--k:0.957" class="cv-sd" src="assets/img/sd_kotoha.webp" height="2048" loading="lazy" alt="">
           <h3 class="cv-h"><span class="ja">八坂 琴葉</span><span class="zh">八坂 琴叶</span></h3>
           <p class="memo"><span class="ja">幼なじみ。いつも半歩前に立って、首をかしげて笑う。学校は、僕の行くところに決めたらしい。言ったことは、やる。</span><span class="zh">青梅竹马。总是站在半步之前，歪着头笑。上哪所学校，好像是照着我选的。说过的事，一定会做。</span></p>
           <div class="outfits" role="group"><span class="lbl"><span class="ja">衣装</span><span class="zh">服装</span></span><button type="button" data-who="kotoha" data-fit="a" aria-pressed="true"><span class="ja">私服</span><span class="zh">便服</span></button><button type="button" data-who="kotoha" data-fit="b" aria-pressed="false"><span class="ja">浴衣</span><span class="zh">浴衣</span></button></div>
@@ -527,7 +530,7 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 
         <div class="cv-panel" role="tabpanel" id="cp-takano" aria-labelledby="tab-takano" hidden>
           <span class="role"><span class="ja">三年・生徒会／弓道部</span><span class="zh">高三・学生会／弓道部</span></span>
-          <img class="cv-sd" src="assets/img/sd_takano.webp" height="2048" loading="lazy" alt="">
+          <img style="--k:1.158" class="cv-sd" src="assets/img/sd_takano.webp" height="2048" loading="lazy" alt="">
           <h3 class="cv-h"><span class="ja">高野 奏海</span><span class="zh">高野 奏海</span></h3>
           <p class="memo"><span class="ja">三年。生徒会で、弓道部で、若鉄の部員ではない。だから部室でも座らない。合宿には、監督として来た。語尾は「のだ」。</span><span class="zh">高三。学生会，弓道部，不是若铁的社员，所以在活动室里也不坐下。合宿是以监督的身份来的。句尾总带着“的说”。</span></p>
           <div class="outfits" role="group"><span class="lbl"><span class="ja">衣装</span><span class="zh">服装</span></span><button type="button" data-who="takano" data-fit="a" aria-pressed="true"><span class="ja">私服</span><span class="zh">便服</span></button><button type="button" data-who="takano" data-fit="b" aria-pressed="false"><span class="ja">浴衣</span><span class="zh">浴衣</span></button></div>
@@ -540,7 +543,7 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 
         <div class="cv-panel" role="tabpanel" id="cp-ayano" aria-labelledby="tab-ayano" hidden>
           <span class="role"><span class="ja">花瀬の少女</span><span class="zh">花濑的少女</span></span>
-          <img class="cv-sd" src="assets/img/sd_ayano.webp" height="2048" loading="lazy" alt="">
+          <img style="--k:0.957" class="cv-sd" src="assets/img/sd_ayano.webp" height="2048" loading="lazy" alt="">
           <h3 class="cv-h"><span class="ja">綾乃</span><span class="zh">绫乃</span></h3>
           <p class="memo"><span class="ja">花瀬で会った、着物の少女。苗字は言わない。指を折って数える。つぶあんが好きらしい。</span><span class="zh">在花濑遇见的，穿和服的少女。不肯说自己的姓。数数时会扳手指。好像喜欢红豆粒馅。</span></p>
         </div>
@@ -582,7 +585,7 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 <div class="view" id="view-movie" hidden>
 <section class="sec" id="pv">
   <div class="wrap">
-    <div class="pt-wrap"><h2 class="pt"><span class="pt-en">MOVIE</span><span class="pt-ja"><span class="ja">ムービー</span><span class="zh">影像</span></span></h2><img class="guide" src="assets/img/sd_yuzuki.webp" width="1485" height="2048" loading="lazy" alt=""></div>
+    <div class="pt-wrap"><h2 class="pt"><span class="pt-en">MOVIE</span><span class="pt-ja"><span class="ja">ムービー</span><span class="zh">影像</span></span></h2><img style="--k:1.048" class="guide" src="assets/img/sd_yuzuki.webp" width="1485" height="2048" loading="lazy" alt=""></div>
     <div class="pv-frame ja">
       <video controls playsinline preload="none" poster="assets/video/poster_ja.jpg" src="assets/video/pv_ja.mp4"></video>
     </div>
@@ -596,7 +599,7 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 <div class="view" id="view-cg" hidden>
 <section class="sec">
   <div class="wrap">
-    <div class="pt-wrap"><h2 class="pt"><span class="pt-en">GALLERY</span><span class="pt-ja"><span class="ja">ギャラリー</span><span class="zh">画廊</span></span></h2><img class="guide" src="assets/img/sd_kaede.webp" width="1324" height="2048" loading="lazy" alt=""></div>
+    <div class="pt-wrap"><h2 class="pt"><span class="pt-en">GALLERY</span><span class="pt-ja"><span class="ja">ギャラリー</span><span class="zh">画廊</span></span></h2><img style="--k:1.048" class="guide" src="assets/img/sd_kaede.webp" width="1324" height="2048" loading="lazy" alt=""></div>
     <ul class="cg-grid">
       <li class="rv"><button type="button" data-full="assets/img/cg03.webp"><img src="assets/img/cg03_s.webp" width="640" height="360" loading="lazy" alt=""></button></li>
       <li class="rv"><button type="button" data-full="assets/img/cg04.webp"><img src="assets/img/cg04_s.webp" width="640" height="360" loading="lazy" alt=""></button></li>
@@ -615,7 +618,7 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   <div class="wrap">
     <h2 class="pt"><span class="pt-en">SPECIAL</span><span class="pt-ja"><span class="ja">特典</span><span class="zh">特典</span></span></h2>
     <div class="plain with-sd">
-      <img src="assets/img/sd_hozumi.webp" height="2048" loading="lazy" alt="">
+      <img style="--k:0.899" src="assets/img/sd_hozumi.webp" height="2048" loading="lazy" alt="">
       <p><span class="ja">特典は、ただいま準備中です。</span><span class="zh">特典正在准备中。</span></p>
       <p><span class="ja">内容が決まりしだい、このページでお知らせします。</span><span class="zh">内容确定后，会在本页面公布。</span></p>
     </div>
@@ -626,7 +629,7 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 <div class="view" id="view-product" hidden>
 <section class="sec">
   <div class="wrap">
-    <div class="pt-wrap"><h2 class="pt"><span class="pt-en">SPEC</span><span class="pt-ja"><span class="ja">製品情報</span><span class="zh">产品信息</span></span></h2><img class="guide" src="assets/img/sd_riku.webp" width="1112" height="2048" loading="lazy" alt=""></div>
+    <div class="pt-wrap"><h2 class="pt"><span class="pt-en">SPEC</span><span class="pt-ja"><span class="ja">製品情報</span><span class="zh">产品信息</span></span></h2><img style="--k:0.979" class="guide" src="assets/img/sd_riku.webp" width="1112" height="2048" loading="lazy" alt=""></div>
     <dl class="spec">
       <div><dt><span class="ja">タイトル</span><span class="zh">标题</span></dt><dd><span class="ja">ホーム越しの刹那　わすれな花瀬</span><span class="zh">月台彼端的一瞬　勿忘花濑</span></dd></div>
       <div><dt><span class="ja">ジャンル</span><span class="zh">类型</span></dt><dd><span class="ja">青春と鉄道の恋愛群像劇（ADV）</span><span class="zh">青春与铁道的恋爱群像剧（ADV）</span></dd></div>
@@ -652,7 +655,7 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 <footer id="end">
   <span class="tear" aria-hidden="true"></span>
   <div class="wrap">
-    <div class="parade" aria-hidden="true"><img src="assets/img/sd_akitsu_sei.webp" width="1386" height="2048" loading="lazy" alt=""><img src="assets/img/sd_hinata_sei.webp" width="1181" height="2048" loading="lazy" alt=""><img src="assets/img/sd_shiina.webp" width="1174" height="2048" loading="lazy" alt=""><img src="assets/img/sd_kotoha_sei.webp" width="1181" height="2048" loading="lazy" alt=""><img src="assets/img/sd_takano_sei.webp" width="1189" height="2048" loading="lazy" alt=""></div>
+    <div class="parade" aria-hidden="true"><img style="--k:0.938" src="assets/img/sd_akitsu_sei.webp" width="1386" height="2048" loading="lazy" alt=""><img style="--k:1.0" src="assets/img/sd_hinata_sei.webp" width="1181" height="2048" loading="lazy" alt=""><img style="--k:1.0" src="assets/img/sd_shiina.webp" width="1174" height="2048" loading="lazy" alt=""><img style="--k:0.938" src="assets/img/sd_kotoha_sei.webp" width="1181" height="2048" loading="lazy" alt=""><img style="--k:1.048" src="assets/img/sd_takano_sei.webp" width="1189" height="2048" loading="lazy" alt=""></div>
     <div class="foot">
     <div class="logos">
       <img src="assets/img/logo_series_ink.png" width="1400" height="573" loading="lazy" alt="ホーム越しの刹那">
