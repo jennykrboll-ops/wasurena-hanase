@@ -128,6 +128,7 @@ section[id],header[id]{scroll-margin-top:62px}
 .cover{position:relative;background:var(--paper);color:var(--cream);overflow:hidden}
 .cover-wide{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 80px)}
 .cover[hidden]{display:none}
+.cover-wide picture{display:contents}
 .cover-wide img{width:100%;height:100%;object-fit:cover;object-position:center bottom}
 .cover-tall{display:none}
 .catch{position:absolute;margin:0;writing-mode:vertical-rl;font-weight:700;letter-spacing:.08em;line-height:1.55;color:#fffaf0;text-shadow:0 2px 4px rgba(14,10,8,.85),0 0 22px rgba(14,10,8,.7),0 0 44px rgba(14,10,8,.45)}
@@ -144,7 +145,7 @@ section[id],header[id]{scroll-margin-top:62px}
 @media (max-width:700px){
   .cover-wide{display:none}
   .cover-tall{display:block}
-  .koma{position:relative;background-image:url("assets/img/hero_2400.webp");background-repeat:no-repeat}
+  .koma{position:relative;background-image:url("assets/img/hero_2560.webp");background-image:-webkit-image-set(url("assets/img/hero_2560.webp") 1x,url("assets/img/hero_3840.webp") 2x);background-image:image-set(url("assets/img/hero_2560.webp") 1x,url("assets/img/hero_3840.webp") 2x);background-repeat:no-repeat}
   .koma-a{aspect-ratio:8/9;background-size:200% auto;background-position:left top;clip-path:polygon(0 0,100% 0,100% 93%,0 100%)}
   .koma-b{aspect-ratio:1000/1406;background-size:250% auto;background-position:right top;margin-top:-5.5%;clip-path:polygon(0 5%,100% 0,100% 100%,0 100%)}
  .koma-a .tanzaku{right:14px;font-size:max(16px,4.5vw);padding-top:62px}
@@ -360,7 +361,7 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 
   <!-- 横長の画面：一枚の絵の中に置く -->
   <div class="cover-wide">
-    <img src="assets/img/hero_2400.webp" width="2400" height="1350" alt="ホームを通過する列車の向こうに立つ着物の少女と、振り向く秋津栞" data-zh-alt="列车驶过月台，对面站着穿和服的少女，近处是回过头的秋津栞">
+    <picture><source media="(max-width:700px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="assets/img/hero_1920.webp" srcset="assets/img/hero_1280.webp 1280w, assets/img/hero_1920.webp 1920w, assets/img/hero_2560.webp 2560w, assets/img/hero_3840.webp 3840w" sizes="100vw" width="3840" height="2160" fetchpriority="high" alt="ホームを通過する列車の向こうに立つ着物の少女と、振り向く秋津栞" data-zh-alt="列车驶过月台，对面站着穿和服的少女，近处是回过头的秋津栞"></picture>
     <p class="catch">
       <span class="ja js-catch-ja"><span class="ph">発車のベルが</span><span class="ph">鳴るまえに、</span><span class="ph">言えるだろうか。</span></span>
       <span class="zh js-catch-zh"><span class="ph">在发车铃</span><span class="ph">响起之前，</span><span class="ph">能说出口吗？</span></span>
