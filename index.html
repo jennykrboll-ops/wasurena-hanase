@@ -67,12 +67,15 @@ a{color:inherit;text-underline-offset:.25em} :focus-visible{outline:2px solid va
 .creed .mt{font:800 clamp(36px,5.6vw,72px)/1.3 var(--font-display);letter-spacing:.14em}
 .creed .sub{font:500 clamp(13px,1.45vw,18px)/2.1 var(--font-display);letter-spacing:.14em;color:var(--ink-soft);padding-top:.4em}
 .creed em{font-style:normal;color:var(--gold)}
+.subm{display:none!important}
 .creed{animation:unroll 2.4s .4s cubic-bezier(.45,0,.2,1) both}
 @keyframes unroll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 </style>
 <section class="hero home" id="top">
   <div>
     <h1 class="word"><img src="jhg/jhg.png" width="1400" height="831" alt="JHG JiemHaeGroup"></h1>
+    <p class="subm ja">江と河が合流するように、<br>人々の思いが合流する。</p>
+    <p class="subm zh">如江河汇流，<br>人们的心意也在此相汇。</p>
   </div>
   <div class="creed ja"><p class="mt">人々と<em>繋がる</em></p><p class="sub">江と河が合流するように、<br>人々の思いが合流する。</p></div>
   <div class="creed zh"><p class="mt">与人<em>相连</em></p><p class="sub">如江河汇流，<br>人们的心意也在此相汇。</p></div>
@@ -107,8 +110,10 @@ a{color:inherit;text-underline-offset:.25em} :focus-visible{outline:2px solid va
   .src.sr{--i:2;height:13.6vw;margin-top:.7vw}
   .src.sg{--i:3;height:13.6vw;margin-top:.7vw}
   .creed .mt{font-weight:500;font-size:clamp(30px,9.4vw,42px);letter-spacing:.22em;line-height:1.25}
-  .creed .sub{font-size:clamp(12px,3.3vw,14px);letter-spacing:.16em;line-height:2}
-  .creed{gap:clamp(10px,3.4vw,18px)}
+  .creed .sub{display:none}
+  .hero{gap:clamp(14px,5vw,24px);align-items:center}
+  .word img{width:100%}
+  html:not([lang="zh-Hans"]) .subm.ja,html[lang="zh-Hans"] .subm.zh{display:block!important;margin:clamp(18px,5.5vw,28px) 0 0;font:500 clamp(13px,3.6vw,15px)/2 var(--font-display);letter-spacing:.14em;color:var(--ink-soft);animation:rise 1.4s .5s both}
 }
 </style>
 <div class="meet home">
