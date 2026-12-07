@@ -98,21 +98,34 @@ a{color:inherit;text-underline-offset:.25em} :focus-visible{outline:2px solid va
 .src.sa{left:38%;height:clamp(26px,6.7vw,104px);transform:translateX(-17.5%)}
 .src.sr{left:58%;height:clamp(23px,6vw,92px);transform:translateX(-11%)}
 .src.sg{left:78%;height:clamp(23px,6vw,92px);transform:translateX(-12%)}
+.meet .sp{stroke:var(--river);stroke-width:3}
+@media (max-width:640px){
+  .meet{--row:25vw;height:calc(var(--row) * 4 + 2vw);margin-top:clamp(36px,10vw,56px)}
+  .src,.src.sm,.src.sa,.src.sr,.src.sg{bottom:auto;margin:0;left:33%;transform:none;top:calc(var(--i) * var(--row))}
+  .src.sm{--i:0;height:11.6vw;margin-top:1.7vw}
+  .src.sa{--i:1;height:15vw}
+  .src.sr{--i:2;height:13.6vw;margin-top:.7vw}
+  .src.sg{--i:3;height:13.6vw;margin-top:.7vw}
+  .creed .mt{font-weight:500;font-size:clamp(30px,9.4vw,42px);letter-spacing:.22em;line-height:1.25}
+  .creed .sub{font-size:clamp(12px,3.3vw,14px);letter-spacing:.16em;line-height:2}
+  .creed{gap:clamp(10px,3.4vw,18px)}
+}
 </style>
 <div class="meet home">
   <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-    <path class="w" pathLength="1" data-x="78" data-c1="64" data-c2="32" d="M78 0 C78 64 6 32 6 100"/>
-    <path class="w" pathLength="1" data-x="58" data-c1="60" data-c2="36" d="M58 0 C58 60 6 36 6 100"/>
-    <path class="a" pathLength="1" data-x="38" data-c1="56" data-c2="40" d="M38 0 C38 56 6 40 6 100"/>
-    <path class="m" pathLength="1" data-x="17" data-c1="52" data-c2="44" d="M17 0 C17 52 6 44 6 100"/>
-    <path class="m" pathLength="1" data-x="18" data-c1="52" data-c2="44" d="M18 0 C18 52 6 44 6 100"/>
-    <path class="m" pathLength="1" data-x="19" data-c1="52" data-c2="44" d="M19 0 C19 52 6 44 6 100"/>
-    <path class="f fw" pathLength="100" style="animation-delay:-2.1s,3.2s" data-x="78" data-c1="64" data-c2="32" d="M78 0 C78 64 6 32 6 100"/>
-    <path class="f fw" pathLength="100" style="animation-delay:-3.4s,3.2s" data-x="58" data-c1="60" data-c2="36" d="M58 0 C58 60 6 36 6 100"/>
-    <path class="f fa" pathLength="100" data-x="38" data-c1="56" data-c2="40" d="M38 0 C38 56 6 40 6 100"/>
-    <path class="f fm" pathLength="100" style="animation-delay:-0.0s,3.2s" data-x="17" data-c1="52" data-c2="44" d="M17 0 C17 52 6 44 6 100"/>
-    <path class="f fm" pathLength="100" style="animation-delay:-1.3s,3.2s" data-x="18" data-c1="52" data-c2="44" d="M18 0 C18 52 6 44 6 100"/>
-    <path class="f fm" pathLength="100" style="animation-delay:-2.6s,3.2s" data-x="19" data-c1="52" data-c2="44" d="M19 0 C19 52 6 44 6 100"/>
+    <path class="w" pathLength="1" data-i="3" data-o="0" data-x="78" data-c1="64" data-c2="32" d="M78 0 C78 64 6 32 6 100"/>
+    <path class="w" pathLength="1" data-i="2" data-o="0" data-x="58" data-c1="60" data-c2="36" d="M58 0 C58 60 6 36 6 100"/>
+    <path class="a" pathLength="1" data-i="1" data-o="0" data-x="38" data-c1="56" data-c2="40" d="M38 0 C38 56 6 40 6 100"/>
+    <path class="m" pathLength="1" data-i="0" data-o="-1" data-x="17" data-c1="52" data-c2="44" d="M17 0 C17 52 6 44 6 100"/>
+    <path class="m" pathLength="1" data-i="0" data-o="0" data-x="18" data-c1="52" data-c2="44" d="M18 0 C18 52 6 44 6 100"/>
+    <path class="m" pathLength="1" data-i="0" data-o="1" data-x="19" data-c1="52" data-c2="44" d="M19 0 C19 52 6 44 6 100"/>
+    <path class="f fw" pathLength="100" style="animation-delay:-2.1s,3.2s" data-i="3" data-o="0" data-x="78" data-c1="64" data-c2="32" d="M78 0 C78 64 6 32 6 100"/>
+    <path class="f fw" pathLength="100" style="animation-delay:-3.4s,3.2s" data-i="2" data-o="0" data-x="58" data-c1="60" data-c2="36" d="M58 0 C58 60 6 36 6 100"/>
+    <path class="f fa" pathLength="100" data-i="1" data-o="0" data-x="38" data-c1="56" data-c2="40" d="M38 0 C38 56 6 40 6 100"/>
+    <path class="f fm" pathLength="100" style="animation-delay:-0.0s,3.2s" data-i="0" data-o="-1" data-x="17" data-c1="52" data-c2="44" d="M17 0 C17 52 6 44 6 100"/>
+    <path class="f fm" pathLength="100" style="animation-delay:-1.3s,3.2s" data-i="0" data-o="0" data-x="18" data-c1="52" data-c2="44" d="M18 0 C18 52 6 44 6 100"/>
+    <path class="f fm" pathLength="100" style="animation-delay:-2.6s,3.2s" data-i="0" data-o="1" data-x="19" data-c1="52" data-c2="44" d="M19 0 C19 52 6 44 6 100"/>
+    <path class="sp" d=""/>
   </svg>
   <img class="src sm" src="jhg/minkyu.png" width="900" height="243" alt="MINKYU 閩南急行電鐵">
   <img class="src sa" src="jhg/star-arina.png" width="800" height="293" alt="STAR ARINA スターアリナ">
@@ -344,16 +357,27 @@ html[lang="zh-Hans"] .gates a.zh{display:flex}
 
   // 合流の線を実寸で描き直す(線の太さと流れの速さを画面幅によらず一定にする)
   var meet=document.querySelector('.meet'), svg=meet.querySelector('svg');
+  var phone=window.matchMedia?matchMedia('(max-width:640px)'):{matches:false};
   function fit(){
     var w=meet.clientWidth, h=meet.clientHeight; if(!w||!h) return;
     svg.setAttribute('viewBox','0 0 '+w+' '+h);
-    svg.querySelectorAll('path').forEach(function(p){
-      var x=p.dataset.x*w/100, e=6*w/100;
-      p.setAttribute('d','M'+x+' 0 C'+x+' '+p.dataset.c1*h/100+' '+e+' '+p.dataset.c2*h/100+' '+e+' '+h);
+    var e=6*w/100, sp=svg.querySelector('.sp'), logos=meet.querySelectorAll('.src'), mr=meet.getBoundingClientRect(), first=h;
+    svg.querySelectorAll('path[data-x]').forEach(function(p){
+      if(phone.matches){
+        // スマホ: ロゴを縦に並べ、それぞれから左の川へ支流が流れこむ
+        var r=logos[p.dataset.i].getBoundingClientRect(), x0=r.left-mr.left-6, y0=r.top-mr.top+r.height/2+p.dataset.o*3;
+        var ye=Math.min(h, y0+(r.height>0?mr.width*.2:60));
+        if(ye<first) first=ye;
+        p.setAttribute('d','M'+x0+' '+y0+' C'+(e+(x0-e)*.3)+' '+y0+' '+e+' '+(y0+(ye-y0)*.3)+' '+e+' '+ye);
+      } else {
+        var x=p.dataset.x*w/100;
+        p.setAttribute('d','M'+x+' 0 C'+x+' '+p.dataset.c1*h/100+' '+e+' '+p.dataset.c2*h/100+' '+e+' '+h);
+      }
     });
+    sp.setAttribute('d', phone.matches ? 'M'+e+' '+first+' V'+h : '');
     svg.classList.add('px');
   }
-  fit(); route(); if(window.ResizeObserver) new ResizeObserver(fit).observe(meet); else window.addEventListener('resize',fit);
+  fit(); route(); window.addEventListener('load',fit); if(window.ResizeObserver) new ResizeObserver(fit).observe(meet); else window.addEventListener('resize',fit);
 
   // 見出しと川をつなぐ線は、画面に入ったときに伸びる
   var br=document.querySelectorAll('.branch');
