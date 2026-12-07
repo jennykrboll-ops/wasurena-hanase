@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>わすれな花瀬　特別デモ版</title>
+<link rel="icon" href="../demo/game/logo/home_logo.png">
+<style>
+:root{--washi:#f3ede1;--sumi:#24211d;--usuzumi:#6b655c;--shu:#b8412c;--line:#d8cfbf}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--washi);color:var(--sumi);
+  font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif SC","Songti SC",serif}
+body{background-image:radial-gradient(rgba(120,100,70,.06) 1px,transparent 1px),radial-gradient(rgba(120,100,70,.04) 1px,transparent 1px);
+  background-size:7px 7px,13px 13px;background-position:0 0,3px 5px}
+main{max-width:620px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 22px 60px}
+h1{font-size:clamp(30px,8vw,46px);font-weight:600;letter-spacing:.14em;margin:18px 0 4px}
+.sub{color:var(--usuzumi);letter-spacing:.2em;margin:0 0 26px}
+.seal{float:right;width:64px;height:64px;margin:8px 0 0 12px;opacity:.92}
+p{line-height:1.9;margin:.6em 0}
+.zh{color:var(--usuzumi);font-size:.92em}
+.bar{position:relative;height:10px;border-bottom:1px solid var(--line);margin:22px 0 8px}
+.bar i{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--shu);transition:width .25s}
+.num{font-variant-numeric:tabular-nums;color:var(--usuzumi);font-size:.95em;min-height:1.6em}
+button{font:inherit;color:var(--sumi);background:transparent;border:1px solid var(--sumi);padding:.7em 1.6em;
+  letter-spacing:.18em;cursor:pointer;border-radius:2px}
+button.go{border-color:var(--shu);color:var(--shu);font-size:1.15em;padding:.8em 2.4em}
+button:disabled{opacity:.35;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0}
+.small button{font-size:.88em;padding:.5em 1em;letter-spacing:.08em}
+input[type=text]{font:inherit;font-size:1.1em;letter-spacing:.12em;padding:.55em .7em;width:100%;max-width:330px;
+  background:rgba(255,255,255,.5);border:none;border-bottom:1px solid var(--sumi);outline:none;text-transform:uppercase}
+.msg{color:var(--shu);min-height:1.5em}
+.hr{border:none;border-top:1px solid var(--line);margin:34px 0 18px}
+.hide{display:none}
+small{color:var(--usuzumi)}
+</style>
+</head>
+<body>
+<main>
+  <img class="seal" src="../demo/game/mats/SEAL1.webp" alt="">
+  <h1>わすれな花瀬</h1>
+  <p class="sub">特別デモ版　序章〜第二章</p>
+
+  <section id="s-key" class="hide">
+    <p>お渡ししたキーを入れてください。<br><span class="zh">请输入您收到的密钥。</span></p>
+    <div class="row"><input id="key" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"></div>
+    <div class="row"><button id="b-key">入る　进入</button></div>
+    <p class="msg" id="keymsg"></p>
+  </section>
+
+  <section id="s-load" class="hide">
+    <p>遊ぶ前に、ゲームの素材をすべて読みこみます（約 <b id="total">–</b> MB）。Wi-Fi のつながった所でどうぞ。一度読みこめば、次からはすぐに始まります。<br>
+    <span class="zh">开始前会先下载全部游戏素材（约 <span id="total2">–</span> MB）。建议在 Wi-Fi 环境下进行。下载一次后，下次即可直接开始。</span></p>
+    <div class="row"><button id="b-load">読みこむ　开始下载</button></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="num" id="num"></div>
+    <p class="msg" id="loadmsg"></p>
+  </section>
+
+  <section id="s-play" class="hide">
+    <p>準備ができました。<br><span class="zh">准备完成。</span></p>
+    <div class="row"><button class="go" id="b-play">はじめる　开始游戏</button></div>
+  </section>
+
+  <section id="s-nosup" class="hide">
+    <p class="msg">このブラウザでは遊べません。新しい Chrome・Safari・Edge・Firefox でひらいてください（プライベートブラウズでは素材を保存できません）。<br>
+    <span class="zh">此浏览器无法运行游戏。请使用最新版的 Chrome、Safari、Edge 或 Firefox（无痕/隐私模式下无法保存素材）。</span></p>
+  </section>
+
+  <hr class="hr">
+  <p><b>セーブについて</b>　<span class="zh">关于存档</span></p>
+  <p>セーブはこのブラウザの中に残ります。ブラウザのデータを消したり、Safari でしばらくサイトを開かなかったりすると消えることがあるので、ときどきファイルに書き出しておくと安心です。<br>
+  <span class="zh">存档保存在此浏览器中。清除浏览器数据，或在 Safari 中长时间未打开本站时，存档可能会消失。建议不时导出为文件备份。</span></p>
+  <div class="row small">
+    <button id="b-exp">セーブを書き出す　导出存档</button>
+    <button id="b-imp">セーブを読みこむ　导入存档</button>
+    <input id="f-imp" type="file" accept=".json,application/json" class="hide">
+  </div>
+  <p class="msg" id="savemsg"></p>
+  <div class="row small"><button id="b-clear">読みこんだ素材を消す　删除已下载的素材</button></div>
+  <p><small>© 2026 内嶋つまる／若宮高校鉄旅同好会／STAR ARINA／JiemHaeGroup／JHGame</small></p>
+</main>
+<script>
+(function(){
+'use strict';
+var ED='demo2', PFX='hd2:', SPECIAL=true, PUBBASE='../demo/game/';
+var $=function(i){return document.getElementById(i)};
+function show(id){['s-key','s-load','s-play','s-nosup'].forEach(function(s){$(s).classList.toggle('hide',s!==id)})}
+var MB=function(n){return (n/1048576).toFixed(n<1048576*10?1:0)};
+var busy=false;
+window.addEventListener('beforeunload',function(e){if(busy){e.preventDefault();e.returnValue='';}});
+
+if(!('serviceWorker' in navigator)||!window.caches||!window.crypto||!crypto.subtle){show('s-nosup');return;}
+var swReady=navigator.serviceWorker.register('sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
+
+var MAN=null;
+function cacheName(){return 'hanase-'+ED+'-'+MAN.ver}
+var MARK=new URL('__done__',location.href).href;
+function gameURL(p){return new URL('game/'+p,location.href).href}
+
+// ---- 暗号（特別デモ版） ----
+var te=new TextEncoder();
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
+function norm(k){return String(k).toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1')}
+var MK=null;
+function unwrap(key){
+  var n=norm(key);
+  return crypto.subtle.digest('SHA-256',te.encode('hanase-key:'+n)).then(function(h){
+    var id=hex(h).slice(0,16);
+    return fetch('keys.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(K){
+      var e=K[id]; if(!e) throw new Error('nokey');
+      return crypto.subtle.importKey('raw',te.encode(n),'PBKDF2',false,['deriveKey']).then(function(pk){
+        return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(e.s),iterations:e.n||200000,hash:'SHA-256'},pk,{name:'AES-GCM',length:256},false,['decrypt']);
+      }).then(function(kek){
+        return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.i)},kek,b64(e.w));
+      }).then(function(raw){
+        return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+      });
+    });
+  });
+}
+function dec(buf){var u=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},MK,u.slice(12))}
+var TYPES={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json',
+  webp:'image/webp',png:'image/png',jpg:'image/jpeg',mp4:'video/mp4',m4a:'audio/mp4',mp3:'audio/mpeg',wav:'audio/wav',wasm:'application/wasm',
+  woff2:'font/woff2',woff:'font/woff',ttf:'font/ttf',otf:'font/otf'};
+function typeOf(p){return TYPES[(p.split('.').pop()||'').toLowerCase()]||'application/octet-stream'}
+
+// ---- 読みこみ ----
+function start(){
+  return fetch('manifest.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){
+    MAN=m; $('total').textContent=$('total2').textContent=MB(m.total);
+    return caches.open(cacheName()).then(function(c){return c.match(MARK)}).then(function(done){
+      if(done){ show('s-play'); return; }
+      if(SPECIAL && !MK){
+        var k=localStorage.getItem(PFX+'__key');
+        if(k){ return unwrap(k).then(function(mk){MK=mk;show('s-load')},function(){show('s-key')}); }
+        show('s-key'); return;
+      }
+      show('s-load');
+    });
+  });
+}
+$('b-key').onclick=function(){
+  var k=$('key').value; $('keymsg').textContent='';
+  if(norm(k).length<16){$('keymsg').textContent='キーの字が足りません。　密钥长度不足。';return;}
+  $('b-key').disabled=true;
+  unwrap(k).then(function(mk){MK=mk;localStorage.setItem(PFX+'__key',norm(k));show('s-load');$('b-load').click();},
+    function(e){$('keymsg').textContent='キーが違います。もう一度お確かめください。　密钥不正确，请再次确认。';})
+    .then(function(){$('b-key').disabled=false});
+};
+$('key').addEventListener('keydown',function(e){if(e.key==='Enter')$('b-key').click()});
+
+function fill(){
+  var name=cacheName(), c, done=0, total=MAN.total, t0=Date.now();
+  busy=true; $('b-load').disabled=true; $('loadmsg').textContent='';
+  function tick(){
+    $('bar').style.width=(100*done/total).toFixed(1)+'%';
+    var s=(Date.now()-t0)/1000, sp=done/Math.max(s,0.5);
+    $('num').textContent=MB(done)+' / '+MB(total)+' MB　'+(100*done/total).toFixed(0)+'%'+(s>3&&sp>0&&done<total?'　あと約 '+Math.ceil((total-done)/sp/60)+' 分':'');
+  }
+  // 前の版の Cache にあって中身の同じものは、読み直さずに写す
+  function old(p,h){
+    return caches.keys().then(function(ks){
+      ks=ks.filter(function(k){return k.indexOf('hanase-'+ED+'-')===0&&k!==name});
+      return ks.reduce(function(pr,k){return pr.then(function(r){return r||caches.open(k).then(function(oc){return oc.match(gameURL(p))}).then(function(r){return r&&r.headers.get('x-h')===h?r:null})})},Promise.resolve(null));
+    });
+  }
+  function put(p,h,body,type){
+    var hd=new Headers({'Content-Type':type,'x-h':h,'Content-Length':String(body.byteLength)});
+    return c.put(gameURL(p),new Response(body,{status:200,headers:hd}));
+  }
+  function one(it){
+    // it: [path, size, hash, (secret id)]
+    var p=it[0],sz=it[1],h=it[2],sid=it[3];
+    return c.match(gameURL(p)).then(function(r){
+      if(r&&r.headers.get('x-h')===h) return;
+      return old(p,h).then(function(o){
+        if(o) return c.put(gameURL(p),o);
+        var src=sid?('s/'+sid+'.bin'):(PUBBASE+p);
+        var tries=0;
+        function go(){
+          return fetch(src,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status+' '+p);return r.arrayBuffer()})
+            .then(function(b){return sid?dec(b):b})
+            .then(function(b){return put(p,h,b,typeOf(p))})
+            .catch(function(e){if(++tries<4)return new Promise(function(ok){setTimeout(ok,1500*tries)}).then(go);throw e});
+        }
+        return go();
+      });
+    }).then(function(){done+=sz;tick();});
+  }
+  function files(){
+    if(!SPECIAL) return Promise.resolve(MAN.files);
+    // 特別デモ版：秘密の分の一覧は暗号の中
+    return fetch('s/idx.bin',{cache:'no-cache'}).then(function(r){return r.arrayBuffer()}).then(dec).then(function(b){
+      var sec=JSON.parse(new TextDecoder().decode(b));
+      return MAN.files.concat(sec);
+    });
+  }
+  return caches.open(name).then(function(cc){c=cc;return files()}).then(function(list){
+    var q=list.slice().sort(function(a,b){return a[0]==='index.html'?1:b[0]==='index.html'?-1:0}), i=0, N=6;
+    function worker(){if(i>=q.length)return Promise.resolve();var it=q[i++];return one(it).then(worker)}
+    var ws=[];for(var k=0;k<N;k++)ws.push(worker());
+    return Promise.all(ws);
+  }).then(function(){
+    return c.put(MARK,new Response('ok'));
+  }).then(function(){
+    // 古い版の素材を片付ける
+    return caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('hanase-'+ED+'-')===0&&k!==name}).map(function(k){return caches.delete(k)}))});
+  }).then(function(){
+    return swReady.then(function(r){r.active&&r.active.postMessage('reset')});
+  }).then(function(){busy=false;tick();show('s-play');},function(e){
+    busy=false; $('b-load').disabled=false;
+    var q=/quota/i.test(e&&e.name+e.message);
+    $('loadmsg').innerHTML=q?'端末の空きが足りないか、保存が許されていません（プライベートブラウズなど）。<br><span class="zh">设备空间不足，或不允许保存（例如无痕模式）。</span>'
+      :'読みこみが止まりました。もう一度「読みこむ」を押すと、続きから読みます。<br><span class="zh">下载中断。再次点击“开始下载”即可从中断处继续。</span>';
+    console.error(e);
+  });
+}
+$('b-load').onclick=function(){
+  var need=MAN.total;
+  (navigator.storage&&navigator.storage.estimate?navigator.storage.estimate():Promise.resolve(null)).then(function(est){
+    if(est&&est.quota&&est.quota-est.usage<need*1.1){
+      $('loadmsg').innerHTML='端末の空きが足りないかもしれません（あと約 '+MB(need)+' MB 要ります）。このまま読みこみます。<br><span class="zh">设备空间可能不足（约需 '+MB(need)+' MB），将继续尝试下载。</span>';
+    }
+    return fill();
+  });
+};
+$('b-play').onclick=function(){ swReady.then(function(){ location.href='game/index.html'; }); };
+
+// ---- セーブの書き出し・読みこみ ----
+$('b-exp').onclick=function(){
+  var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf(PFX)===0&&k!==PFX+'__key')d[k.slice(PFX.length)]=localStorage.getItem(k)}
+  if(!Object.keys(d).length){$('savemsg').textContent='まだセーブがありません。　还没有存档。';return;}
+  var o={game:'wasurena-hanase',edition:ED,at:new Date().toISOString(),data:d};
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));
+  var t=new Date(),z=function(n){return('0'+n).slice(-2)};
+  a.download='hanase_'+ED+'_save_'+t.getFullYear()+z(t.getMonth()+1)+z(t.getDate())+'.json';
+  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);
+  $('savemsg').textContent='書き出しました。　已导出。';
+};
+var armed=false;
+$('b-imp').onclick=function(){$('f-imp').click()};
+$('f-imp').onchange=function(){
+  var f=this.files[0];if(!f)return;
+  f.text().then(function(t){
+    var o=JSON.parse(t);
+    if(o.game!=='wasurena-hanase'||!o.data)throw new Error('bad');
+    if(o.edition!==ED){$('savemsg').textContent='別の版のセーブです（'+o.edition+'）。　这是其他版本的存档。';return;}
+    // いまのセーブは消さずに、ファイルの中身で上書きする
+    Object.keys(o.data).forEach(function(k){localStorage.setItem(PFX+k,o.data[k])});
+    $('savemsg').textContent='読みこみました（'+Object.keys(o.data).length+' 件）。　已导入。';
+  }).catch(function(){$('savemsg').textContent='セーブのファイルではないようです。　这不是存档文件。';});
+  this.value='';
+};
+$('b-clear').onclick=function(){
+  if(!armed){armed=true;this.textContent='もう一度押すと消します（セーブは残ります）　再按一次即删除（存档会保留）';return;}
+  caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('hanase-'+ED+'-')===0}).map(function(k){return caches.delete(k)}))})
+    .then(function(){return swReady.then(function(r){r.active&&r.active.postMessage('reset')})})
+    .then(function(){location.reload()});
+};
+start().catch(function(e){console.error(e);$('loadmsg').textContent='読みこみの準備に失敗しました。ページを開き直してください。';show('s-load');});
+})();
+</script>
+</body>
+</html>
