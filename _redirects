@@ -1,6 +1,6 @@
 # NAI Mixer は mixer.jiemhae.co.uk に引っ越し済み。旧住所はすべて転送する
 /nai-mixer   https://mixer.jiemhae.co.uk/        301
 /nai-mixer/* https://mixer.jiemhae.co.uk/:splat  301
-# MINKYU（閩南急行鉄道）のホームページは minkyu.jiemhae.co.uk で公開している。こちらの住所は転送する
+# MINKYU（閩南急行鉄道）のホームページは minkyu.jiemhae.co.uk で公開している（保管庫は jennykrboll-ops/minkyu）。こちらの住所は転送する
 /minkyu      https://minkyu.jiemhae.co.uk/       302
 /minkyu/*    https://minkyu.jiemhae.co.uk/:splat 302

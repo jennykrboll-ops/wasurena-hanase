@@ -1,6 +1,0 @@
-// minkyu.jiemhae.co.uk 用。このフォルダの中身だけを、サークルのサイトとは別の場所として公開する設定
-{
-  "name": "jhg-minkyu",
-  "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./" }
-}
