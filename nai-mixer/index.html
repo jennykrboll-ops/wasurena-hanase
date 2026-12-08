@@ -221,7 +221,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 @keyframes introLogo{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 @keyframes introName{from{opacity:0}to{opacity:1}}
 /* 写真の壁 */
-.hist{gap:5px;grid-auto-flow:dense;align-items:start}.tile{border-radius:22px}
+.hist{column-gap:5px;row-gap:0;grid-auto-rows:2px;grid-auto-flow:dense}
+.tile{border-radius:22px;aspect-ratio:auto;height:calc(100% - 5px);grid-row-end:span 150}
 .tile.wide{grid-column:span 2}
 .tile span{font-size:16px;font-weight:700;padding:34px 14px 12px;letter-spacing:.01em}
 #histCount{font-size:12px}
@@ -1563,9 +1564,10 @@ async function generate() {             // 生成ボタンのクリックから�
                  negative: req.body.parameters.negative_prompt, model: req.body.model, sec: Math.round((Date.now() - t0) / 100) / 10, blob};
     setPending(false); show(rec); openSheet('view');
     if (usedShot >= 0) { done.add(usedShot); renderShots(); }
+    try { const th = await makeThumb(blob); rec.thumb = th.blob; rec.tw = th.w; rec.th = th.h; } catch (e) {}      // 一覧用の小さな写しも一緒に保存する
     const kept = await histAdd(rec);
     msg(kept ? T('生成しました。残したい画像は「保存・共有」で写真に入れてください。') : T('生成しました（履歴には保存できませんでした。今すぐ写真に保存してください）。'));
-    histRender();
+    if (kept) histPrepend(rec); else histRender();
   } catch (e) { setPending(false); if (sheetOpen === 'view') openSheet(''); msg(e.message, 'err'); }
   lastDone = Date.now(); busy = false; $('go').textContent = T('生成');
   setTimeout(() => { $('go').disabled = false; }, MIN_INTERVAL);
@@ -1672,22 +1674,55 @@ async function histPage(beforeId, n) {                   // 新しい順に n �
   } catch (e) { return []; }
 }
 let histUrls = [], histLast = null, histShown = 0;
-async function histRender(more) {
-  if (!more) { histUrls.forEach(u => URL.revokeObjectURL(u)); histUrls = []; histLast = null; histShown = 0; $('hist').replaceChildren(); }
-  const page = await histPage(histLast, HIST_PAGE), total = (await histKeys()).length;
-  page.forEach(r => { const u = URL.createObjectURL(r.blob); histUrls.push(u); histLast = r.id; histShown++;
-    const i = el('img', {src: u, alt: r.label, loading: 'lazy'});
-    const t = el('button', {className: 'tile', type: 'button'}); t.append(i); if (r.label) t.append(el('span', {}, r.label));
-    const fit = (w, h) => { if (!(w > 0 && h > 0)) return; t.style.aspectRatio = w + ' / ' + h; t.classList.toggle('wide', w / h > 1.15); };
-    if (r.settings) fit(r.settings.width, r.settings.height);
-    i.addEventListener('load', () => fit(i.naturalWidth, i.naturalHeight));       // 記録と実物が違っても、実物の形に合わせる
-    t.onclick = () => { show(r); openSheet('view'); };
-    $('hist').append(t); });
+async function makeThumb(blob) {                         // 一覧用の小さな写し（長辺480px・JPEG）。一覧では元の大きな画像を開かないので、軽く動く
+  const img = await loadImage(blob), k = Math.min(1, 480 / Math.max(img.naturalWidth, img.naturalHeight));
+  const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(img.naturalWidth * k)); cv.height = Math.max(1, Math.round(img.naturalHeight * k));
+  cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+  const t = await new Promise(ok => cv.toBlob(ok, 'image/jpeg', 0.82)); if (!t) throw new Error('thumb');
+  return {blob: t, w: img.naturalWidth, h: img.naturalHeight};
+}
+async function histPatch(id, patch) {                    // 保存済みの1枚に、あとから項目を足す（小さな写しなど）
+  try { const d = await db(), tx = d.transaction('hist', 'readwrite'), st = tx.objectStore('hist'), r = await idb(st.get(id)); if (r) st.put(Object.assign(r, patch)); await txDone(tx); } catch (e) {}
+}
+function makeTile(r) {
+  const t = el('button', {className: 'tile', type: 'button'}), i = el('img', {alt: r.label || '', loading: 'lazy', decoding: 'async'});
+  const fit = (w, h) => { if (!(w > 0 && h > 0)) return; const ratio = w / h; if (Math.abs(ratio - t._ratio) < 0.002) return; t._ratio = ratio; t.classList.toggle('wide', ratio > 1.15); wallLayout(); };
+  t._ratio = 2 / 3;
+  if (r.tw && r.th) fit(r.tw, r.th); else if (r.settings) fit(r.settings.width, r.settings.height);
+  const use = b => { const u = URL.createObjectURL(b); histUrls.push(u); i.src = u; };
+  if (r.thumb) use(r.thumb);
+  else makeThumb(r.blob).then(th => { use(th.blob); fit(th.w, th.h); r.thumb = th.blob; r.tw = th.w; r.th = th.h; histPatch(r.id, {thumb: th.blob, tw: th.w, th: th.h}); })
+    .catch(() => { use(r.blob); i.addEventListener('load', () => fit(i.naturalWidth, i.naturalHeight), {once: true}); });      // 作れなければ元の画像をそのまま使う
+  t.append(i); if (r.label) t.append(el('span', {}, r.label));
+  t.onclick = () => { show(r); openSheet('view'); };
+  return t;
+}
+let wallRaf = 0;
+function wallLayout() {                                  // 高さの違う画像を、すき間なく積む。1コマ2pxの細かい行に、高さぶんだけまたがらせる
+  if (wallRaf) return;
+  wallRaf = requestAnimationFrame(() => { wallRaf = 0; const box = $('hist'), w = box.clientWidth; if (!w) return;
+    const cs = getComputedStyle(box), cols = cs.gridTemplateColumns.split(' ').filter(Boolean).length || 2, gap = parseFloat(cs.columnGap) || 0, col = (w - gap * (cols - 1)) / cols;
+    for (const t of box.children) { const wide = t.classList.contains('wide') && cols > 1, tw = wide ? col * 2 + gap : col;
+      t.style.gridRowEnd = 'span ' + Math.max(1, Math.round((tw / (t._ratio || 2 / 3) + gap) / 2)); } });
+}
+if (window.ResizeObserver) new ResizeObserver(wallLayout).observe($('hist')); else addEventListener('resize', wallLayout);
+async function histCountShow() {
+  const total = (await histKeys()).length;
   $('wallHint').hidden = total > 0; $('histNote').hidden = !total;
   $('histCount').textContent = total ? total + T('枚保存中（上限') + HIST_MAX + T('枚。超えると古い順に消えます）') : T('まだありません。');
   $('histMore').hidden = histShown >= total;
   if (navigator.storage && navigator.storage.estimate) { try { const e = await navigator.storage.estimate();
     if (e.usage != null) $('histCount').textContent += T('　使用量 約') + Math.round(e.usage / 1048576) + 'MB'; } catch (e) {} }
+}
+async function histRender(more) {
+  if (!more) { histUrls.forEach(u => URL.revokeObjectURL(u)); histUrls = []; histLast = null; histShown = 0; $('hist').replaceChildren(); }
+  const page = await histPage(histLast, HIST_PAGE);
+  page.forEach(r => { histLast = r.id; histShown++; $('hist').append(makeTile(r)); });
+  wallLayout(); await histCountShow();
+}
+async function histPrepend(rec) {                        // 生成した1枚だけを先頭に足す。一覧を作り直さない
+  if (histLast == null) histLast = rec.id;
+  histShown++; $('hist').prepend(makeTile(rec)); wallLayout(); await histCountShow();
 }
 
 /* ---------- リンクで届いたプロンプト（#p=...）。入力するだけで、生成はしない ---------- */
