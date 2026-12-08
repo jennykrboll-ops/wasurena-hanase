@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ページが見つかりません｜JHG</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/jhg/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=Noto+Serif+SC:wght@700&family=Shippori+Mincho+B1:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:dark;--paper:#000;--ink:#f4f2ec;--soft:#aba89f;--line:#2c2a26;--gold:#d4b67e}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%;background:var(--paper);color:var(--ink)}
+body{font-family:"Zen Kaku Gothic New","Noto Sans SC",sans-serif;line-height:1.9;display:flex;min-height:100vh;min-height:100svh}
+.river{width:2px;background:linear-gradient(var(--ink) 0 55%,var(--gold) 55% 70%,transparent 70%);margin-left:clamp(18px,6vw,64px);flex:none}
+main{padding:clamp(48px,12vh,120px) clamp(20px,6vw,64px);max-width:640px;align-self:center}
+.logo{width:96px;height:auto;display:block;margin-bottom:40px;opacity:.9}
+.code{font-family:"DM Mono",monospace;color:var(--gold);letter-spacing:.3em;font-size:13px}
+h1{font-family:"Shippori Mincho B1","Noto Serif SC",serif;font-weight:800;font-size:clamp(26px,5vw,38px);line-height:1.5;margin:12px 0 20px}
+p{color:var(--soft);font-size:15px}
+nav{margin-top:40px;border-top:1px solid var(--line)}
+nav a{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}
+nav a span{color:var(--soft);font-family:"DM Mono",monospace;font-size:12px;align-self:center}
+nav a:hover,nav a:focus-visible{color:var(--gold)}
+.lang{position:fixed;top:16px;right:16px;background:none;border:0;color:var(--soft);font:inherit;font-size:13px;cursor:pointer;padding:6px}
+[data-zh]{display:none}
+html[lang=zh-Hans] [data-ja]{display:none}
+html[lang=zh-Hans] [data-zh]{display:revert}
+html[lang=zh-Hans] body{font-family:"Noto Sans SC",sans-serif}
+</style>
+</head>
+<body>
+<button class="lang" type="button" aria-label="表示言語を切り替える / 切换语言">日本語｜中文</button>
+<div class="river" aria-hidden="true"></div>
+<main>
+  <img class="logo" src="/jhg/jhg.png" alt="JHG JiemHaeGroup">
+  <div class="code">404</div>
+  <h1 data-ja>この先に、道はありませんでした。</h1>
+  <h1 data-zh>这条路，走到这里就断了。</h1>
+  <p data-ja>流れが変わったのか、まだ水が来ていないのか。アドレスをもう一度確かめるか、下の入り口から戻ってください。</p>
+  <p data-zh>也许河道改了方向，也许水还没流到这里。请再确认一次网址，或从下面的入口回去。</p>
+  <nav>
+    <a href="/"><b data-ja>JHGのトップへ</b><b data-zh>返回 JHG 首页</b><span>jiemhae.co.uk</span></a>
+    <a href="/star-arina/hanase/"><b data-ja>わすれな花瀬 公式サイト</b><b data-zh>勿忘花濑 官方网站</b><span>/star-arina/hanase/</span></a>
+  </nav>
+</main>
+<script>
+(function(){
+  var h=document.documentElement,k="jhg-lang";
+  function set(l){h.lang=l;try{localStorage.setItem(k,l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem(k)}catch(e){}
+  if(saved==="zh-Hans"||(!saved&&/^zh/i.test(navigator.language||"")))h.lang="zh-Hans";
+  document.querySelector(".lang").addEventListener("click",function(){set(h.lang==="ja"?"zh-Hans":"ja")});
+})();
+</script>
+</body>
+</html>

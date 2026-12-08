@@ -1,0 +1,3 @@
+# NAI Mixer は mixer.jiemhae.co.uk に引っ越し済み。旧住所はすべて転送する
+/nai-mixer   https://mixer.jiemhae.co.uk/        301
+/nai-mixer/* https://mixer.jiemhae.co.uk/:splat  301
