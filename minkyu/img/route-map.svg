@@ -1,0 +1,1410 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="5400" height="4530" viewBox="0 0 5400 4530" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Sans, PingFang SC, Microsoft YaHei, sans-serif">
+<rect width="5400" height="4530" fill="#F3F0E8"></rect>
+<path d="M5400.0 1190.0 L4800.0 1190.0 L4686.0 1304.0 L4686.0 1511.0 L5070.0 1511.0 L5214.0 1655.0 L5214.0 2198.0 L4524.0 2198.0 L4524.0 2588.0 L4344.0 2588.0 L4344.0 2222.0 L4116.0 2222.0 L4062.0 2276.0 L4062.0 2540.0 L3822.0 2780.0 L3174.0 2780.0 L2790.0 2396.0 L2790.0 2257.0 L2748.0 2215.0 L2160.0 2215.0 L2110.0 2265.0 L2110.0 2354.0 L1680.0 2354.0 L1620.0 2336.0 L1446.0 2336.0 L1446.0 3620.0 L1290.0 3620.0 L1290.0 3365.0 L1180.0 3255.0 L1010.0 3085.0 L775.0 2850.0 L745.0 2880.0 L1000.0 3135.0 L1040.0 3175.0 L1040.0 3605.0 L1262.0 3605.0 L1262.0 3668.0 L1500.0 3668.0 L1500.0 3815.0 L900.0 3815.0 L900.0 3920.0 L5400.0 3920.0Z" fill="#CFE3EE"></path><path d="M1446.0 2484.0 L1300.0 2484.0 L1300.0 2508.0 L1446.0 2508.0Z" fill="#CFE3EE"></path>
+<path d="M420.0 740.0 L420.0 1046.0 L684.0 1310.0 L684.0 2150.0 L640.0 2194.0 L640.0 2447.0 L742.0 2549.0 L742.0 2800.0 L760.0 2818.0 L760.0 2866.0" fill="none" stroke="#CFE3EE" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M40.0 2770.0 L742.0 2770.0" fill="none" stroke="#CFE3EE" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M2715.0 1505.0 L3750.0 1505.0 L3930.0 1685.0 L5100.0 1685.0 L5154.0 1604.0" fill="none" stroke="#CFE3EE" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M1584.0 2456.0 L1800.0 2456.0 L1800.0 2402.0 L1902.0 2402.0 L1902.0 2456.0 L2748.0 2456.0 L3216.0 2924.0 L3216.0 3530.0 L3120.0 3746.0 L1680.0 3746.0 L1584.0 3680.0Z" fill="#F3F0E8" stroke="#B9CFDB" stroke-width="2" stroke-linejoin="round"></path>
+<path d="M1488.0 3554.0 L1551.0 3554.0 L1566.0 3590.0 L1545.0 3632.0 L1494.0 3632.0 L1476.0 3593.0Z" fill="#F3F0E8" stroke="#B9CFDB" stroke-width="2" stroke-linejoin="round"></path>
+<path d="M3420.0 2840.0 L3645.0 2840.0 L3900.0 3095.0 L3900.0 3230.0 L3705.0 3230.0 L3420.0 2945.0Z" fill="#F3F0E8" stroke="#B9CFDB" stroke-width="2" stroke-linejoin="round"></path>
+<path d="M3480.0 3524.0 L3750.0 3500.0 L3900.0 3545.0 L4200.0 3530.0 L4230.0 3680.0 L3990.0 3740.0 L3720.0 3725.0 L3510.0 3710.0Z" fill="#F3F0E8" stroke="#B9CFDB" stroke-width="2" stroke-linejoin="round"></path>
+<path d="M2400.0 2240.0 L2478.0 2240.0 L2490.0 2306.0 L2412.0 2318.0Z" fill="#F3F0E8" stroke="#B9CFDB" stroke-width="2" stroke-linejoin="round"></path>
+<text x="2805" y="3506" font-size="64" font-weight="700" fill="#D2CABB" text-anchor="middle" letter-spacing="10">廈門島</text>
+<text x="1300.0" y="3090.0" font-size="64" font-weight="700" fill="#D2CABB" text-anchor="middle" letter-spacing="10">海滄</text>
+<text x="1600.0" y="1800.0" font-size="64" font-weight="700" fill="#D2CABB" text-anchor="middle" letter-spacing="10">集美</text>
+<text x="2700" y="1850" font-size="64" font-weight="700" fill="#D2CABB" text-anchor="middle" letter-spacing="10">同安</text>
+<text x="3600" y="2510" font-size="64" font-weight="700" fill="#D2CABB" text-anchor="middle" letter-spacing="10">翔安</text>
+<text x="3645" y="3170" font-size="64" font-weight="700" fill="#D2CABB" text-anchor="middle" letter-spacing="10">大嶝</text>
+<text x="3870" y="3800" font-size="64" font-weight="700" fill="#D2CABB" text-anchor="middle" letter-spacing="10">金門</text>
+<text x="250.0" y="2850.0" font-size="64" font-weight="700" fill="#D2CABB" text-anchor="middle" letter-spacing="10">漳州</text>
+<text x="3750" y="1190" font-size="64" font-weight="700" fill="#D2CABB" text-anchor="middle" letter-spacing="10">泉州</text>
+<text x="4680" y="2000" font-size="64" font-weight="700" fill="#D2CABB" text-anchor="middle" letter-spacing="10">晉江</text>
+<text x="4980" y="2000" font-size="64" font-weight="700" fill="#D2CABB" text-anchor="middle" letter-spacing="10">石獅</text>
+<text x="2865" y="1070" font-size="64" font-weight="700" fill="#D2CABB" text-anchor="middle" letter-spacing="10">南安</text>
+<text x="1836" y="956" font-size="64" font-weight="700" fill="#D2CABB" text-anchor="middle" letter-spacing="10">安溪</text>
+<text x="1260" y="860" font-size="64" font-weight="700" fill="#D2CABB" text-anchor="middle" letter-spacing="10">永春</text>
+<text x="525" y="650" font-size="64" font-weight="700" fill="#D2CABB" text-anchor="middle" letter-spacing="10">華安</text>
+<text x="4830" y="590" font-size="64" font-weight="700" fill="#D2CABB" text-anchor="middle" letter-spacing="10">莆田</text>
+<text x="2700" y="3875" font-size="50" font-weight="700" fill="#9DBCCD" text-anchor="middle" letter-spacing="10">廈門灣</text>
+<text x="4920" y="1355" font-size="50" font-weight="700" fill="#9DBCCD" text-anchor="middle" letter-spacing="10">泉州灣</text>
+<text x="2580.0" y="2370.0" font-size="50" font-weight="700" fill="#9DBCCD" text-anchor="middle" letter-spacing="10">同安灣</text>
+<text x="1165.0" y="3480.0" font-size="50" font-weight="700" fill="#9DBCCD" text-anchor="middle" letter-spacing="10">九龍江</text>
+<text x="4230" y="2450" font-size="50" font-weight="700" fill="#9DBCCD" text-anchor="middle" letter-spacing="10">圍頭灣</text>
+<path d="M1680.5 3581.3 L1803.7 3581.3 L1926.9 3581.3 L2050.1 3581.2 L2082.7 3581.2 L2127.6 3536.4 L2127.6 3509.8 L2127.6 3402.2 L2127.6 3222.6 L2127.6 3139.0 L2127.6 3055.4 L2127.6 2995.8 L2127.6 2888.2 L2127.6 2780.6 L2127.6 2697.0 L2127.6 2613.4 L1989.7 2613.4 L1971.7 2613.4 L1852.4 2494.0 L1852.4 2428.1 L1852.4 2308.9 L1811.2 2267.7 L1769.5 2267.7 L1662.1 2267.8 L1556.1 2267.9 L1423.3 2268.1 L1376.3 2221.1 L1328.8 2173.7 L1281.8 2126.7 L1246.2 2091.1 L1227.0 2091.1 L1159.3 2091.2 L1109.9 2091.2 L1061.6 2091.2 L1013.3 2091.3 L963.9 2091.3 L916.7 2091.3 L867.3 2091.4 L800.3 2024.4 L776.1 2000.2 L717.0 2000.2 L717.0 1688.3 L717.0 1544.3 L717.0 1400.3 L717.0 1347.4 L654.5 1285.0 L552.6 1183.0 L472.2 1102.6 L445.2 1075.7 L445.2 1000.1 L445.2 886.0 L445.2 773.2" fill="none" stroke="#1AA3C8" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M5070.9 458.7 L5032.4 497.1 L4994.0 535.5 L4955.6 574.0 L4917.1 612.4 L4878.7 650.8 L4840.3 689.3 L4801.8 727.7 L4686.0 727.7 L4570.2 727.7 L4454.3 727.7 L4338.5 727.7 L4307.7 727.7 L4215.9 819.5 L4106.4 929.0 L4100.6 929.0 L3940.0 929.0 L3779.4 929.0 L3488.3 929.0 L3392.4 929.0 L3343.9 977.5 L3343.9 1170.7 L3343.9 1504.0 L3343.9 1626.7 L3343.9 1749.4 L3195.8 1897.5 L3009.9 1897.5 L2840.9 1897.5 L2824.1 1897.5 L2644.5 1897.5 L2453.4 1897.5 L2263.8 1897.5 L1999.5 1897.4 L1794.4 1897.4 L1758.5 1933.2 L1640.0 1933.2 L1500.0 1933.2 L1423.3 1933.2 L1423.3 2268.1 L1438.2 2253.2 L1541.5 2253.3 L1556.1 2267.9 L1626.9 2338.8 L1626.9 2541.5 L1679.1 2593.5 L1757.3 2593.4 L1757.4 2609.7 L1757.4 2742.6 L1757.5 3029.7 L1627.4 3159.9" fill="none" stroke="#D61F45" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M1680.5 3581.3 L1521.8 3581.2 L1477.2 3581.2 L1411.3 3515.3 L1411.3 3281.2 L1374.8 3244.6 L1336.2 3244.6 L1231.2 3244.6 L1231.2 3222.8 L1131.9 3123.5 L1015.4 3007.0 L953.9 2945.4 L953.9 2843.1 L953.9 2750.0 L953.9 2680.9 L930.0 2657.0 L730.0 2457.0 L730.0 2250.0 L730.0 2160.0 L730.0 2090.0 L730.0 2013.2 L717.0 2000.2 L618.1 2099.1 L519.3 2197.9 L419.9 2297.3 L419.9 2316.2 L419.9 2438.2" fill="none" stroke="#35A048" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M1614.9 3147.6 L1723.4 3039.1 L1739.5 3023.0 L1739.5 2893.8 L1739.4 2742.6 L1739.4 2676.8 L1739.4 2609.7 L1725.4 2609.6 L1669.3 2609.4 L1614.3 2554.2 L1674.4 2494.0 L1852.4 2494.0 L2296.0 2493.9 L2750.6 2493.8 L3153.8 2896.9" fill="none" stroke="#EE8A1A" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M1647.7 752.9 L1780.9 886.1 L1911.9 1017.1 L2031.4 1136.7 L2031.4 1158.3 L2211.8 1158.3 L2395.0 1158.3 L2575.3 1158.2 L2594.5 1158.2 L2711.9 1275.6 L2849.0 1275.6 L2886.5 1275.6 L2981.5 1180.6 L3102.8 1059.3 L3224.2 937.9 L3233.0 929.0 L3392.4 929.0 L3392.4 1025.0 L3461.5 1025.0 L3530.7 1025.0 L3599.9 1025.0 L3669.1 1025.0 L3738.3 1025.0 L3807.4 1025.0 L3876.6 1025.0 L3945.8 1025.0 L4015.0 1025.0 L4055.4 1024.9 L4075.7 1045.3 L4124.6 1094.1 L4173.5 1143.0 L4222.4 1191.9 L4271.3 1240.8 L4315.5 1196.6 L4359.7 1152.4 L4403.9 1108.2 L4448.1 1064.0 L4492.3 1019.8 L4536.5 975.6 L4559.4 952.7 L4589.6 952.6 L4652.0 952.6 L4714.5 952.6 L4777.0 952.6 L4839.5 952.6 L4902.0 952.6 L4964.5 952.6 L5027.0 952.6 L5089.5 952.6 L5152.0 952.6 L5214.5 952.6 L5276.9 952.6 L5339.4 952.6" fill="none" stroke="#7A8591" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M3392.4 1025.0 L3488.3 929.0" fill="none" stroke="#7A8591" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M3488.3 929.0 L3488.3 779.0 L3404.3 695.0" fill="none" stroke="#C8283A" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M1851.9 3289.2 L1764.4 3289.1 L1676.9 3288.9 L1589.3 3288.8 L1589.4 3141.9 L1334.0 2886.4 L1269.5 2886.4 L1256.0 2886.4 L1219.1 2849.5 L1169.3 2799.7 L1120.5 2750.9 L1071.8 2702.1 L1023.0 2653.4 L974.2 2604.6 L925.4 2555.8 L876.6 2507.0 L866.7 2497.1 L866.7 2402.0 L827.9 2440.9 L789.1 2479.7 L750.3 2518.5 L711.5 2557.3 L672.6 2596.1 L672.6 2596.1 L618.7 2596.1 L563.8 2596.1 L508.9 2596.1 L454.0 2596.1 L372.7 2596.1 L291.4 2596.1 L210.2 2596.1 L128.9 2596.1" fill="none" stroke="#D8AE00" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M1851.9 3289.3 L1960.0 3289.3 L1960.0 3055.4 L2485.8 3055.4 L2719.8 3289.5 L2792.1 3289.6 L2864.4 3289.7 L2936.7 3289.9 L3009.0 3290.0 L3081.4 3290.1 L3153.7 3290.2 L3153.7 3159.1 L3153.8 3028.0 L3153.8 2896.9 L3326.4 2731.6 L3381.4 2731.6 L3436.4 2731.5 L3491.4 2731.5 L3546.4 2731.4 L3601.5 2731.4 L3656.5 2731.3 L3711.5 2731.3 L3766.5 2731.2 L3827.6 2670.1 L3888.7 2609.0 L3949.7 2547.9 L4010.8 2486.7 L4010.8 2433.2 L4010.8 2379.6 L4010.7 2326.0 L4010.7 2272.5 L4010.7 2218.9 L4010.7 2213.1 L4056.3 2167.4 L4056.3 2167.4 L4173.1 2167.3 L4288.3 2167.2 L4403.5 2167.2 L4496.5 2167.2 L4589.6 2167.1 L4682.7 2167.1 L4775.7 2167.1 L4775.7 2112.6 L4775.7 2058.2 L4775.7 2003.8 L4775.7 1949.3 L4775.7 1894.9 L4775.7 1879.3 L4803.7 1851.2 L4842.1 1812.8 L4880.5 1774.4 L4918.9 1736.0 L4779.1 1736.0 L4639.3 1735.9 L4499.6 1735.9 L4409.8 1735.9 L4320.0 1735.9 L4230.2 1735.9 L4140.4 1735.8 L4140.4 1689.9 L4140.4 1644.0 L4140.4 1598.1 L4140.4 1552.2 L4140.4 1506.3 L4140.4 1460.4 L4170.4 1430.4 L4200.4 1400.4 L4230.4 1370.4 L4260.4 1340.4 L4290.4 1310.4 L4320.4 1280.4" fill="none" stroke="#00998A" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M1851.9 3289.2 L1851.9 3232.4 L1852.0 3175.6 L1852.0 3118.8 L1852.0 3061.9 L1852.1 3005.1 L1852.1 2948.3 L1852.1 2891.0 L1852.2 2834.1 L1852.2 2777.4 L1852.2 2720.7 L1852.3 2664.1 L1852.3 2607.4 L1852.3 2550.7 L1852.4 2494.0 L1769.6 2411.2 L1769.5 2267.7 L1789.7 2267.6 L1845.0 2212.3 L1899.3 2158.0 L2020.0 2158.0 L2140.0 2158.0 L2264.1 2158.0 L2264.1 2099.1 L2264.0 2030.5 L2263.9 1964.7 L2263.8 1897.5 L2263.7 1814.4 L2263.6 1732.8 L2263.5 1649.8" fill="none" stroke="#1F2328" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M1851.9 3304.3 L1975.0 3304.3 L1975.0 3070.4 L2479.6 3070.4 L2713.6 3304.5 L2719.8 3304.5 L3168.7 3304.5 L3168.7 3290.2 L3168.6 2896.7 L3326.4 2731.6 L3326.4 2614.0 L3326.3 2497.9 L3242.4 2413.7 L3158.4 2329.6 L3107.6 2278.6 L3107.7 2224.7 L3107.8 2079.2 L3107.8 1998.6 L3037.1 1927.7 L2924.1 1927.6 L2734.2 1737.6 L2646.8 1649.9 L2514.2 1649.9 L2263.5 1649.8 L2129.8 1649.7 L1994.7 1649.6 L1860.9 1649.6 L1727.2 1649.5 L1590.9 1649.5 L1457.4 1649.4 L1322.5 1649.4 L1244.0 1570.9 L1167.0 1493.8 L1089.2 1416.1 L996.1 1416.1 L902.9 1416.1 L865.8 1416.1 L826.2 1455.7 L763.5 1518.4 L763.5 1518.4 L763.5 1616.0 L763.5 1709.2" fill="none" stroke="#8A3FC6" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M3766.5 2731.2 L3766.6 3147.9" fill="none" stroke="#00998A" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M1969.0 2262.0 L1969.0 2228.0 L1899.3 2158.0 L1857.0 2116.0 L1816.0 2075.0 L1745.0 2075.0 L1632.0 2075.0 L1600.0 2075.0 L1560.0 2035.0 L1500.0 1975.0 L1460.0 1935.0 L1460.0 1787.0 L1411.9 1738.7 L1322.5 1649.4 L1198.7 1649.4 L1074.8 1649.4 L951.0 1649.4" fill="none" stroke="#4E9A62" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M3766.6 3147.9 L3620.0 3001.3 L3474.2 2855.4 L3375.4 2756.6 L3358.0 2739.2 L3358.0 2497.9 L3153.8 2498.0 L3146.6 2491.1 L3009.8 2354.4 L2926.0 2270.8 L2849.2 2270.9 L2436.3 2271.0 L2282.8 2117.7 L2264.1 2099.1 L2170.0 2005.0 L2079.1 2005.0 L1929.1 2005.0 L1770.0 2005.0 L1672.0 2103.0 L1570.0 2205.0 L1420.0 2355.0 L1420.3 2452.0 L1420.3 2685.3 L1420.3 2918.5 L1420.3 3153.1 L1420.3 3384.9 L1420.3 3580.9 L1394.7 3606.5" fill="none" stroke="#E4A11B" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M1505.0 2319.0 L1492.9 2319.0 L1389.4 2422.5 L1340.0 2471.8 L1298.8 2513.1 L1287.8 2513.1 L1287.8 2573.9 L1287.7 2634.6 L1287.7 2651.1 L1256.2 2682.6 L1213.3 2725.5 L1169.3 2769.4 L1015.4 2923.3 L1015.4 3007.0" fill="none" stroke="#1F7A55" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M4620.4 1370.4 L4620.4 1490.4 L4620.4 1640.4 L4500.4 1640.4 L4365.4 1640.4 L4320.4 1640.4 L4246.3 1566.3 L4140.4 1460.4 L4080.1 1400.1 L4024.4 1400.1 L3883.9 1400.0 L3743.4 1400.0 L3602.8 1400.0 L3462.3 1400.0 L3321.8 1400.0 L3181.3 1399.9 L2944.1 1399.9 L2742.8 1399.9 L2717.2 1425.4" fill="none" stroke="#B03AB8" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M128.9 2619.9 L210.2 2619.9 L291.4 2619.9 L372.7 2619.9 L454.0 2619.9 L454.0 2716.0 L454.0 2825.1 L454.0 2892.0 L485.3 2923.4 L563.1 3001.1 L604.6 3042.7 L646.8 3084.8 L688.9 3127.0 L730.5 3168.5 L765.6 3203.7 L828.7 3266.8 L884.9 3323.0 L884.9 3345.7 L884.9 3432.1 L884.9 3519.6 L884.9 3608.1" fill="none" stroke="#A87A4E" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M128.9 2608.0 L128.9 2521.6 L128.9 2435.2 L128.9 2347.7 L128.9 2261.3 L128.9 2165.2 L128.9 2070.2 L128.9 1985.9 L128.9 1902.8 L128.9 1819.6" fill="none" stroke="#A3283C" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M4056.3 2167.4 L3975.4 2086.4 L3893.2 2004.3 L3814.2 1925.3 L3655.3 1925.4 L3496.4 1925.4" fill="none" stroke="#3B4CC0" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M3496.4 1925.4 L3233.8 1925.4 L3215.3 1907.0" fill="none" stroke="#3B4CC0" stroke-width="12.0" stroke-dasharray="20 14" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M3215.3 1907.0 L3106.4 1798.1 L3009.7 1701.5 L2914.8 1606.6 L2817.3 1509.2 L2733.4 1425.4 L2717.2 1425.4 L2717.2 1304.9 L2717.2 1184.4 L2717.1 1061.1 L2717.1 989.5 L2717.1 919.4 L2717.1 849.4 L2717.0 826.8 L2676.8 786.6" fill="none" stroke="#3B4CC0" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M2263.5 1649.8 L2228.0 1614.2 L2193.8 1580.0 L2175.6 1561.7 L2175.6 1536.3 L2175.6 1486.4 L2111.2 1486.3 L2046.7 1486.3 L1982.3 1486.3 L1919.3 1486.3 L1985.4 1420.1 L2031.4 1374.1 L2031.4 1341.5 L2031.4 1249.9 L2031.4 1158.3" fill="none" stroke="#45A535" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M2031.4 1158.3 L2176.4 1013.3 L2273.2 916.5 L2346.6 916.5 L2358.2 916.5 L2488.1 786.6 L2676.8 786.6" fill="none" stroke="#45A535" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M2676.8 786.6 L2614.1 723.9 L2551.5 661.2 L2508.9 618.7 L2477.2 618.7 L2387.9 618.7 L2298.5 618.7 L2210.6 618.7 L2095.4 618.7 L1980.1 618.7 L1864.9 618.7 L1771.3 618.7 L1680.5 618.7 L1637.3 618.7 L1603.5 585.0 L1539.5 520.9 L1539.5 520.9 L1422.8 520.9 L1306.1 520.9 L1190.9 520.9 L1074.3 520.9" fill="none" stroke="#4C82D4" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M2195.4 493.8 L2157.2 455.5 L2091.0 455.5 L1971.4 455.5 L1851.9 455.5" fill="none" stroke="#8C6A3E" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M1851.9 455.5 L1818.8 455.5 L1737.3 374.0" fill="none" stroke="#8C6A3E" stroke-width="12.0" stroke-dasharray="20 14" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M3343.9 1749.4 L3401.2 1806.7 L3413.9 1819.4 L3476.9 1819.4 L3557.8 1819.5 L3701.8 1819.5 L3878.9 1819.5 L4055.9 1819.5 L4149.7 1819.5 L4243.4 1819.5 L4337.2 1819.5 L4430.9 1819.5" fill="none" stroke="#9C2836" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M4055.9 1819.5 L4142.8 1906.4 L4229.7 1993.4 L4316.6 2080.3 L4403.5 2167.2 L4403.5 2282.5 L4403.5 2397.9 L4403.5 2511.6" fill="none" stroke="#9C2836" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M4775.7 2167.1 L4870.5 2167.1 L4966.9 2167.1 L5061.7 2167.1 L5158.1 2167.1" fill="none" stroke="#86B032" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M894.1 3624.7 L923.3 3653.9 L965.4 3696.0 L1007.5 3738.1 L1053.1 3783.7 L1122.2 3783.7 L1191.3 3783.7 L1260.4 3783.7 L1330.6 3783.7 L1400.8 3783.7" fill="none" stroke="#2F55A6" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M3584.6 3610.0 L3760.0 3610.0 L3935.4 3610.0 L4110.7 3610.0" fill="none" stroke="#D23A4B" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M1334.0 2886.4 L1594.5 2886.4 L1639.0 2886.3 L1699.2 2886.3 L1761.3 2948.4 L1800.6 2948.3 L1870.1 2948.3 L1870.1 2919.7 L1870.1 2891.0 L1920.8 2941.6 L2220.8 2941.6 L2460.9 2941.6 L2686.0 2941.5 L2896.1 2941.5 L3001.2 2941.5 L3109.3 2941.5 L3153.8 2896.9" fill="none" stroke="#E2673A" stroke-width="12.0" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M1505.0 2319.0 L1569.0 2319.0 L1632.0 2256.0 L1632.0 2075.0 L1742.0 1965.0 L1822.0 1965.0 L1822.0 1745.0 L1746.0 1669.0 L1746.0 1649.5" fill="none" stroke="#1F7A55" stroke-width="9.6" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M3153.8 2896.9 L3094.1 2896.9 L3031.2 2834.1 L2842.3 2834.1 L2504.6 2834.1 L2167.0 2834.1 L1852.2 2834.1 L1719.6 2834.1 L1638.9 2834.1 L1639.0 2886.3 L1639.0 2911.4 L1614.9 2935.6 L1614.9 3147.6 L1594.8 3167.9 L1594.9 3310.9 L1612.5 3328.5 L1612.5 3363.8 L1612.5 3412.1 L1612.6 3457.4 L1612.6 3502.7 L1612.6 3513.4 L1680.5 3581.3" fill="none" stroke="#B07A3A" stroke-width="9.6" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M1760.6 3686.1 L1919.3 3686.1 L2046.3 3686.1 L2235.3 3686.1 L2394.0 3686.1 L2543.1 3686.1 L2692.2 3686.1 L2841.3 3686.1 L2991.8 3686.1 L3074.7 3603.2 L3152.7 3525.2 L3168.7 3509.2 L3168.7 3407.0 L3168.7 3344.0" fill="none" stroke="#C07FBD" stroke-width="9.6" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M2076.6 3705.4 L2394.0 3705.4 L2300.7 3612.1 L2300.7 3546.1 L2300.7 3480.2 L2300.7 3432.2 L2282.7 3414.2 L2210.7 3414.2" fill="none" stroke="#1F9E9A" stroke-width="9.6" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M1116.0 3689.1 L1155.0 3728.1 L1206.4 3728.1 L1312.9 3728.1 L1356.0 3728.1 L1400.8 3772.9" fill="none" stroke="#1F9E9A" stroke-width="9.6" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M" fill="none" stroke="#6B7580" stroke-width="9.6" stroke-dasharray="26 16" stroke-linejoin="round" stroke-linecap="round"></path>
+<line x1="1116.0" y1="3689.1" x2="1394.7" y2="3606.5" stroke="#1F2328" stroke-width="6" stroke-dasharray="8 8"></line>
+<line x1="1556.1" y1="2267.9" x2="1505.0" y2="2319.0" stroke="#1F2328" stroke-width="6" stroke-dasharray="8 8"></line><line x1="1758.5" y1="1933.2" x2="1822.0" y2="1965.0" stroke="#1F2328" stroke-width="6" stroke-dasharray="8 8"></line><line x1="1500.0" y1="1933.2" x2="1500.0" y2="1975.0" stroke="#1F2328" stroke-width="6" stroke-dasharray="8 8"></line><line x1="1632.0" y1="2075.0" x2="1672.0" y2="2103.0" stroke="#1F2328" stroke-width="6" stroke-dasharray="8 8"></line>
+<line x1="3195.8" y1="1897.5" x2="3215.3" y2="1907.0" stroke="#1F2328" stroke-width="6" stroke-dasharray="8 8"></line>
+<line x1="2711.9" y1="1275.6" x2="2717.2" y2="1304.9" stroke="#1F2328" stroke-width="6" stroke-dasharray="8 8"></line>
+<line x1="3168.7" y1="3308.0" x2="3168.7" y2="3328.0" stroke="#1F2328" stroke-width="6" stroke-dasharray="6 6"></line>
+<line x1="884.9" y1="3608.1" x2="894.1" y2="3624.7" stroke="#1F2328" stroke-width="6" stroke-dasharray="8 8"></line>
+<line x1="1680.5" y1="3581.3" x2="1760.6" y2="3686.1" stroke="#1F2328" stroke-width="6" stroke-dasharray="8 8"></line>
+<line x1="2127.6" y1="3402.2" x2="1851.9" y2="3292.9" stroke="#1F2328" stroke-width="6" stroke-dasharray="8 8"></line>
+<line x1="2127.6" y1="3402.2" x2="2210.7" y2="3414.2" stroke="#1F2328" stroke-width="6" stroke-dasharray="8 8"></line>
+<line x1="866.7" y1="2402.0" x2="867.3" y2="2091.4" stroke="#1F2328" stroke-width="6" stroke-dasharray="8 8"></line>
+<line x1="1769.5" y1="2267.7" x2="1769.5" y2="2267.7" stroke="#1F2328" stroke-width="6" stroke-dasharray="8 8"></line>
+<line x1="1592.1" y1="3299.8" x2="1619.1" y2="3151.7" stroke="#1F2328" stroke-width="6" stroke-dasharray="8 8"></line>
+<line x1="2031.4" y1="1158.3" x2="2031.4" y2="1158.3" stroke="#1F2328" stroke-width="6" stroke-dasharray="8 8"></line>
+<line x1="2717.2" y1="1425.4" x2="2717.2" y2="1425.4" stroke="#1F2328" stroke-width="6" stroke-dasharray="8 8"></line>
+<line x1="4271.3" y1="1240.8" x2="4320.4" y2="1280.4" stroke="#1F2328" stroke-width="6" stroke-dasharray="8 8"></line>
+<line x1="4430.9" y1="1819.5" x2="4499.6" y2="1735.9" stroke="#1F2328" stroke-width="6" stroke-dasharray="8 8"></line>
+<line x1="717.0" y1="1688.3" x2="763.5" y2="1709.2" stroke="#1F2328" stroke-width="6" stroke-dasharray="8 8"></line>
+<path d="M1116.0,3689.1 L1446.0,3689.1 L1504.0,3747.1 L2010.2,3747.1 L2061.5,3695.8" fill="none" stroke="#1F9E9A" stroke-width="7" stroke-dasharray="4 12" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="1680.5" cy="3581.3" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="1803.7" cy="3581.3" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="1926.9" cy="3581.3" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="2050.1" cy="3581.2" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="2127.6" cy="3509.8" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="2127.6" cy="3402.2" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="2127.6" cy="3222.6" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="2127.6" cy="3139.0" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+
+
+<circle cx="2127.6" cy="2888.2" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="2127.6" cy="2780.6" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="2127.6" cy="2697.0" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="2127.6" cy="2613.4" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="1989.7" cy="2613.4" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="1852.4" cy="2494.0" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="1852.4" cy="2428.1" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="1769.5" cy="2267.7" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="1662.1" cy="2267.8" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="1556.1" cy="2267.9" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="1423.3" cy="2268.1" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="1376.3" cy="2221.1" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="1328.8" cy="2173.7" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="1281.8" cy="2126.7" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="1227.0" cy="2091.1" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="1159.3" cy="2091.2" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="1109.9" cy="2091.2" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="1061.6" cy="2091.2" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="1013.3" cy="2091.3" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="963.9" cy="2091.3" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="916.7" cy="2091.3" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="867.3" cy="2091.4" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="800.3" cy="2024.4" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="717.0" cy="2000.2" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="717.0" cy="1688.3" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="717.0" cy="1544.3" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="717.0" cy="1400.3" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="654.5" cy="1285.0" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="552.6" cy="1183.0" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="472.2" cy="1102.6" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="445.2" cy="1000.1" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="445.2" cy="886.0" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="445.2" cy="773.2" r="7.5" fill="#FFFFFF" stroke="#1AA3C8" stroke-width="4.5"></circle>
+<circle cx="5070.9" cy="458.7" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="5032.4" cy="497.1" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="4994.0" cy="535.5" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="4955.6" cy="574.0" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="4917.1" cy="612.4" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="4878.7" cy="650.8" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="4840.3" cy="689.3" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="4801.8" cy="727.7" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="4686.0" cy="727.7" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="4570.2" cy="727.7" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="4454.3" cy="727.7" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="4338.5" cy="727.7" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="4215.9" cy="819.5" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="4100.6" cy="929.0" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="3940.0" cy="929.0" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="3779.4" cy="929.0" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="3488.3" cy="929.0" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="3392.4" cy="929.0" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="3343.9" cy="1170.7" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="3343.9" cy="1504.0" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="3343.9" cy="1626.7" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="3343.9" cy="1749.4" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="3195.8" cy="1897.5" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="3009.9" cy="1897.5" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="2824.1" cy="1897.5" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="2644.5" cy="1897.5" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="2453.4" cy="1897.5" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="2263.8" cy="1897.5" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="1999.5" cy="1897.4" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="1758.5" cy="1933.2" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="1640.0" cy="1933.2" r="7.5" fill="#FFFFFF" stroke="#D61F45" stroke-width="4.5"></circle>
+<circle cx="1500.0" cy="1933.2" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<line x1="1614.3" y1="2541.5" x2="1626.9" y2="2554.2" stroke="#1F2328" stroke-width="30" stroke-linecap="round"></line>
+<line x1="1614.3" y1="2541.5" x2="1626.9" y2="2554.2" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></line>
+<line x1="1739.4" y1="2609.7" x2="1757.4" y2="2609.7" stroke="#1F2328" stroke-width="30" stroke-linecap="round"></line>
+<line x1="1739.4" y1="2609.7" x2="1757.4" y2="2609.7" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></line>
+<line x1="1739.4" y1="2742.6" x2="1757.4" y2="2742.6" stroke="#1F2328" stroke-width="30" stroke-linecap="round"></line>
+<line x1="1739.4" y1="2742.6" x2="1757.4" y2="2742.6" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></line>
+<line x1="1614.9" y1="3147.6" x2="1627.4" y2="3159.9" stroke="#1F2328" stroke-width="30" stroke-linecap="round"></line>
+<line x1="1614.9" y1="3147.6" x2="1627.4" y2="3159.9" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></line>
+<circle cx="1521.8" cy="3581.2" r="7.5" fill="#FFFFFF" stroke="#35A048" stroke-width="4.5"></circle>
+
+<circle cx="1336.2" cy="3244.6" r="7.5" fill="#FFFFFF" stroke="#35A048" stroke-width="4.5"></circle>
+<circle cx="1231.2" cy="3244.6" r="7.5" fill="#FFFFFF" stroke="#35A048" stroke-width="4.5"></circle>
+<circle cx="1131.9" cy="3123.5" r="7.5" fill="#FFFFFF" stroke="#35A048" stroke-width="4.5"></circle>
+<circle cx="1015.4" cy="3007.0" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="953.9" cy="2843.1" r="7.5" fill="#FFFFFF" stroke="#35A048" stroke-width="4.5"></circle>
+<circle cx="953.9" cy="2750.0" r="7.5" fill="#FFFFFF" stroke="#35A048" stroke-width="4.5"></circle>
+<circle cx="930.0" cy="2657.0" r="7.5" fill="#FFFFFF" stroke="#35A048" stroke-width="4.5"></circle>
+<circle cx="730.0" cy="2250.0" r="7.5" fill="#FFFFFF" stroke="#35A048" stroke-width="4.5"></circle>
+<circle cx="730.0" cy="2160.0" r="7.5" fill="#FFFFFF" stroke="#35A048" stroke-width="4.5"></circle>
+<circle cx="730.0" cy="2090.0" r="7.5" fill="#FFFFFF" stroke="#35A048" stroke-width="4.5"></circle>
+<circle cx="618.1" cy="2099.1" r="7.5" fill="#FFFFFF" stroke="#35A048" stroke-width="4.5"></circle>
+<circle cx="519.3" cy="2197.9" r="7.5" fill="#FFFFFF" stroke="#35A048" stroke-width="4.5"></circle>
+<circle cx="419.9" cy="2297.3" r="7.5" fill="#FFFFFF" stroke="#35A048" stroke-width="4.5"></circle>
+<circle cx="419.9" cy="2438.2" r="7.5" fill="#FFFFFF" stroke="#35A048" stroke-width="4.5"></circle>
+<circle cx="1723.4" cy="3039.1" r="7.5" fill="#FFFFFF" stroke="#EE8A1A" stroke-width="4.5"></circle>
+<circle cx="1739.5" cy="2893.8" r="7.5" fill="#FFFFFF" stroke="#EE8A1A" stroke-width="4.5"></circle>
+<circle cx="1739.4" cy="2676.8" r="7.5" fill="#FFFFFF" stroke="#EE8A1A" stroke-width="4.5"></circle>
+<circle cx="1669.3" cy="2609.4" r="7.5" fill="#FFFFFF" stroke="#EE8A1A" stroke-width="4.5"></circle>
+<circle cx="2296.0" cy="2493.9" r="7.5" fill="#FFFFFF" stroke="#EE8A1A" stroke-width="4.5"></circle>
+<line x1="3153.8" y1="2896.7" x2="3168.6" y2="2896.9" stroke="#1F2328" stroke-width="30" stroke-linecap="round"></line>
+<line x1="3153.8" y1="2896.7" x2="3168.6" y2="2896.9" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></line>
+<circle cx="1647.7" cy="752.9" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="1780.9" cy="886.1" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="1911.9" cy="1017.1" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="2031.4" cy="1158.3" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="2211.8" cy="1158.3" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="2395.0" cy="1158.3" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="2575.3" cy="1158.2" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="2711.9" cy="1275.6" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="2849.0" cy="1275.6" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="2981.5" cy="1180.6" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="3102.8" cy="1059.3" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="3224.2" cy="937.9" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="3392.4" cy="1025.0" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="3461.5" cy="1025.0" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="3530.7" cy="1025.0" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="3599.9" cy="1025.0" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="3669.1" cy="1025.0" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="3738.3" cy="1025.0" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="3807.4" cy="1025.0" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="3876.6" cy="1025.0" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="3945.8" cy="1025.0" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="4015.0" cy="1025.0" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="4075.7" cy="1045.3" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="4124.6" cy="1094.1" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="4173.5" cy="1143.0" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="4222.4" cy="1191.9" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="4271.3" cy="1240.8" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="4315.5" cy="1196.6" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="4359.7" cy="1152.4" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="4403.9" cy="1108.2" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="4448.1" cy="1064.0" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="4492.3" cy="1019.8" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="4536.5" cy="975.6" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="4589.6" cy="952.6" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="4652.0" cy="952.6" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="4714.5" cy="952.6" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="4777.0" cy="952.6" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="4839.5" cy="952.6" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="4902.0" cy="952.6" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="4964.5" cy="952.6" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="5027.0" cy="952.6" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="5089.5" cy="952.6" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="5152.0" cy="952.6" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="5214.5" cy="952.6" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="5276.9" cy="952.6" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="5339.4" cy="952.6" r="7.5" fill="#FFFFFF" stroke="#7A8591" stroke-width="4.5"></circle>
+<circle cx="3404.3" cy="695.0" r="7.5" fill="#FFFFFF" stroke="#C8283A" stroke-width="4.5"></circle>
+<line x1="1851.9" y1="3289.2" x2="1851.9" y2="3304.2" stroke="#1F2328" stroke-width="30" stroke-linecap="round"></line>
+<line x1="1851.9" y1="3289.2" x2="1851.9" y2="3304.2" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></line>
+<circle cx="1764.4" cy="3289.1" r="7.5" fill="#FFFFFF" stroke="#D8AE00" stroke-width="4.5"></circle>
+<circle cx="1676.9" cy="3288.9" r="7.5" fill="#FFFFFF" stroke="#D8AE00" stroke-width="4.5"></circle>
+<line x1="1589.3" y1="3288.8" x2="1594.9" y2="3310.9" stroke="#1F2328" stroke-width="30" stroke-linecap="round"></line>
+<line x1="1589.3" y1="3288.8" x2="1594.9" y2="3310.9" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></line>
+<circle cx="1334.0" cy="2886.4" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="1269.5" cy="2886.4" r="7.5" fill="#FFFFFF" stroke="#D8AE00" stroke-width="4.5"></circle>
+<circle cx="1219.1" cy="2849.5" r="7.5" fill="#FFFFFF" stroke="#D8AE00" stroke-width="4.5"></circle>
+<line x1="1169.3" y1="2769.4" x2="1169.3" y2="2799.7" stroke="#1F2328" stroke-width="30" stroke-linecap="round"></line>
+<line x1="1169.3" y1="2769.4" x2="1169.3" y2="2799.7" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></line>
+<circle cx="1120.5" cy="2750.9" r="7.5" fill="#FFFFFF" stroke="#D8AE00" stroke-width="4.5"></circle>
+<circle cx="1071.8" cy="2702.1" r="7.5" fill="#FFFFFF" stroke="#D8AE00" stroke-width="4.5"></circle>
+<circle cx="1023.0" cy="2653.4" r="7.5" fill="#FFFFFF" stroke="#D8AE00" stroke-width="4.5"></circle>
+<circle cx="974.2" cy="2604.6" r="7.5" fill="#FFFFFF" stroke="#D8AE00" stroke-width="4.5"></circle>
+<circle cx="925.4" cy="2555.8" r="7.5" fill="#FFFFFF" stroke="#D8AE00" stroke-width="4.5"></circle>
+<circle cx="876.6" cy="2507.0" r="7.5" fill="#FFFFFF" stroke="#D8AE00" stroke-width="4.5"></circle>
+<circle cx="866.7" cy="2402.0" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="827.9" cy="2440.9" r="7.5" fill="#FFFFFF" stroke="#D8AE00" stroke-width="4.5"></circle>
+<circle cx="789.1" cy="2479.7" r="7.5" fill="#FFFFFF" stroke="#D8AE00" stroke-width="4.5"></circle>
+<circle cx="750.3" cy="2518.5" r="7.5" fill="#FFFFFF" stroke="#D8AE00" stroke-width="4.5"></circle>
+<circle cx="711.5" cy="2557.3" r="7.5" fill="#FFFFFF" stroke="#D8AE00" stroke-width="4.5"></circle>
+<circle cx="672.6" cy="2596.1" r="7.5" fill="#FFFFFF" stroke="#D8AE00" stroke-width="4.5"></circle>
+<circle cx="618.7" cy="2596.1" r="7.5" fill="#FFFFFF" stroke="#D8AE00" stroke-width="4.5"></circle>
+<circle cx="563.8" cy="2596.1" r="7.5" fill="#FFFFFF" stroke="#D8AE00" stroke-width="4.5"></circle>
+<circle cx="508.9" cy="2596.1" r="7.5" fill="#FFFFFF" stroke="#D8AE00" stroke-width="4.5"></circle>
+<line x1="454.0" y1="2596.1" x2="454.0" y2="2619.9" stroke="#1F2328" stroke-width="30" stroke-linecap="round"></line>
+<line x1="454.0" y1="2596.1" x2="454.0" y2="2619.9" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></line>
+<circle cx="372.7" cy="2596.1" r="7.5" fill="#FFFFFF" stroke="#D8AE00" stroke-width="4.5"></circle>
+<circle cx="291.4" cy="2596.1" r="7.5" fill="#FFFFFF" stroke="#D8AE00" stroke-width="4.5"></circle>
+<circle cx="210.2" cy="2596.1" r="7.5" fill="#FFFFFF" stroke="#D8AE00" stroke-width="4.5"></circle>
+<line x1="128.9" y1="2596.1" x2="128.9" y2="2619.9" stroke="#1F2328" stroke-width="30" stroke-linecap="round"></line>
+<line x1="128.9" y1="2596.1" x2="128.9" y2="2619.9" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></line>
+
+
+
+
+
+
+
+
+
+<line x1="2127.6" y1="2941.6" x2="2127.6" y2="2941.6" stroke="#1F2328" stroke-width="30" stroke-linecap="round"></line><line x1="2127.6" y1="2941.6" x2="2127.6" y2="2941.6" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></line>
+
+
+
+<line x1="2719.8" y1="3289.5" x2="2719.8" y2="3304.5" stroke="#1F2328" stroke-width="30" stroke-linecap="round"></line>
+<line x1="2719.8" y1="3289.5" x2="2719.8" y2="3304.5" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></line>
+<circle cx="2792.1" cy="3289.6" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="2864.4" cy="3289.7" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="2936.7" cy="3289.9" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="3009.0" cy="3290.0" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="3081.4" cy="3290.1" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<line x1="3153.7" y1="3290.2" x2="3168.7" y2="3290.2" stroke="#1F2328" stroke-width="30" stroke-linecap="round"></line>
+<line x1="3153.7" y1="3290.2" x2="3168.7" y2="3290.2" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></line>
+<circle cx="3153.7" cy="3159.1" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="3153.8" cy="3028.0" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="3326.4" cy="2731.6" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="3381.4" cy="2731.6" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="3436.4" cy="2731.5" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="3491.4" cy="2731.5" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="3546.4" cy="2731.4" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="3601.5" cy="2731.4" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="3656.5" cy="2731.3" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="3711.5" cy="2731.3" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="3766.5" cy="2731.2" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="3827.6" cy="2670.1" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="3888.7" cy="2609.0" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="3949.7" cy="2547.9" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4010.8" cy="2486.7" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4010.8" cy="2433.2" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4010.8" cy="2379.6" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4010.7" cy="2326.0" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4010.7" cy="2272.5" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4010.7" cy="2218.9" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4056.3" cy="2167.4" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="4173.1" cy="2167.3" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4288.3" cy="2167.2" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4403.5" cy="2167.2" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4496.5" cy="2167.2" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4589.6" cy="2167.1" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4682.7" cy="2167.1" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4775.7" cy="2167.1" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4775.7" cy="2112.6" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4775.7" cy="2058.2" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4775.7" cy="2003.8" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4775.7" cy="1949.3" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4775.7" cy="1894.9" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4803.7" cy="1851.2" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4842.1" cy="1812.8" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4880.5" cy="1774.4" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4918.9" cy="1736.0" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4779.1" cy="1736.0" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4639.3" cy="1735.9" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4499.6" cy="1735.9" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="4409.8" cy="1735.9" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4320.0" cy="1735.9" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4230.2" cy="1735.9" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4140.4" cy="1735.8" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4140.4" cy="1689.9" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4140.4" cy="1644.0" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4140.4" cy="1598.1" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4140.4" cy="1552.2" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4140.4" cy="1506.3" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4140.4" cy="1460.4" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="4170.4" cy="1430.4" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4200.4" cy="1400.4" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4230.4" cy="1370.4" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4260.4" cy="1340.4" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4290.4" cy="1310.4" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle>
+<circle cx="4320.4" cy="1280.4" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="1851.9" cy="3232.4" r="7.5" fill="#FFFFFF" stroke="#1F2328" stroke-width="4.5"></circle>
+<circle cx="1852.0" cy="3175.6" r="7.5" fill="#FFFFFF" stroke="#1F2328" stroke-width="4.5"></circle>
+<circle cx="1852.0" cy="3118.8" r="7.5" fill="#FFFFFF" stroke="#1F2328" stroke-width="4.5"></circle>
+<circle cx="1852.0" cy="3061.9" r="7.5" fill="#FFFFFF" stroke="#1F2328" stroke-width="4.5"></circle>
+<circle cx="1852.1" cy="3005.1" r="7.5" fill="#FFFFFF" stroke="#1F2328" stroke-width="4.5"></circle>
+<line x1="1852.1" y1="2948.3" x2="1870.1" y2="2948.3" stroke="#1F2328" stroke-width="30" stroke-linecap="round"></line>
+<line x1="1852.1" y1="2948.3" x2="1870.1" y2="2948.3" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></line>
+<line x1="1852.1" y1="2891.0" x2="1870.1" y2="2891.0" stroke="#1F2328" stroke-width="30" stroke-linecap="round"></line>
+<line x1="1852.1" y1="2891.0" x2="1870.1" y2="2891.0" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></line>
+<circle cx="1852.2" cy="2834.1" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="1852.2" cy="2777.4" r="7.5" fill="#FFFFFF" stroke="#1F2328" stroke-width="4.5"></circle>
+<circle cx="1852.2" cy="2720.7" r="7.5" fill="#FFFFFF" stroke="#1F2328" stroke-width="4.5"></circle>
+<circle cx="1852.3" cy="2664.1" r="7.5" fill="#FFFFFF" stroke="#1F2328" stroke-width="4.5"></circle>
+<circle cx="1852.3" cy="2607.4" r="7.5" fill="#FFFFFF" stroke="#1F2328" stroke-width="4.5"></circle>
+<circle cx="1852.3" cy="2550.7" r="7.5" fill="#FFFFFF" stroke="#1F2328" stroke-width="4.5"></circle>
+<circle cx="1769.5" cy="2267.7" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="1845.0" cy="2212.3" r="7.5" fill="#FFFFFF" stroke="#1F2328" stroke-width="4.5"></circle>
+<circle cx="1899.3" cy="2158.0" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="2020.0" cy="2158.0" r="7.5" fill="#FFFFFF" stroke="#1F2328" stroke-width="4.5"></circle>
+<circle cx="2140.0" cy="2158.0" r="7.5" fill="#FFFFFF" stroke="#1F2328" stroke-width="4.5"></circle>
+<circle cx="2264.1" cy="2099.1" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="2264.0" cy="2030.5" r="7.5" fill="#FFFFFF" stroke="#1F2328" stroke-width="4.5"></circle>
+<circle cx="2263.9" cy="1964.7" r="7.5" fill="#FFFFFF" stroke="#1F2328" stroke-width="4.5"></circle>
+<circle cx="2263.8" cy="1897.5" r="7.5" fill="#FFFFFF" stroke="#1F2328" stroke-width="4.5"></circle>
+<circle cx="2263.7" cy="1814.4" r="7.5" fill="#FFFFFF" stroke="#1F2328" stroke-width="4.5"></circle>
+<circle cx="2263.6" cy="1732.8" r="7.5" fill="#FFFFFF" stroke="#1F2328" stroke-width="4.5"></circle>
+<circle cx="2263.5" cy="1649.8" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="3326.4" cy="2614.0" r="7.5" fill="#FFFFFF" stroke="#8A3FC6" stroke-width="4.5"></circle>
+<line x1="3326.3" y1="2497.9" x2="3358.0" y2="2497.9" stroke="#1F2328" stroke-width="30" stroke-linecap="round"></line>
+<line x1="3326.3" y1="2497.9" x2="3358.0" y2="2497.9" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></line>
+<circle cx="3242.4" cy="2413.7" r="7.5" fill="#FFFFFF" stroke="#8A3FC6" stroke-width="4.5"></circle>
+<circle cx="3158.4" cy="2329.6" r="7.5" fill="#FFFFFF" stroke="#8A3FC6" stroke-width="4.5"></circle>
+<circle cx="3107.7" cy="2224.7" r="7.5" fill="#FFFFFF" stroke="#8A3FC6" stroke-width="4.5"></circle>
+<circle cx="3107.8" cy="2079.2" r="7.5" fill="#FFFFFF" stroke="#8A3FC6" stroke-width="4.5"></circle>
+<circle cx="3037.1" cy="1927.7" r="7.5" fill="#FFFFFF" stroke="#8A3FC6" stroke-width="4.5"></circle>
+<circle cx="2924.1" cy="1927.6" r="7.5" fill="#FFFFFF" stroke="#8A3FC6" stroke-width="4.5"></circle>
+<circle cx="2734.2" cy="1737.6" r="7.5" fill="#FFFFFF" stroke="#8A3FC6" stroke-width="4.5"></circle>
+<circle cx="2514.2" cy="1649.9" r="7.5" fill="#FFFFFF" stroke="#8A3FC6" stroke-width="4.5"></circle>
+<circle cx="2129.8" cy="1649.7" r="7.5" fill="#FFFFFF" stroke="#8A3FC6" stroke-width="4.5"></circle>
+<circle cx="1994.7" cy="1649.6" r="7.5" fill="#FFFFFF" stroke="#8A3FC6" stroke-width="4.5"></circle>
+<circle cx="1860.9" cy="1649.6" r="7.5" fill="#FFFFFF" stroke="#8A3FC6" stroke-width="4.5"></circle>
+<line x1="1727.2" y1="1649.5" x2="1746.0" y2="1649.5" stroke="#1F2328" stroke-width="30" stroke-linecap="round"></line>
+<line x1="1727.2" y1="1649.5" x2="1746.0" y2="1649.5" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></line>
+<circle cx="1590.9" cy="1649.5" r="7.5" fill="#FFFFFF" stroke="#8A3FC6" stroke-width="4.5"></circle>
+<circle cx="1457.4" cy="1649.4" r="7.5" fill="#FFFFFF" stroke="#8A3FC6" stroke-width="4.5"></circle>
+<circle cx="1322.5" cy="1649.4" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="1244.0" cy="1570.9" r="7.5" fill="#FFFFFF" stroke="#8A3FC6" stroke-width="4.5"></circle>
+<circle cx="1167.0" cy="1493.8" r="7.5" fill="#FFFFFF" stroke="#8A3FC6" stroke-width="4.5"></circle>
+<circle cx="1089.2" cy="1416.1" r="7.5" fill="#FFFFFF" stroke="#8A3FC6" stroke-width="4.5"></circle>
+<circle cx="996.1" cy="1416.1" r="7.5" fill="#FFFFFF" stroke="#8A3FC6" stroke-width="4.5"></circle>
+<circle cx="902.9" cy="1416.1" r="7.5" fill="#FFFFFF" stroke="#8A3FC6" stroke-width="4.5"></circle>
+<circle cx="826.2" cy="1455.7" r="7.5" fill="#FFFFFF" stroke="#8A3FC6" stroke-width="4.5"></circle>
+<circle cx="763.5" cy="1518.4" r="7.5" fill="#FFFFFF" stroke="#8A3FC6" stroke-width="4.5"></circle>
+<circle cx="763.5" cy="1616.0" r="7.5" fill="#FFFFFF" stroke="#8A3FC6" stroke-width="4.5"></circle>
+<circle cx="763.5" cy="1709.2" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="3766.6" cy="3147.9" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="1969.0" cy="2262.0" r="7.5" fill="#FFFFFF" stroke="#4E9A62" stroke-width="4.5"></circle>
+<circle cx="1857.0" cy="2116.0" r="7.5" fill="#FFFFFF" stroke="#4E9A62" stroke-width="4.5"></circle>
+<circle cx="1745.0" cy="2075.0" r="7.5" fill="#FFFFFF" stroke="#4E9A62" stroke-width="4.5"></circle>
+<circle cx="1632.0" cy="2075.0" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="1560.0" cy="2035.0" r="7.5" fill="#FFFFFF" stroke="#4E9A62" stroke-width="4.5"></circle>
+<circle cx="1500.0" cy="1975.0" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="1198.7" cy="1649.4" r="7.5" fill="#FFFFFF" stroke="#4E9A62" stroke-width="4.5"></circle>
+<circle cx="1074.8" cy="1649.4" r="7.5" fill="#FFFFFF" stroke="#4E9A62" stroke-width="4.5"></circle>
+<circle cx="951.0" cy="1649.4" r="7.5" fill="#FFFFFF" stroke="#4E9A62" stroke-width="4.5"></circle>
+<circle cx="3620.0" cy="3001.3" r="7.5" fill="#FFFFFF" stroke="#E4A11B" stroke-width="4.5"></circle>
+<circle cx="3474.2" cy="2855.4" r="7.5" fill="#FFFFFF" stroke="#E4A11B" stroke-width="4.5"></circle>
+<circle cx="3375.4" cy="2756.6" r="7.5" fill="#FFFFFF" stroke="#E4A11B" stroke-width="4.5"></circle>
+<circle cx="3146.6" cy="2491.1" r="7.5" fill="#FFFFFF" stroke="#E4A11B" stroke-width="4.5"></circle>
+<circle cx="3009.8" cy="2354.4" r="7.5" fill="#FFFFFF" stroke="#E4A11B" stroke-width="4.5"></circle>
+<circle cx="2849.2" cy="2270.9" r="7.5" fill="#FFFFFF" stroke="#E4A11B" stroke-width="4.5"></circle>
+<circle cx="2436.3" cy="2271.0" r="7.5" fill="#FFFFFF" stroke="#E4A11B" stroke-width="4.5"></circle>
+<circle cx="2079.1" cy="2005.0" r="7.5" fill="#FFFFFF" stroke="#E4A11B" stroke-width="4.5"></circle>
+<circle cx="1929.1" cy="2005.0" r="7.5" fill="#FFFFFF" stroke="#E4A11B" stroke-width="4.5"></circle>
+<circle cx="1672.0" cy="2103.0" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="1570.0" cy="2205.0" r="7.5" fill="#FFFFFF" stroke="#E4A11B" stroke-width="4.5"></circle>
+<circle cx="1445.0" cy="2330.0" r="7.5" fill="#FFFFFF" stroke="#E4A11B" stroke-width="4.5"></circle>
+<circle cx="1420.3" cy="2452.0" r="7.5" fill="#FFFFFF" stroke="#E4A11B" stroke-width="4.5"></circle>
+<circle cx="1420.3" cy="2685.3" r="7.5" fill="#FFFFFF" stroke="#E4A11B" stroke-width="4.5"></circle>
+<circle cx="1420.3" cy="2918.5" r="7.5" fill="#FFFFFF" stroke="#E4A11B" stroke-width="4.5"></circle>
+<circle cx="1420.3" cy="3153.1" r="7.5" fill="#FFFFFF" stroke="#E4A11B" stroke-width="4.5"></circle>
+<circle cx="1420.3" cy="3384.9" r="7.5" fill="#FFFFFF" stroke="#E4A11B" stroke-width="4.5"></circle>
+<circle cx="1394.7" cy="3606.5" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="1505.0" cy="2319.0" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="1389.4" cy="2422.5" r="7.5" fill="#FFFFFF" stroke="#1F7A55" stroke-width="4.5"></circle>
+<circle cx="1340.0" cy="2471.8" r="7.5" fill="#FFFFFF" stroke="#1F7A55" stroke-width="4.5"></circle>
+<circle cx="1287.8" cy="2513.1" r="7.5" fill="#FFFFFF" stroke="#1F7A55" stroke-width="4.5"></circle>
+<circle cx="1287.8" cy="2573.9" r="7.5" fill="#FFFFFF" stroke="#1F7A55" stroke-width="4.5"></circle>
+<circle cx="1287.7" cy="2634.6" r="7.5" fill="#FFFFFF" stroke="#1F7A55" stroke-width="4.5"></circle>
+<circle cx="1256.2" cy="2682.6" r="7.5" fill="#FFFFFF" stroke="#1F7A55" stroke-width="4.5"></circle>
+<circle cx="1213.3" cy="2725.5" r="7.5" fill="#FFFFFF" stroke="#1F7A55" stroke-width="4.5"></circle>
+<circle cx="1632.0" cy="2190.0" r="7.5" fill="#FFFFFF" stroke="#1F7A55" stroke-width="4.5"></circle>
+<circle cx="1822.0" cy="1965.0" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="4620.4" cy="1370.4" r="7.5" fill="#FFFFFF" stroke="#B03AB8" stroke-width="4.5"></circle>
+<circle cx="4620.4" cy="1490.4" r="7.5" fill="#FFFFFF" stroke="#B03AB8" stroke-width="4.5"></circle>
+<circle cx="4500.4" cy="1640.4" r="7.5" fill="#FFFFFF" stroke="#B03AB8" stroke-width="4.5"></circle>
+<circle cx="4365.4" cy="1640.4" r="7.5" fill="#FFFFFF" stroke="#B03AB8" stroke-width="4.5"></circle>
+<circle cx="4246.3" cy="1566.3" r="7.5" fill="#FFFFFF" stroke="#B03AB8" stroke-width="4.5"></circle>
+<circle cx="4024.4" cy="1400.1" r="7.5" fill="#FFFFFF" stroke="#B03AB8" stroke-width="4.5"></circle>
+<circle cx="3883.9" cy="1400.0" r="7.5" fill="#FFFFFF" stroke="#B03AB8" stroke-width="4.5"></circle>
+<circle cx="3743.4" cy="1400.0" r="7.5" fill="#FFFFFF" stroke="#B03AB8" stroke-width="4.5"></circle>
+<circle cx="3602.8" cy="1400.0" r="7.5" fill="#FFFFFF" stroke="#B03AB8" stroke-width="4.5"></circle>
+<circle cx="3462.3" cy="1400.0" r="7.5" fill="#FFFFFF" stroke="#B03AB8" stroke-width="4.5"></circle>
+<circle cx="3321.8" cy="1400.0" r="7.5" fill="#FFFFFF" stroke="#B03AB8" stroke-width="4.5"></circle>
+<circle cx="3181.3" cy="1399.9" r="7.5" fill="#FFFFFF" stroke="#B03AB8" stroke-width="4.5"></circle>
+<circle cx="2944.1" cy="1399.9" r="7.5" fill="#FFFFFF" stroke="#B03AB8" stroke-width="4.5"></circle>
+<circle cx="2717.2" cy="1425.4" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="210.2" cy="2619.9" r="7.5" fill="#FFFFFF" stroke="#A87A4E" stroke-width="4.5"></circle>
+<circle cx="291.4" cy="2619.9" r="7.5" fill="#FFFFFF" stroke="#A87A4E" stroke-width="4.5"></circle>
+<circle cx="372.7" cy="2619.9" r="7.5" fill="#FFFFFF" stroke="#A87A4E" stroke-width="4.5"></circle>
+<circle cx="454.0" cy="2716.0" r="7.5" fill="#FFFFFF" stroke="#A87A4E" stroke-width="4.5"></circle>
+<circle cx="454.0" cy="2825.1" r="7.5" fill="#FFFFFF" stroke="#A87A4E" stroke-width="4.5"></circle>
+<circle cx="485.3" cy="2923.4" r="7.5" fill="#FFFFFF" stroke="#A87A4E" stroke-width="4.5"></circle>
+<circle cx="563.1" cy="3001.1" r="7.5" fill="#FFFFFF" stroke="#A87A4E" stroke-width="4.5"></circle>
+<circle cx="604.6" cy="3042.7" r="7.5" fill="#FFFFFF" stroke="#A87A4E" stroke-width="4.5"></circle>
+<circle cx="646.8" cy="3084.8" r="7.5" fill="#FFFFFF" stroke="#A87A4E" stroke-width="4.5"></circle>
+<circle cx="688.9" cy="3127.0" r="7.5" fill="#FFFFFF" stroke="#A87A4E" stroke-width="4.5"></circle>
+<circle cx="730.5" cy="3168.5" r="7.5" fill="#FFFFFF" stroke="#A87A4E" stroke-width="4.5"></circle>
+<circle cx="765.6" cy="3203.7" r="7.5" fill="#FFFFFF" stroke="#A87A4E" stroke-width="4.5"></circle>
+<circle cx="828.7" cy="3266.8" r="7.5" fill="#FFFFFF" stroke="#A87A4E" stroke-width="4.5"></circle>
+<circle cx="884.9" cy="3345.7" r="7.5" fill="#FFFFFF" stroke="#A87A4E" stroke-width="4.5"></circle>
+<circle cx="884.9" cy="3432.1" r="7.5" fill="#FFFFFF" stroke="#A87A4E" stroke-width="4.5"></circle>
+<circle cx="884.9" cy="3519.6" r="7.5" fill="#FFFFFF" stroke="#A87A4E" stroke-width="4.5"></circle>
+<circle cx="884.9" cy="3608.1" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="128.9" cy="2521.6" r="7.5" fill="#FFFFFF" stroke="#A3283C" stroke-width="4.5"></circle>
+<circle cx="128.9" cy="2435.2" r="7.5" fill="#FFFFFF" stroke="#A3283C" stroke-width="4.5"></circle>
+<circle cx="128.9" cy="2347.7" r="7.5" fill="#FFFFFF" stroke="#A3283C" stroke-width="4.5"></circle>
+<circle cx="128.9" cy="2261.3" r="7.5" fill="#FFFFFF" stroke="#A3283C" stroke-width="4.5"></circle>
+<circle cx="128.9" cy="2165.2" r="7.5" fill="#FFFFFF" stroke="#A3283C" stroke-width="4.5"></circle>
+<circle cx="128.9" cy="2070.2" r="7.5" fill="#FFFFFF" stroke="#A3283C" stroke-width="4.5"></circle>
+<circle cx="128.9" cy="1985.9" r="7.5" fill="#FFFFFF" stroke="#A3283C" stroke-width="4.5"></circle>
+<circle cx="128.9" cy="1902.8" r="7.5" fill="#FFFFFF" stroke="#A3283C" stroke-width="4.5"></circle>
+<circle cx="128.9" cy="1819.6" r="7.5" fill="#FFFFFF" stroke="#A3283C" stroke-width="4.5"></circle>
+<circle cx="3975.4" cy="2086.4" r="7.5" fill="#FFFFFF" stroke="#3B4CC0" stroke-width="4.5"></circle>
+<circle cx="3893.2" cy="2004.3" r="7.5" fill="#FFFFFF" stroke="#3B4CC0" stroke-width="4.5"></circle>
+<circle cx="3814.2" cy="1925.3" r="7.5" fill="#FFFFFF" stroke="#3B4CC0" stroke-width="4.5"></circle>
+<circle cx="3655.3" cy="1925.4" r="7.5" fill="#FFFFFF" stroke="#3B4CC0" stroke-width="4.5"></circle>
+<circle cx="3496.4" cy="1925.4" r="7.5" fill="#FFFFFF" stroke="#3B4CC0" stroke-width="4.5"></circle>
+<circle cx="3215.3" cy="1907.0" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="3106.4" cy="1798.1" r="7.5" fill="#FFFFFF" stroke="#3B4CC0" stroke-width="4.5"></circle>
+<circle cx="3009.7" cy="1701.5" r="7.5" fill="#FFFFFF" stroke="#3B4CC0" stroke-width="4.5"></circle>
+<circle cx="2914.8" cy="1606.6" r="7.5" fill="#FFFFFF" stroke="#3B4CC0" stroke-width="4.5"></circle>
+<circle cx="2817.3" cy="1509.2" r="7.5" fill="#FFFFFF" stroke="#3B4CC0" stroke-width="4.5"></circle>
+<circle cx="2717.2" cy="1425.4" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="2717.2" cy="1304.9" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="2717.2" cy="1184.4" r="7.5" fill="#FFFFFF" stroke="#3B4CC0" stroke-width="4.5"></circle>
+<circle cx="2717.1" cy="1061.1" r="7.5" fill="#FFFFFF" stroke="#3B4CC0" stroke-width="4.5"></circle>
+<circle cx="2717.1" cy="989.5" r="7.5" fill="#FFFFFF" stroke="#3B4CC0" stroke-width="4.5"></circle>
+<circle cx="2717.1" cy="919.4" r="7.5" fill="#FFFFFF" stroke="#3B4CC0" stroke-width="4.5"></circle>
+<circle cx="2717.1" cy="849.4" r="7.5" fill="#FFFFFF" stroke="#3B4CC0" stroke-width="4.5"></circle>
+<circle cx="2676.8" cy="786.6" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="2228.0" cy="1614.2" r="7.5" fill="#FFFFFF" stroke="#45A535" stroke-width="4.5"></circle>
+<circle cx="2193.8" cy="1580.0" r="7.5" fill="#FFFFFF" stroke="#45A535" stroke-width="4.5"></circle>
+<circle cx="2175.6" cy="1536.3" r="7.5" fill="#FFFFFF" stroke="#45A535" stroke-width="4.5"></circle>
+<circle cx="2175.6" cy="1486.4" r="7.5" fill="#FFFFFF" stroke="#45A535" stroke-width="4.5"></circle>
+<circle cx="2111.2" cy="1486.3" r="7.5" fill="#FFFFFF" stroke="#45A535" stroke-width="4.5"></circle>
+<circle cx="2046.7" cy="1486.3" r="7.5" fill="#FFFFFF" stroke="#45A535" stroke-width="4.5"></circle>
+<circle cx="1982.3" cy="1486.3" r="7.5" fill="#FFFFFF" stroke="#45A535" stroke-width="4.5"></circle>
+<circle cx="1919.3" cy="1486.3" r="7.5" fill="#FFFFFF" stroke="#45A535" stroke-width="4.5"></circle>
+<circle cx="1985.4" cy="1420.1" r="7.5" fill="#FFFFFF" stroke="#45A535" stroke-width="4.5"></circle>
+<circle cx="2031.4" cy="1341.5" r="7.5" fill="#FFFFFF" stroke="#45A535" stroke-width="4.5"></circle>
+<circle cx="2031.4" cy="1249.9" r="7.5" fill="#FFFFFF" stroke="#45A535" stroke-width="4.5"></circle>
+<circle cx="2031.4" cy="1158.3" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="2176.4" cy="1013.3" r="7.5" fill="#FFFFFF" stroke="#45A535" stroke-width="4.5"></circle>
+<circle cx="2346.6" cy="916.5" r="7.5" fill="#FFFFFF" stroke="#45A535" stroke-width="4.5"></circle>
+<circle cx="2488.1" cy="786.6" r="7.5" fill="#FFFFFF" stroke="#45A535" stroke-width="4.5"></circle>
+<circle cx="2614.1" cy="723.9" r="7.5" fill="#FFFFFF" stroke="#4C82D4" stroke-width="4.5"></circle>
+<circle cx="2551.5" cy="661.2" r="7.5" fill="#FFFFFF" stroke="#4C82D4" stroke-width="4.5"></circle>
+<circle cx="2477.2" cy="618.7" r="7.5" fill="#FFFFFF" stroke="#4C82D4" stroke-width="4.5"></circle>
+<circle cx="2387.9" cy="618.7" r="7.5" fill="#FFFFFF" stroke="#4C82D4" stroke-width="4.5"></circle>
+<circle cx="2298.5" cy="618.7" r="7.5" fill="#FFFFFF" stroke="#4C82D4" stroke-width="4.5"></circle>
+<circle cx="2210.6" cy="618.7" r="7.5" fill="#FFFFFF" stroke="#4C82D4" stroke-width="4.5"></circle>
+<circle cx="2095.4" cy="618.7" r="7.5" fill="#FFFFFF" stroke="#4C82D4" stroke-width="4.5"></circle>
+<circle cx="1980.1" cy="618.7" r="7.5" fill="#FFFFFF" stroke="#4C82D4" stroke-width="4.5"></circle>
+<circle cx="1864.9" cy="618.7" r="7.5" fill="#FFFFFF" stroke="#4C82D4" stroke-width="4.5"></circle>
+<circle cx="1771.3" cy="618.7" r="7.5" fill="#FFFFFF" stroke="#4C82D4" stroke-width="4.5"></circle>
+<circle cx="1680.5" cy="618.7" r="7.5" fill="#FFFFFF" stroke="#4C82D4" stroke-width="4.5"></circle>
+<circle cx="1603.5" cy="585.0" r="7.5" fill="#FFFFFF" stroke="#4C82D4" stroke-width="4.5"></circle>
+<circle cx="1539.5" cy="520.9" r="7.5" fill="#FFFFFF" stroke="#4C82D4" stroke-width="4.5"></circle>
+<circle cx="1422.8" cy="520.9" r="7.5" fill="#FFFFFF" stroke="#4C82D4" stroke-width="4.5"></circle>
+<circle cx="1306.1" cy="520.9" r="7.5" fill="#FFFFFF" stroke="#4C82D4" stroke-width="4.5"></circle>
+<circle cx="1190.9" cy="520.9" r="7.5" fill="#FFFFFF" stroke="#4C82D4" stroke-width="4.5"></circle>
+<circle cx="1074.3" cy="520.9" r="7.5" fill="#FFFFFF" stroke="#4C82D4" stroke-width="4.5"></circle>
+<circle cx="2195.4" cy="493.8" r="7.5" fill="#FFFFFF" stroke="#8C6A3E" stroke-width="4.5"></circle>
+<circle cx="2091.0" cy="455.5" r="7.5" fill="#FFFFFF" stroke="#8C6A3E" stroke-width="4.5"></circle>
+<circle cx="1971.4" cy="455.5" r="7.5" fill="#FFFFFF" stroke="#8C6A3E" stroke-width="4.5"></circle>
+<circle cx="1851.9" cy="455.5" r="7.5" fill="#FFFFFF" stroke="#8C6A3E" stroke-width="4.5"></circle>
+<circle cx="3343.9" cy="1749.4" r="7.5" fill="#FFFFFF" stroke="#9C2836" stroke-width="4.5"></circle>
+<circle cx="3401.2" cy="1806.7" r="7.5" fill="#FFFFFF" stroke="#9C2836" stroke-width="4.5"></circle>
+<circle cx="3476.9" cy="1819.4" r="7.5" fill="#FFFFFF" stroke="#9C2836" stroke-width="4.5"></circle>
+<circle cx="3557.8" cy="1819.5" r="7.5" fill="#FFFFFF" stroke="#9C2836" stroke-width="4.5"></circle>
+<circle cx="3701.8" cy="1819.5" r="7.5" fill="#FFFFFF" stroke="#9C2836" stroke-width="4.5"></circle>
+<circle cx="3878.9" cy="1819.5" r="7.5" fill="#FFFFFF" stroke="#9C2836" stroke-width="4.5"></circle>
+<circle cx="4055.9" cy="1819.5" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="4149.7" cy="1819.5" r="7.5" fill="#FFFFFF" stroke="#9C2836" stroke-width="4.5"></circle>
+<circle cx="4243.4" cy="1819.5" r="7.5" fill="#FFFFFF" stroke="#9C2836" stroke-width="4.5"></circle>
+<circle cx="4337.2" cy="1819.5" r="7.5" fill="#FFFFFF" stroke="#9C2836" stroke-width="4.5"></circle>
+<circle cx="4430.9" cy="1819.5" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="4142.8" cy="1906.4" r="7.5" fill="#FFFFFF" stroke="#9C2836" stroke-width="4.5"></circle>
+<circle cx="4229.7" cy="1993.4" r="7.5" fill="#FFFFFF" stroke="#9C2836" stroke-width="4.5"></circle>
+<circle cx="4316.6" cy="2080.3" r="7.5" fill="#FFFFFF" stroke="#9C2836" stroke-width="4.5"></circle>
+<circle cx="4403.5" cy="2167.2" r="7.5" fill="#FFFFFF" stroke="#9C2836" stroke-width="4.5"></circle>
+<circle cx="4403.5" cy="2282.5" r="7.5" fill="#FFFFFF" stroke="#9C2836" stroke-width="4.5"></circle>
+<circle cx="4403.5" cy="2397.9" r="7.5" fill="#FFFFFF" stroke="#9C2836" stroke-width="4.5"></circle>
+<circle cx="4403.5" cy="2511.6" r="7.5" fill="#FFFFFF" stroke="#9C2836" stroke-width="4.5"></circle>
+<circle cx="4775.7" cy="2167.1" r="7.5" fill="#FFFFFF" stroke="#86B032" stroke-width="4.5"></circle>
+<circle cx="4870.5" cy="2167.1" r="7.5" fill="#FFFFFF" stroke="#86B032" stroke-width="4.5"></circle>
+<circle cx="4966.9" cy="2167.1" r="7.5" fill="#FFFFFF" stroke="#86B032" stroke-width="4.5"></circle>
+<circle cx="5061.7" cy="2167.1" r="7.5" fill="#FFFFFF" stroke="#86B032" stroke-width="4.5"></circle>
+<circle cx="5158.1" cy="2167.1" r="7.5" fill="#FFFFFF" stroke="#86B032" stroke-width="4.5"></circle>
+<circle cx="894.1" cy="3624.7" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="923.3" cy="3653.9" r="7.5" fill="#FFFFFF" stroke="#2F55A6" stroke-width="4.5"></circle>
+<circle cx="965.4" cy="3696.0" r="7.5" fill="#FFFFFF" stroke="#2F55A6" stroke-width="4.5"></circle>
+<circle cx="1007.5" cy="3738.1" r="7.5" fill="#FFFFFF" stroke="#2F55A6" stroke-width="4.5"></circle>
+<circle cx="1053.1" cy="3783.7" r="7.5" fill="#FFFFFF" stroke="#2F55A6" stroke-width="4.5"></circle>
+<circle cx="1122.2" cy="3783.7" r="7.5" fill="#FFFFFF" stroke="#2F55A6" stroke-width="4.5"></circle>
+<circle cx="1191.3" cy="3783.7" r="7.5" fill="#FFFFFF" stroke="#2F55A6" stroke-width="4.5"></circle>
+<circle cx="1260.4" cy="3783.7" r="7.5" fill="#FFFFFF" stroke="#2F55A6" stroke-width="4.5"></circle>
+<circle cx="1330.6" cy="3783.7" r="7.5" fill="#FFFFFF" stroke="#2F55A6" stroke-width="4.5"></circle>
+<line x1="1400.8" y1="3772.9" x2="1400.8" y2="3783.7" stroke="#1F2328" stroke-width="30" stroke-linecap="round"></line>
+<line x1="1400.8" y1="3772.9" x2="1400.8" y2="3783.7" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></line>
+<circle cx="3584.6" cy="3610.0" r="7.5" fill="#FFFFFF" stroke="#D23A4B" stroke-width="4.5"></circle>
+<circle cx="3760.0" cy="3610.0" r="7.5" fill="#FFFFFF" stroke="#D23A4B" stroke-width="4.5"></circle>
+<circle cx="3935.4" cy="3610.0" r="7.5" fill="#FFFFFF" stroke="#D23A4B" stroke-width="4.5"></circle>
+<circle cx="4110.7" cy="3610.0" r="7.5" fill="#FFFFFF" stroke="#D23A4B" stroke-width="4.5"></circle>
+<circle cx="1594.5" cy="2886.4" r="7.5" fill="#FFFFFF" stroke="#E2673A" stroke-width="4.5"></circle>
+<circle cx="1639.0" cy="2886.3" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="1800.6" cy="2948.3" r="7.5" fill="#FFFFFF" stroke="#E2673A" stroke-width="4.5"></circle>
+<circle cx="1870.1" cy="2919.7" r="7.5" fill="#FFFFFF" stroke="#E2673A" stroke-width="4.5"></circle>
+
+<circle cx="2460.9" cy="2941.6" r="7.5" fill="#FFFFFF" stroke="#E2673A" stroke-width="4.5"></circle>
+<circle cx="2686.0" cy="2941.5" r="7.5" fill="#FFFFFF" stroke="#E2673A" stroke-width="4.5"></circle>
+<circle cx="2896.1" cy="2941.5" r="7.5" fill="#FFFFFF" stroke="#E2673A" stroke-width="4.5"></circle>
+<circle cx="3001.2" cy="2941.5" r="7.5" fill="#FFFFFF" stroke="#E2673A" stroke-width="4.5"></circle>
+<circle cx="2842.3" cy="2834.1" r="7.5" fill="#FFFFFF" stroke="#B07A3A" stroke-width="4.5"></circle>
+<circle cx="2504.6" cy="2834.1" r="7.5" fill="#FFFFFF" stroke="#B07A3A" stroke-width="4.5"></circle>
+<circle cx="2167.0" cy="2834.1" r="7.5" fill="#FFFFFF" stroke="#B07A3A" stroke-width="4.5"></circle>
+<circle cx="1719.6" cy="2834.1" r="7.5" fill="#FFFFFF" stroke="#B07A3A" stroke-width="4.5"></circle>
+<circle cx="1612.5" cy="3363.8" r="7.5" fill="#FFFFFF" stroke="#B07A3A" stroke-width="4.5"></circle>
+<circle cx="1612.5" cy="3412.1" r="7.5" fill="#FFFFFF" stroke="#B07A3A" stroke-width="4.5"></circle>
+<circle cx="1612.6" cy="3457.4" r="7.5" fill="#FFFFFF" stroke="#B07A3A" stroke-width="4.5"></circle>
+<circle cx="1612.6" cy="3502.7" r="7.5" fill="#FFFFFF" stroke="#B07A3A" stroke-width="4.5"></circle>
+<circle cx="1760.6" cy="3686.1" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="1919.3" cy="3686.1" r="7.5" fill="#FFFFFF" stroke="#C07FBD" stroke-width="4.5"></circle>
+<line x1="2046.3" y1="3686.1" x2="2076.6" y2="3705.4" stroke="#1F2328" stroke-width="30" stroke-linecap="round"></line>
+<line x1="2046.3" y1="3686.1" x2="2076.6" y2="3705.4" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></line>
+<circle cx="2235.3" cy="3686.1" r="7.5" fill="#FFFFFF" stroke="#C07FBD" stroke-width="4.5"></circle>
+<line x1="2394.0" y1="3686.1" x2="2394.0" y2="3705.4" stroke="#1F2328" stroke-width="30" stroke-linecap="round"></line>
+<line x1="2394.0" y1="3686.1" x2="2394.0" y2="3705.4" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></line>
+<circle cx="2543.1" cy="3686.1" r="7.5" fill="#FFFFFF" stroke="#C07FBD" stroke-width="4.5"></circle>
+<circle cx="2692.2" cy="3686.1" r="7.5" fill="#FFFFFF" stroke="#C07FBD" stroke-width="4.5"></circle>
+<circle cx="2841.3" cy="3686.1" r="7.5" fill="#FFFFFF" stroke="#C07FBD" stroke-width="4.5"></circle>
+<circle cx="2991.8" cy="3686.1" r="7.5" fill="#FFFFFF" stroke="#C07FBD" stroke-width="4.5"></circle>
+<circle cx="3074.7" cy="3603.2" r="7.5" fill="#FFFFFF" stroke="#C07FBD" stroke-width="4.5"></circle>
+<circle cx="3152.7" cy="3525.2" r="7.5" fill="#FFFFFF" stroke="#C07FBD" stroke-width="4.5"></circle>
+<circle cx="3168.7" cy="3407.0" r="7.5" fill="#FFFFFF" stroke="#C07FBD" stroke-width="4.5"></circle>
+<circle cx="3168.7" cy="3344.0" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="2300.7" cy="3546.1" r="7.5" fill="#FFFFFF" stroke="#1F9E9A" stroke-width="4.5"></circle>
+<circle cx="2300.7" cy="3480.2" r="7.5" fill="#FFFFFF" stroke="#1F9E9A" stroke-width="4.5"></circle>
+<circle cx="2210.7" cy="3414.2" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="1116.0" cy="3689.1" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle>
+<circle cx="1206.4" cy="3728.1" r="7.5" fill="#FFFFFF" stroke="#1F9E9A" stroke-width="4.5"></circle>
+<circle cx="1312.9" cy="3728.1" r="7.5" fill="#FFFFFF" stroke="#1F9E9A" stroke-width="4.5"></circle>
+<rect x="1609.5" y="3512.8" width="142.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1620.5" y="3546.4" font-size="30" font-weight="700" fill="#FFFFFF">和平埠頭</text>
+<rect x="3510.3" y="905.8" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="3521.3" y="939.4" font-size="30" font-weight="700" fill="#FFFFFF">泉州</text>
+<rect x="1649.4" y="3128.4" width="112.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1660.4" y="3162.0" font-size="30" font-weight="700" fill="#FFFFFF">新廈門</text>
+<rect x="1037.4" y="2983.7" width="112.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1048.4" y="3017.3" font-size="30" font-weight="700" fill="#FFFFFF">本海滄</text>
+<rect x="3085.8" y="2828.2" width="142.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="3096.8" y="2861.8" font-size="30" font-weight="700" fill="#FFFFFF">五通埠頭</text>
+<rect x="1694.5" y="3219.8" width="142.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1705.5" y="3253.4" font-size="30" font-weight="700" fill="#FFFFFF">閩急廈門</text>
+<rect x="1263.0" y="2817.9" width="142.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1274.0" y="2851.5" font-size="30" font-weight="700" fill="#FFFFFF">海滄海岸</text>
+<rect x="77.4" y="2433.3" width="37.5" height="140.8" rx="10" fill="#1F2328"></rect>
+<text x="96.1" y="2441.3" font-size="30" font-weight="700" fill="#FFFFFF" writing-mode="tb" glyph-orientation-vertical="0">閩急漳州</text>
+<rect x="3788.5" y="2708.0" width="172.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="3799.5" y="2741.6" font-size="30" font-weight="700" fill="#FFFFFF">蔡厝大嶝口</text>
+<rect x="4078.3" y="2144.1" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="4089.3" y="2177.7" font-size="30" font-weight="700" fill="#FFFFFF">石井</text>
+<rect x="4342.4" y="1257.2" width="142.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="4353.4" y="1290.8" font-size="30" font-weight="700" fill="#FFFFFF">閩急泉州</text>
+<rect x="2277.5" y="1598.2" width="114.0" height="37.6" rx="8" fill="#1F2328"></rect>
+<text x="2286.5" y="1625.2" font-size="24" font-weight="700" fill="#FFFFFF">閩急同安</text>
+<rect x="1695.6" y="1581.0" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1706.6" y="1614.6" font-size="30" font-weight="700" fill="#FFFFFF">南山</text>
+<rect x="635.5" y="1723.2" width="114.0" height="37.6" rx="8" fill="#1F2328"></rect>
+<text x="644.5" y="1750.2" font-size="24" font-weight="700" fill="#FFFFFF">閩急長泰</text>
+<rect x="3695.6" y="3079.4" width="142.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="3706.6" y="3113.0" font-size="30" font-weight="700" fill="#FFFFFF">大嶝空港</text>
+<rect x="1323.7" y="3628.5" width="142.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1334.7" y="3662.1" font-size="30" font-weight="700" fill="#FFFFFF">閩急嵩嶼</text>
+<rect x="1494.0" y="2338.0" width="114.0" height="37.6" rx="8" fill="#1F2328"></rect>
+<text x="1503.0" y="2365.1" font-size="24" font-weight="700" fill="#FFFFFF">閩急杏林</text>
+<rect x="2541.2" y="1356.9" width="352.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="2552.2" y="1390.5" font-size="30" font-weight="700" fill="#FFFFFF">閩急本南安／南鐵本南安</text>
+<rect x="813.9" y="3539.6" width="142.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="824.9" y="3573.2" font-size="30" font-weight="700" fill="#FFFFFF">閩急浮宮</text>
+<rect x="2690.8" y="800.6" width="66.0" height="37.6" rx="8" fill="#1F2328"></rect>
+<text x="2699.8" y="827.7" font-size="24" font-weight="700" fill="#FFFFFF">蓮華</text>
+<rect x="3984.9" y="1751.0" width="142.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="3995.9" y="1784.6" font-size="30" font-weight="700" fill="#FFFFFF">晉鐵晉江</text>
+<rect x="4389.9" y="1841.5" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="4400.9" y="1875.1" font-size="30" font-weight="700" fill="#FFFFFF">陳埭</text>
+<rect x="919.3" y="3605.9" width="66.0" height="37.6" rx="8" fill="#1F2328"></rect>
+<text x="928.3" y="3633.0" font-size="24" font-weight="700" fill="#FFFFFF">浮宮</text>
+<rect x="1422.8" y="3755.1" width="142.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1433.8" y="3788.7" font-size="30" font-weight="700" fill="#FFFFFF">廈大漳州</text>
+<rect x="1689.6" y="3708.1" width="142.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1700.6" y="3741.7" font-size="30" font-weight="700" fill="#FFFFFF">高速廈港</text>
+<rect x="1990.5" y="3617.6" width="142.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="2001.5" y="3651.2" font-size="30" font-weight="700" fill="#FFFFFF">廈門大學</text>
+<rect x="3010.7" y="3325.2" width="138.0" height="37.6" rx="8" fill="#1F2328"></rect>
+<text x="3019.7" y="3352.3" font-size="24" font-weight="700" fill="#FFFFFF">高速觀音山</text>
+<rect x="2232.7" y="3391.0" width="142.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="2243.7" y="3424.6" font-size="30" font-weight="700" fill="#FFFFFF">高速廈門</text>
+<rect x="1030.0" y="3620.6" width="172.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1041.0" y="3654.2" font-size="30" font-weight="700" fill="#FFFFFF">招銀漳州港</text>
+<rect x="2023.6" y="3379.0" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="2034.6" y="3412.6" font-size="30" font-weight="700" fill="#FFFFFF">廈門</text>
+<rect x="1874.4" y="2470.7" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1885.4" y="2504.3" font-size="30" font-weight="700" fill="#FFFFFF">高崎</text>
+<rect x="1686.0" y="2290.0" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect><text x="1697.0" y="2323.6" font-size="30" font-weight="700" fill="#FFFFFF">集美</text><rect x="1870.0" y="2300.0" width="202.0" height="46.5" rx="10" fill="#1F2328"></rect><text x="1881.0" y="2333.6" font-size="30" font-weight="700" fill="#FFFFFF">閩急集美學村</text>
+<rect x="1452.1" y="2244.7" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1463.1" y="2278.3" font-size="30" font-weight="700" fill="#FFFFFF">杏林</text>
+<rect x="1289.3" y="2244.8" width="112.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1300.3" y="2278.4" font-size="30" font-weight="700" fill="#FFFFFF">北杏林</text>
+<rect x="826.3" y="2022.9" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="837.3" y="2056.5" font-size="30" font-weight="700" fill="#FFFFFF">角美</text>
+<rect x="661.0" y="1931.7" width="112.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="672.0" y="1965.3" font-size="30" font-weight="700" fill="#FFFFFF">東漳州</text>
+<rect x="613.0" y="1665.0" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="624.0" y="1698.6" font-size="30" font-weight="700" fill="#FFFFFF">長泰</text>
+<rect x="3306.4" y="860.5" width="172.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="3317.4" y="894.1" font-size="30" font-weight="700" fill="#FFFFFF">豐州九日山</text>
+<rect x="3359.3" y="1687.5" width="292.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="3370.3" y="1721.1" font-size="30" font-weight="700" fill="#FFFFFF">晉江市／晉鐵晉江市</text>
+<rect x="3154.8" y="1829.0" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="3165.8" y="1862.6" font-size="30" font-weight="700" fill="#FFFFFF">水頭</text>
+<rect x="2279.2" y="1835.6" width="292.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="2290.2" y="1869.2" font-size="30" font-weight="700" fill="#FFFFFF">新同安／閩急新同安</text>
+<rect x="1690.0" y="1844.0" width="112.0" height="46.5" rx="10" fill="#1F2328"></rect><text x="1701.0" y="1877.6" font-size="30" font-weight="700" fill="#FFFFFF">廈門北</text>
+<rect x="1480.3" y="2524.6" width="112.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1491.3" y="2558.2" font-size="30" font-weight="700" fill="#FFFFFF">新高崎</text>
+<rect x="1707.4" y="2541.2" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1718.4" y="2574.8" font-size="30" font-weight="700" fill="#FFFFFF">殿前</text>
+<rect x="1635.4" y="2719.3" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1646.4" y="2752.9" font-size="30" font-weight="700" fill="#FFFFFF">湖里</text>
+<rect x="1915.4" y="1089.8" width="232.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1926.4" y="1123.4" font-size="30" font-weight="700" fill="#FFFFFF">安溪／安鐵安溪</text>
+<rect x="2733.9" y="1252.3" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="2744.9" y="1285.9" font-size="30" font-weight="700" fill="#FFFFFF">南安</text>
+<rect x="4137.3" y="1217.6" width="112.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="4148.3" y="1251.2" font-size="30" font-weight="700" fill="#FFFFFF">本泉州</text>
+<rect x="1431.9" y="3326.3" width="142.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1442.9" y="3359.9" font-size="30" font-weight="700" fill="#FFFFFF">東渡埠頭</text>
+<rect x="1191.3" y="2761.3" width="172.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1202.3" y="2794.9" font-size="30" font-weight="700" fill="#FFFFFF">海滄工業園</text>
+<rect x="888.0" y="2379.0" width="142.0" height="46.5" rx="10" fill="#1F2328"></rect><text x="899.0" y="2412.6" font-size="30" font-weight="700" fill="#FFFFFF">閩急角美</text>
+<rect x="413.0" y="2527.6" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="424.0" y="2561.2" font-size="30" font-weight="700" fill="#FFFFFF">碧湖</text>
+
+
+
+
+<rect x="2678.8" y="3221.0" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="2689.8" y="3254.6" font-size="30" font-weight="700" fill="#FFFFFF">蔡塘</text>
+<rect x="3190.7" y="3267.0" width="112.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="3201.7" y="3300.6" font-size="30" font-weight="700" fill="#FFFFFF">觀音山</text>
+<rect x="3270.4" y="2663.1" width="112.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="3281.4" y="2696.7" font-size="30" font-weight="700" fill="#FFFFFF">劉五店</text>
+<rect x="4418.9" y="2105.3" width="232.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="4429.9" y="2138.9" font-size="30" font-weight="700" fill="#FFFFFF">英林／晉鐵英林</text>
+<rect x="4659.7" y="2189.1" width="232.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="4670.7" y="2222.7" font-size="30" font-weight="700" fill="#FFFFFF">石獅／石獅石獅</text>
+<rect x="4428.6" y="1667.4" width="142.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="4439.6" y="1701.0" font-size="30" font-weight="700" fill="#FFFFFF">閩急晉江</text>
+<rect x="3976.4" y="1437.2" width="142.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="3987.4" y="1470.8" font-size="30" font-weight="700" fill="#FFFFFF">豐澤中央</text>
+<rect x="1892.1" y="2925.1" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1903.1" y="2958.7" font-size="30" font-weight="700" fill="#FFFFFF">仙岳</text>
+<rect x="1892.1" y="2867.8" width="112.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1903.1" y="2901.4" font-size="30" font-weight="700" fill="#FFFFFF">烏石浦</text>
+<rect x="1874.2" y="2810.9" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1885.2" y="2844.5" font-size="30" font-weight="700" fill="#FFFFFF">塘邊</text>
+<rect x="1915.0" y="2100.0" width="172.0" height="46.5" rx="10" fill="#1F2328"></rect><text x="1926.0" y="2133.6" font-size="30" font-weight="700" fill="#FFFFFF">嘉庚ドーム</text>
+<rect x="2286.1" y="2075.9" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="2297.1" y="2109.5" font-size="30" font-weight="700" fill="#FFFFFF">潘塗</text>
+<rect x="3380.0" y="2474.7" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="3391.0" y="2508.3" font-size="30" font-weight="700" fill="#FFFFFF">學院</text>
+<rect x="1251.5" y="1580.9" width="142.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1262.5" y="1614.5" font-size="30" font-weight="700" fill="#FFFFFF">閩急灌口</text>
+<rect x="1478.0" y="2092.0" width="142.0" height="46.5" rx="10" fill="#1F2328"></rect><text x="1489.0" y="2125.6" font-size="30" font-weight="700" fill="#FFFFFF">誠毅廣場</text>
+<rect x="1842.0" y="1942.0" width="172.0" height="46.5" rx="10" fill="#1F2328"></rect><text x="1853.0" y="1975.6" font-size="30" font-weight="700" fill="#FFFFFF">閩急廈門北</text>
+<rect x="3237.3" y="1883.7" width="172.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="3248.3" y="1917.3" font-size="30" font-weight="700" fill="#FFFFFF">南鐵新水頭</text>
+<rect x="2553.2" y="1281.7" width="142.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="2564.2" y="1315.3" font-size="30" font-weight="700" fill="#FFFFFF">南鐵南安</text>
+<rect x="1583.0" y="2817.8" width="112.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="1594.0" y="2851.4" font-size="30" font-weight="700" fill="#FFFFFF">和通里</text>
+<rect x="2338.0" y="3727.4" width="112.0" height="46.5" rx="10" fill="#1F2328"></rect>
+<text x="2349.0" y="3761.0" font-size="30" font-weight="700" fill="#FFFFFF">曾厝安</text>
+<text x="467.2" y="783.6" font-size="30" font-weight="700" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">華安</text>
+<text x="5092.9" y="469.0" font-size="30" font-weight="700" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">莆田中央</text>
+<text x="441.9" y="2448.6" font-size="30" font-weight="700" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">漳州</text>
+<text x="1617.7" y="724.0" font-size="30" font-weight="700" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">湖頭</text>
+<text x="3362.4" y="1074.6" font-size="30" font-weight="700" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">豐州</text>
+<text x="5294.4" y="923.7" font-size="30" font-weight="700" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">肖厝港</text>
+<text x="3374.3" y="666.1" font-size="30" font-weight="700" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">雪峰</text>
+<text x="1989.0" y="2272.0" font-size="30" font-weight="700" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">集美鰲園</text>
+<text x="831.0" y="1620.5" font-size="30" font-weight="700" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">閩急雙龍潭ランド</text>
+<text x="4560.4" y="1341.5" font-size="30" font-weight="700" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">東海新區</text>
+<text x="150.9" y="1829.9" font-size="30" font-weight="700" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">南靖中央</text>
+<text x="1014.3" y="492.0" font-size="30" font-weight="700" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">永鐵濟陽</text>
+<text x="2217.4" y="504.1" font-size="30" font-weight="700" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">永春</text>
+<text x="1806.9" y="426.6" font-size="30" font-weight="700" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">五里街</text>
+<text x="4425.5" y="2522.0" font-size="30" font-weight="700" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">圍頭</text>
+<text x="5180.1" y="2177.4" font-size="30" font-weight="700" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">錦尚</text>
+<text x="3524.6" y="3581.1" font-size="30" font-weight="700" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">水頭碼頭</text>
+<text x="4132.7" y="3620.3" font-size="30" font-weight="700" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">金湖</text>
+<text x="1778.7" y="3560.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">鴻山</text>
+<text x="1901.9" y="3560.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">萬石</text>
+<text x="2025.1" y="3560.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">育青</text>
+<text x="2142.6" y="3518.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">金榜</text>
+<text x="2142.6" y="3231.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">蓮坂</text>
+<text x="2142.6" y="3147.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">蓮花</text>
+
+
+<text x="2142.6" y="2896.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">枋湖</text>
+<text x="2142.6" y="2789.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">小東山</text>
+<text x="2142.6" y="2705.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">安兜</text>
+<text x="2142.6" y="2622.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">馬壟</text>
+<text x="1964.7" y="2592.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">中埔</text>
+<text x="1867.4" y="2436.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">北高崎</text>
+<text x="1662.1" y="2292.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">集美灣遊園</text>
+<text x="1386.8" y="2204.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">前場</text>
+<text x="1339.3" y="2157.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">三社</text>
+<text x="1292.3" y="2110.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">深青</text>
+<text x="1177.0" y="2070.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">東孚洪塘</text>
+<text x="1159.3" y="2025.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">東孚</text>
+<text x="1109.9" y="2025.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">龍井</text>
+<text x="1061.6" y="2025.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">東埔</text>
+<text x="1013.3" y="2025.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">錦宅</text>
+<text x="963.9" y="1999.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">元角美</text>
+<text x="916.7" y="2106.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">橋頭</text>
+<text x="810.8" y="2008.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">龍海</text>
+<text x="652.0" y="1552.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">磹口</text>
+<text x="732.0" y="1408.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">沙建</text>
+<text x="665.0" y="1268.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">利水</text>
+<text x="563.1" y="1166.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">鵝山</text>
+<text x="482.7" y="1086.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">溪南坂</text>
+<text x="460.2" y="1008.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">金山橋</text>
+<text x="460.2" y="894.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">羅溪</text>
+<text x="5042.9" y="530.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">天九灣</text>
+<text x="5004.5" y="569.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">闊口</text>
+<text x="4966.1" y="607.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">新度</text>
+<text x="4927.6" y="645.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">蒲坂</text>
+<text x="4889.2" y="684.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">黃石</text>
+<text x="4850.8" y="722.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">瑤台</text>
+<text x="4764.3" y="765.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">新莆田</text>
+<text x="4661.0" y="707.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">靈川</text>
+<text x="4545.2" y="707.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">東海</text>
+<text x="4429.3" y="707.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">楓亭</text>
+<text x="4313.5" y="707.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">塗嶺</text>
+<text x="4226.4" y="853.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">驛坂</text>
+<text x="4075.6" y="967.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">惠安</text>
+<text x="3915.0" y="908.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">黃塘</text>
+<text x="3754.4" y="908.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">雙陽</text>
+<text x="3358.9" y="1179.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">西鯉城霞美</text>
+<text x="3358.9" y="1512.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">紫帽山</text>
+<text x="3358.9" y="1635.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">磁灶</text>
+<text x="2972.4" y="1876.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">北石井</text>
+<text x="2799.1" y="1935.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">內厝</text>
+<text x="2594.5" y="1876.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">翔安新圩</text>
+<text x="2428.4" y="1935.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">洪塘</text>
+<text x="1962.0" y="1876.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">北天馬</text>
+<text x="1615.0" y="1915.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">後溪</text>
+
+<text x="1484.3" y="3560.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">鼓浪嶼</text>
+
+<text x="1298.7" y="3223.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">京口岩</text>
+<text x="1166.2" y="3253.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">澳頭</text>
+<text x="1142.4" y="3107.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">錦里</text>
+<text x="968.9" y="2851.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">青礁</text>
+<text x="893.0" y="2759.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">鴻漸</text>
+<text x="838.0" y="2692.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">南角美</text>
+
+<text x="748.0" y="2169.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">沙母</text>
+<text x="748.0" y="2099.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">口社</text>
+<text x="622.0" y="2132.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">渡頭</text>
+<text x="529.8" y="2231.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">書廬</text>
+<text x="354.9" y="2305.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">竹林</text>
+<text x="1662.9" y="3022.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">濠頭</text>
+<text x="1754.5" y="2902.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">海天</text>
+<text x="1674.4" y="2685.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">寨上</text>
+<text x="1644.3" y="2647.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">高殿</text>
+<text x="2246.0" y="2473.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">高崎空港</text>
+<text x="1791.4" y="869.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">金谷</text>
+<text x="1922.4" y="1000.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">蓬魯</text>
+<text x="2186.8" y="1137.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">俞蒼</text>
+<text x="2370.0" y="1137.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">珠淵</text>
+<text x="2550.3" y="1137.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">溪洲</text>
+<text x="2859.5" y="1309.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">玉葉龜山</text>
+<text x="2992.0" y="1214.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">石礱</text>
+<text x="3113.3" y="1092.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">九峰山</text>
+<text x="3161.7" y="917.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">北豐州素雅</text>
+<text x="3436.5" y="1063.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">鋪頭</text>
+<text x="3505.7" y="1004.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">招聯</text>
+<text x="3599.9" y="1040.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">西泉州</text>
+<text x="3644.1" y="1004.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">北峰</text>
+<text x="3713.3" y="1004.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">田邊</text>
+<text x="3807.4" y="1040.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">福清寺</text>
+<text x="3876.6" y="1040.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">花園頭</text>
+<text x="3945.8" y="1040.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">清源山南口</text>
+<text x="3965.0" y="1004.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">泉州西湖</text>
+<text x="4086.2" y="1029.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">北清</text>
+<text x="4135.1" y="1077.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">後茂</text>
+<text x="4184.0" y="1126.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">東岳</text>
+<text x="4082.4" y="1200.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">泉州少林寺</text>
+<text x="4326.0" y="1230.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">東泉州</text>
+<text x="4370.2" y="1185.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">火燒橋</text>
+<text x="4414.4" y="1141.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">潯美</text>
+<text x="4458.6" y="1097.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">西福華大前</text>
+<text x="4502.8" y="1053.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">琯頭</text>
+<text x="4547.0" y="1009.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">萬安</text>
+<text x="4564.6" y="931.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">塘西</text>
+<text x="4627.0" y="931.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">洛江</text>
+<text x="4689.5" y="931.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">橋南</text>
+<text x="4777.0" y="835.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">泉州洛陽</text>
+<text x="4814.5" y="931.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">梅嶺</text>
+<text x="4877.0" y="931.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">杏田</text>
+<text x="4939.5" y="931.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">蔡莊</text>
+<text x="5002.0" y="931.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">前塘</text>
+<text x="5089.5" y="861.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">本惠安</text>
+<text x="5127.0" y="931.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">輞川</text>
+<text x="5189.5" y="931.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">塗嶺</text>
+<text x="5251.9" y="990.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">肖厝</text>
+<text x="1678.9" y="3322.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">湖濱南</text>
+<text x="1570.7" y="3253.2" font-size="24" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke">市役所</text>
+<text x="1244.5" y="2924.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">東嶼</text>
+<text x="1108.6" y="2883.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">海滄球場</text>
+<text x="1131.0" y="2734.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">溫厝</text>
+<text x="1082.3" y="2685.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">大埕</text>
+<text x="1033.5" y="2637.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">青礁慈濟宮</text>
+<text x="984.7" y="2588.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">白礁</text>
+<text x="943.0" y="2552.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">錦宅</text>
+<text x="887.1" y="2490.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">石厝</text>
+
+
+
+<text x="652.0" y="2546.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">長洲</text>
+<text x="635.1" y="2634.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">龍文塔</text>
+<text x="618.7" y="2504.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">雲洞岩</text>
+<text x="563.8" y="2479.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">漳州病院</text>
+<text x="508.9" y="2479.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">閩南水鄉</text>
+<text x="372.7" y="2477.0" font-size="21" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">バスタ漳州</text>
+<text x="291.4" y="2479.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">閩南市場</text>
+<text x="210.2" y="2504.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">文昌門</text>
+
+
+
+
+
+
+
+
+
+<text x="2792.1" y="3198.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">古地石</text>
+<text x="2839.4" y="3269.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">洪文</text>
+<text x="2911.7" y="3269.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">嶺兜</text>
+<text x="2984.0" y="3269.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">黃頭</text>
+<text x="3056.4" y="3269.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">何厝</text>
+<text x="3088.7" y="3167.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">塔埔</text>
+<text x="3088.8" y="3036.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">東宅</text>
+<text x="3391.4" y="2714.7" font-size="21" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">翔安西濱</text>
+<text x="3436.4" y="2746.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">澳頭</text>
+<text x="3491.4" y="2665.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">歐厝</text>
+<text x="3546.4" y="2665.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">彭厝</text>
+<text x="3601.5" y="2665.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">前厝</text>
+<text x="3656.5" y="2665.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">浦邊</text>
+<text x="3711.5" y="2665.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">後村</text>
+<text x="3767.1" y="2653.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">沙美</text>
+<text x="3899.2" y="2642.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">東園</text>
+<text x="3960.2" y="2581.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">珩厝</text>
+<text x="4025.8" y="2495.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">閩急蓮河</text>
+<text x="4025.8" y="2441.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">霞浯</text>
+<text x="4025.8" y="2388.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">琴兜</text>
+<text x="4025.7" y="2334.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">奎霞</text>
+<text x="4025.7" y="2281.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">溪東</text>
+<text x="4025.7" y="2227.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">老港</text>
+<text x="4183.6" y="2151.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">東石</text>
+<text x="4263.3" y="2146.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">石菌</text>
+<text x="4496.5" y="2182.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">龍湖深滬灣</text>
+<text x="4564.6" y="2205.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">衙口</text>
+<text x="4682.7" y="2024.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">南石獅靈秀</text>
+<text x="4790.7" y="2121.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">港塘</text>
+<text x="4790.7" y="2066.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">玉浦</text>
+<text x="4790.7" y="2012.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">杏坂</text>
+<text x="4790.7" y="1957.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">南霞美</text>
+<text x="4790.7" y="1903.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">西霞美</text>
+<text x="4743.2" y="1835.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">西濱</text>
+<text x="4852.6" y="1846.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">宮口</text>
+<text x="4891.0" y="1807.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">桂林</text>
+<text x="4933.9" y="1744.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">晉江空港東</text>
+<text x="4754.1" y="1715.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">鵬頭</text>
+<text x="4614.3" y="1715.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">四境</text>
+<text x="4384.8" y="1773.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">赤塘</text>
+<text x="4295.0" y="1715.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">洋茂</text>
+<text x="4205.2" y="1715.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">錢頭</text>
+<text x="4050.4" y="1744.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">東池店</text>
+<text x="4075.4" y="1698.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">高坑</text>
+<text x="4155.4" y="1652.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">仙石</text>
+<text x="4155.4" y="1606.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">法石</text>
+<text x="4155.4" y="1560.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">寶山</text>
+<text x="4075.4" y="1515.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">後亭</text>
+<text x="4180.9" y="1463.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">雲山</text>
+<text x="4210.9" y="1433.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">雲谷</text>
+<text x="4240.9" y="1403.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">鄭成功公園</text>
+<text x="4270.9" y="1373.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">東美</text>
+<text x="4300.9" y="1343.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">東淮</text>
+<text x="1862.4" y="3216.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">湖東</text>
+<text x="1867.0" y="3184.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">蓮坂</text>
+<text x="1867.0" y="3127.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">蓮花</text>
+<text x="1867.0" y="3070.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">蓮花北</text>
+<text x="1867.1" y="3013.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">呂厝</text>
+<text x="1867.2" y="2786.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">興隆</text>
+<text x="1867.2" y="2729.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">馬壟</text>
+<text x="1867.3" y="2672.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">殿前</text>
+<text x="1867.3" y="2616.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">高殿</text>
+<text x="1862.8" y="2584.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">中埔</text>
+<text x="1705.0" y="2221.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">印斗集大前</text>
+<text x="1995.0" y="2192.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">僑英</text>
+<text x="2103.0" y="2192.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">後田埭</text>
+<text x="2279.0" y="2039.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">官潯</text>
+<text x="2278.9" y="1973.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">後吳</text>
+<text x="2278.7" y="1823.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">祥平團地</text>
+<text x="2278.6" y="1741.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">市立蘇頌球場</text>
+<text x="3261.4" y="2622.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">林前</text>
+<text x="3252.9" y="2397.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">南新店</text>
+<text x="3168.9" y="2313.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">新店</text>
+<text x="3122.7" y="2233.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">翔安工業園</text>
+<text x="3122.8" y="2087.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">馬巷</text>
+<text x="2951.6" y="1961.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">新翔安</text>
+<text x="2908.0" y="1966.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" text-anchor="end">閩急翔安新圩</text>
+<text x="2744.7" y="1721.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">閩急洪塘中央</text>
+<text x="2451.7" y="1629.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">區裁判所前</text>
+<text x="2079.8" y="1628.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">新民樂海</text>
+<text x="1969.7" y="1628.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">烏塗</text>
+<text x="1823.4" y="1628.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">西山岩</text>
+<text x="1553.4" y="1628.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">北後溪</text>
+<text x="1432.4" y="1628.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">頂許</text>
+<text x="1254.5" y="1554.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">金龍</text>
+<text x="1177.5" y="1477.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">深清宿</text>
+<text x="1051.7" y="1395.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">天竺湖</text>
+<text x="996.1" y="1273.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">天柱山遊園</text>
+<text x="877.9" y="1395.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">陳巷</text>
+<text x="836.7" y="1489.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">積山</text>
+<text x="774.0" y="1551.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">溪東</text>
+<text x="701.0" y="1595.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">閩急本長泰</text>
+<text x="1872.0" y="2092.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">孫厝集大前</text>
+<text x="1700.0" y="2108.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">濱水華大前</text>
+<text x="1493.0" y="2044.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">西亭</text>
+
+<text x="1161.2" y="1628.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">大路乾</text>
+<text x="1049.8" y="1687.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">海翼</text>
+<text x="3630.5" y="2985.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">鼓鑼公園南</text>
+<text x="3484.7" y="2839.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">石厝</text>
+<text x="3264.9" y="2790.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">東山公園</text>
+<text x="3109.1" y="2529.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">西新店</text>
+<text x="2874.3" y="2387.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">翔安武夷山</text>
+<text x="2824.2" y="2250.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">城場</text>
+<text x="2411.3" y="2309.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">丙洲</text>
+<text x="2020.0" y="2040.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">美星向陽坊</text>
+<text x="1855.0" y="2040.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">旺角廈理工前</text>
+
+<text x="1480.0" y="2214.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">永濟宮</text>
+<text x="1372.0" y="2346.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">高浦</text>
+<text x="1435.3" y="2460.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">蔡冠</text>
+<text x="1435.3" y="2693.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">石塘</text>
+<text x="1435.3" y="2927.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">海滄區役所</text>
+<text x="1435.3" y="3161.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">海美</text>
+<text x="1305.3" y="3393.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">未來海岸</text>
+<text x="1404.4" y="2431.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">杏濱</text>
+<text x="1350.5" y="2505.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">後尾</text>
+<text x="1222.8" y="2521.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">霞陽</text>
+<text x="1122.8" y="2582.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">新安長庚病院</text>
+<text x="1302.7" y="2643.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">鼎美</text>
+<text x="1266.7" y="2716.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">翁角工業園</text>
+<text x="1188.3" y="2704.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">馬青</text>
+<text x="1648.0" y="2199.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">董任</text>
+<text x="4635.4" y="1499.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">會厝泉師前</text>
+<text x="4475.4" y="1619.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">濱城</text>
+<text x="4315.4" y="1619.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">寶山大浦</text>
+<text x="4256.8" y="1550.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">武當山</text>
+<text x="3999.4" y="1379.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">東霞</text>
+<text x="3846.4" y="1379.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">塗門街</text>
+<text x="3718.4" y="1379.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">今宋</text>
+<text x="3565.3" y="1379.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">開元寺</text>
+<text x="3462.3" y="1232.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">臨漳親水公園</text>
+<text x="3261.3" y="1383.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">延陵</text>
+<text x="3131.3" y="1379.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">閩急霞美</text>
+<text x="2919.1" y="1379.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">象山</text>
+<text x="210.2" y="2634.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">東南病院</text>
+<text x="266.4" y="2657.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">市後</text>
+<text x="372.7" y="2634.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">蓮池尾</text>
+<text x="469.0" y="2724.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">碧湖東口</text>
+<text x="469.0" y="2833.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">奧體市病院前</text>
+<text x="495.8" y="2907.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">下宮</text>
+<text x="573.6" y="2984.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">閩急新漳州</text>
+<text x="615.1" y="3026.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">洋西</text>
+<text x="657.3" y="3068.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">園仔頭</text>
+<text x="699.4" y="3110.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">沈渡頭</text>
+<text x="741.0" y="3152.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">榜山</text>
+<text x="776.1" y="3187.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">本龍海</text>
+<text x="839.2" y="3250.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">紫雲紫泥口</text>
+<text x="899.9" y="3354.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">月港</text>
+<text x="899.9" y="3440.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">海澄</text>
+<text x="899.9" y="3528.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">天安宮</text>
+<text x="174.3" y="2474.7" font-size="24" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke">漳州市役所前</text>
+<text x="139.4" y="2418.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">芝山閩南教育大前</text>
+<text x="143.9" y="2356.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">西湖</text>
+<text x="143.9" y="2269.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">香蕉海</text>
+<text x="143.9" y="2173.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">天寶</text>
+<text x="143.9" y="2078.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">南靖界</text>
+<text x="143.9" y="1994.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">新南靖</text>
+<text x="143.9" y="1911.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">下潘</text>
+<text x="3985.9" y="2070.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">院下</text>
+<text x="3903.7" y="1988.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">後房</text>
+<text x="3776.7" y="1904.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">本水頭</text>
+<text x="3592.8" y="1904.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">安平橋西詰</text>
+<text x="3446.4" y="1904.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">水頭西村</text>
+<text x="3116.9" y="1781.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">南安內厝</text>
+<text x="3020.2" y="1685.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">林兜</text>
+<text x="2925.3" y="1590.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">南鐵官橋</text>
+<text x="2827.8" y="1493.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">梅花嶺</text>
+<text x="2732.2" y="1193.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">北南安省新</text>
+<text x="2732.1" y="1069.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">保福嶺</text>
+<text x="2732.1" y="998.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">金淘</text>
+<text x="2732.1" y="928.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">金淘東門</text>
+<text x="2727.6" y="882.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">詩山</text>
+<text x="2228.0" y="1516.5" font-size="21" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">梵天禪寺</text>
+<text x="1953.8" y="1588.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">同安スタジオシティ</text>
+<text x="2035.6" y="1544.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">盛之鄉溫泉</text>
+<text x="2190.6" y="1495.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">汀溪</text>
+<text x="2086.2" y="1465.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">西源</text>
+<text x="2046.7" y="1394.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">蝴蝶谷</text>
+<text x="1950.8" y="1469.5" font-size="21" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">野山谷</text>
+<text x="1829.3" y="1494.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">山水謠</text>
+<text x="1874.9" y="1403.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">安溪龍門</text>
+<text x="2046.4" y="1350.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">寮山</text>
+<text x="2046.4" y="1258.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">安溪官橋</text>
+<text x="2186.9" y="1046.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">參內</text>
+<text x="2321.6" y="954.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">魁斗</text>
+<text x="2450.6" y="765.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">彩雲華</text>
+<text x="2624.6" y="707.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">仙境天柱山</text>
+<text x="2562.0" y="645.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">先夾</text>
+<text x="2452.2" y="598.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">岵山</text>
+<text x="2387.9" y="476.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">南永春福琴</text>
+<text x="2261.0" y="598.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">留安山</text>
+<text x="2210.6" y="633.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">永鐵永春</text>
+<text x="2070.4" y="598.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">儒林</text>
+<text x="1980.1" y="476.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">永鐵五里街</text>
+<text x="1864.9" y="501.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">永鐵石鼓</text>
+<text x="1746.3" y="598.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">鳳美</text>
+<text x="1655.5" y="598.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">蓬埔</text>
+<text x="1614.0" y="568.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">蓮壺</text>
+<text x="1489.5" y="500.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">仙洞普濟</text>
+<text x="1397.8" y="500.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">錦斗</text>
+<text x="1281.1" y="500.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">桂洋</text>
+<text x="1165.9" y="500.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">下洋</text>
+<text x="2066.0" y="434.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">會堂</text>
+<text x="1946.4" y="434.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">儒林</text>
+<text x="3411.7" y="1790.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">晉鐵新晉江</text>
+<text x="3451.9" y="1857.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">內坑</text>
+<text x="3569.8" y="1826.7" font-size="21" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">晉鐵安海</text>
+<text x="3664.3" y="1857.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">靈源山</text>
+<text x="3853.9" y="1857.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">蘇內</text>
+<text x="4124.7" y="1857.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">羅裳</text>
+<text x="4243.4" y="1834.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">寶龍球場</text>
+<text x="4251.7" y="1803.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">五店市</text>
+<text x="4153.3" y="1890.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">洋柄</text>
+<text x="4240.2" y="1977.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">英墩靈秀山</text>
+<text x="4327.1" y="2064.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">晉江永和</text>
+<text x="4418.5" y="2291.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">倉上</text>
+<text x="4418.5" y="2406.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">金井</text>
+<text x="4845.5" y="2146.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">寶蓋</text>
+<text x="4966.9" y="2024.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">厝仔閩理工</text>
+<text x="5061.7" y="2024.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">浪潮工業區</text>
+<text x="898.3" y="3691.9" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">際都</text>
+<text x="975.9" y="3679.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">外孫</text>
+<text x="922.0" y="3771.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">鳳山寺</text>
+<text x="1028.1" y="3821.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">港尾</text>
+<text x="1097.2" y="3763.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">格林</text>
+<text x="1166.3" y="3763.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">白沙</text>
+<text x="1235.4" y="3763.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">香山</text>
+<text x="1194.6" y="3815.0" font-size="21" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">港尾廈大漳州</text>
+<text x="3735.0" y="3589.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">金城</text>
+<text x="3872.9" y="3589.2" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">料羅灣空港</text>
+<text x="1594.5" y="2901.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">海虹</text>
+<text x="1775.6" y="2986.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">岳陽</text>
+<text x="1752.7" y="2872.7" font-size="24" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke">仙閣里</text>
+
+<text x="2435.9" y="2920.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">祥店</text>
+<text x="2661.0" y="2920.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">金山</text>
+<text x="2871.1" y="2920.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">湖邊</text>
+<text x="2976.2" y="2920.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">高林</text>
+<text x="2779.8" y="2813.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">鐘宅灣公園</text>
+<text x="2467.1" y="2813.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">薛嶺山</text>
+<text x="2177.5" y="2867.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">枋湖園山</text>
+<text x="1729.6" y="2817.3" font-size="21" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">仙岳山北麓</text>
+<text x="1627.5" y="3372.5" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">海灣公園</text>
+<text x="1627.5" y="3420.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">第一埠頭</text>
+<text x="1627.6" y="3466.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">輪渡碼頭</text>
+<text x="1472.6" y="3511.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">地下鐵廈港</text>
+<text x="1881.8" y="3665.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">沙坡尾</text>
+<text x="2172.8" y="3665.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">白城胡里山</text>
+<text x="2480.6" y="3665.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">珍珠灣空港</text>
+<text x="2642.2" y="3665.4" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">黃厝海岸</text>
+<text x="2803.8" y="3665.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">椰風寨</text>
+<text x="2954.3" y="3724.1" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">廣播山</text>
+<text x="3085.2" y="3636.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">廈門メッセ</text>
+<text x="3163.2" y="3558.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">閩南大劇院</text>
+<text x="3183.7" y="3415.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">何厝軟體園</text>
+<text x="2315.7" y="3554.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">上李</text>
+<text x="2315.7" y="3488.8" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">高速文屏</text>
+<text x="1168.9" y="3707.3" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">雙魚口</text>
+<text x="1327.9" y="3736.7" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">後村廈大前</text>
+<rect x="1617.4" y="3563.3" width="37.1" height="36" rx="8" fill="#1AA3C8"></rect>
+<text x="1635.9" y="3590.3" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">1</text>
+<rect x="382.1" y="755.2" width="37.1" height="36" rx="8" fill="#1AA3C8"></rect>
+<text x="400.7" y="782.2" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">1</text>
+<rect x="5007.8" y="440.7" width="37.1" height="36" rx="8" fill="#D61F45"></rect>
+<text x="5026.3" y="467.7" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">2</text>
+<rect x="1651.4" y="3181.9" width="37.1" height="36" rx="8" fill="#D61F45"></rect>
+<text x="1670.0" y="3208.9" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">2</text>
+<rect x="1704.5" y="3603.3" width="37.1" height="36" rx="8" fill="#35A048"></rect>
+<text x="1723.0" y="3630.3" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">3</text>
+<rect x="356.8" y="2420.2" width="37.1" height="36" rx="8" fill="#35A048"></rect>
+<text x="375.4" y="2447.2" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">3</text>
+<rect x="1551.8" y="3129.6" width="37.1" height="36" rx="8" fill="#EE8A1A"></rect>
+<text x="1570.4" y="3156.6" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">4</text>
+<rect x="3090.8" y="2878.9" width="37.1" height="36" rx="8" fill="#EE8A1A"></rect>
+<text x="3109.3" y="2905.9" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">4</text>
+<rect x="1584.6" y="734.9" width="37.1" height="36" rx="8" fill="#7A8591"></rect>
+<text x="1603.1" y="761.9" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">5</text>
+<rect x="5363.4" y="974.6" width="37.1" height="36" rx="8" fill="#7A8591"></rect>
+<text x="5382.0" y="1001.6" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">5</text>
+<rect x="3425.3" y="911.0" width="37.1" height="36" rx="8" fill="#C8283A"></rect>
+<text x="3443.8" y="938.0" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">7</text>
+<rect x="3341.3" y="677.0" width="37.1" height="36" rx="8" fill="#C8283A"></rect>
+<text x="3359.8" y="704.0" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">7</text>
+<rect x="1788.8" y="3271.2" width="37.1" height="36" rx="8" fill="#D8AE00"></rect>
+<text x="1807.4" y="3298.2" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">A</text>
+<rect x="65.8" y="2578.1" width="37.1" height="36" rx="8" fill="#D8AE00"></rect>
+<text x="84.3" y="2605.1" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">A</text>
+<rect x="2428.0" y="3008.4" width="37.1" height="36" rx="8" fill="#00998A"></rect>
+<text x="2446.5" y="3035.4" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">N</text>
+<rect x="4257.3" y="1262.4" width="37.1" height="36" rx="8" fill="#00998A"></rect>
+<text x="4275.9" y="1289.4" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">N</text>
+<rect x="1788.8" y="3311.2" width="37.1" height="36" rx="8" fill="#1F2328"></rect>
+<text x="1807.4" y="3338.2" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">T</text>
+<rect x="2200.4" y="1631.8" width="37.1" height="36" rx="8" fill="#1F2328"></rect>
+<text x="2219.0" y="1658.8" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">T</text>
+<rect x="2428.0" y="3082.4" width="37.1" height="36" rx="8" fill="#8A3FC6"></rect>
+<text x="2446.5" y="3109.4" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">S</text>
+<rect x="787.5" y="1731.2" width="37.1" height="36" rx="8" fill="#8A3FC6"></rect>
+<text x="806.0" y="1758.2" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">S</text>
+<rect x="3703.5" y="3129.9" width="37.1" height="36" rx="8" fill="#00998A"></rect>
+<text x="3722.0" y="3156.9" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">U</text>
+<rect x="1916.0" y="2240.0" width="37.1" height="36" rx="8" fill="#4E9A62"></rect><text x="1934.5" y="2267.0" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">J</text>
+<rect x="887.9" y="1631.4" width="37.1" height="36" rx="8" fill="#4E9A62"></rect>
+<text x="906.5" y="1658.4" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">J</text>
+<rect x="3790.6" y="3169.9" width="52.2" height="36" rx="8" fill="#E4A11B"></rect>
+<text x="3816.6" y="3196.9" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">Ja</text>
+<rect x="1316.5" y="3588.5" width="52.2" height="36" rx="8" fill="#E4A11B"></rect>
+<text x="1342.6" y="3615.5" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">Ja</text>
+<rect x="1376.1" y="2354.7" width="37.1" height="36" rx="8" fill="#1F7A55"></rect>
+<text x="1394.6" y="2381.7" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">K</text>
+<rect x="952.3" y="2989.0" width="37.1" height="36" rx="8" fill="#1F7A55"></rect>
+<text x="970.8" y="3016.0" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">K</text>
+<rect x="1635.9" y="2222.0" width="52.2" height="36" rx="8" fill="#1F7A55"></rect><text x="1662.0" y="2249.0" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">Ka</text>
+<rect x="1835.9" y="1782.0" width="52.2" height="36" rx="8" fill="#1F7A55"></rect><text x="1862.0" y="1809.0" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">Ka</text>
+<rect x="4557.3" y="1352.4" width="37.1" height="36" rx="8" fill="#B03AB8"></rect>
+<text x="4575.9" y="1379.4" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">Q</text>
+<rect x="2654.1" y="1407.4" width="37.1" height="36" rx="8" fill="#B03AB8"></rect>
+<text x="2672.7" y="1434.4" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">Q</text>
+<rect x="152.9" y="2641.9" width="37.1" height="36" rx="8" fill="#A87A4E"></rect>
+<text x="171.4" y="2668.9" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">R</text>
+<rect x="821.8" y="3590.1" width="37.1" height="36" rx="8" fill="#A87A4E"></rect>
+<text x="840.4" y="3617.1" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">R</text>
+<rect x="50.7" y="2630.0" width="52.2" height="36" rx="8" fill="#A3283C"></rect>
+<text x="76.8" y="2657.0" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">Na</text>
+<rect x="50.7" y="1801.6" width="52.2" height="36" rx="8" fill="#A3283C"></rect>
+<text x="76.8" y="1828.6" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">Na</text>
+<rect x="3993.2" y="2149.4" width="37.1" height="36" rx="8" fill="#3B4CC0"></rect>
+<text x="4011.8" y="2176.4" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">M</text>
+<rect x="2613.7" y="768.6" width="37.1" height="36" rx="8" fill="#3B4CC0"></rect>
+<text x="2632.3" y="795.6" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">M</text>
+<rect x="2287.5" y="1671.8" width="37.1" height="36" rx="8" fill="#45A535"></rect>
+<text x="2306.1" y="1698.8" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">Y</text>
+<rect x="1968.4" y="1140.3" width="37.1" height="36" rx="8" fill="#45A535"></rect>
+<text x="1986.9" y="1167.3" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">Y</text>
+<rect x="2055.4" y="1180.3" width="52.2" height="36" rx="8" fill="#45A535"></rect>
+<text x="2081.5" y="1207.3" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">Ya</text>
+<rect x="2598.7" y="808.6" width="52.2" height="36" rx="8" fill="#45A535"></rect>
+<text x="2624.7" y="835.6" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">Ya</text>
+<rect x="2700.8" y="728.6" width="37.1" height="36" rx="8" fill="#4C82D4"></rect>
+<text x="2719.4" y="755.6" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">E</text>
+<rect x="1011.2" y="502.9" width="37.1" height="36" rx="8" fill="#4C82D4"></rect>
+<text x="1029.7" y="529.9" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">E</text>
+<rect x="2117.3" y="475.8" width="52.2" height="36" rx="8" fill="#8C6A3E"></rect>
+<text x="2143.3" y="502.8" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">QS</text>
+<rect x="1773.8" y="437.5" width="52.2" height="36" rx="8" fill="#8C6A3E"></rect>
+<text x="1799.8" y="464.5" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">QS</text>
+<rect x="3265.7" y="1731.4" width="52.2" height="36" rx="8" fill="#9C2836"></rect>
+<text x="3291.8" y="1758.4" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">JM</text>
+<rect x="4352.8" y="1801.5" width="52.2" height="36" rx="8" fill="#9C2836"></rect>
+<text x="4378.8" y="1828.5" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">JM</text>
+<rect x="3977.8" y="1801.5" width="52.2" height="36" rx="8" fill="#9C2836"></rect>
+<text x="4003.8" y="1828.5" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">JI</text>
+<rect x="4325.3" y="2493.6" width="52.2" height="36" rx="8" fill="#9C2836"></rect>
+<text x="4351.4" y="2520.6" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">JI</text>
+<rect x="4697.5" y="2149.1" width="52.2" height="36" rx="8" fill="#86B032"></rect>
+<text x="4723.6" y="2176.1" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">SH</text>
+<rect x="5079.9" y="2149.1" width="52.2" height="36" rx="8" fill="#86B032"></rect>
+<text x="5106.0" y="2176.1" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">SH</text>
+<rect x="816.0" y="3646.7" width="52.2" height="36" rx="8" fill="#2F55A6"></rect>
+<text x="842.0" y="3673.7" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">KW</text>
+<rect x="1424.8" y="3805.7" width="52.2" height="36" rx="8" fill="#2F55A6"></rect>
+<text x="1450.9" y="3832.7" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">KW</text>
+<rect x="3506.4" y="3592.0" width="52.2" height="36" rx="8" fill="#D23A4B"></rect>
+<text x="3532.5" y="3619.0" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">KM</text>
+<rect x="4032.6" y="3592.0" width="52.2" height="36" rx="8" fill="#D23A4B"></rect>
+<text x="4058.7" y="3619.0" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">KM</text>
+<rect x="1358.0" y="2908.4" width="52.2" height="36" rx="8" fill="#E2673A"></rect>
+<text x="1384.1" y="2935.4" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">XY</text>
+<rect x="3177.8" y="2918.9" width="52.2" height="36" rx="8" fill="#E2673A"></rect>
+<text x="3203.9" y="2945.9" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">XY</text>
+<rect x="3075.7" y="2918.9" width="52.2" height="36" rx="8" fill="#B07A3A"></rect>
+<text x="3101.8" y="2945.9" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">M2</text>
+<rect x="1602.3" y="3603.3" width="52.2" height="36" rx="8" fill="#B07A3A"></rect>
+<text x="1628.4" y="3630.3" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">M2</text>
+<rect x="1682.4" y="3668.1" width="52.2" height="36" rx="8" fill="#C07FBD"></rect>
+<text x="1708.5" y="3695.1" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">HC</text>
+<rect x="3192.7" y="3326.5" width="52.2" height="36" rx="8" fill="#C07FBD"></rect>
+<text x="3218.8" y="3353.5" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">HC</text>
+<rect x="2100.6" y="3727.4" width="67.2" height="36" rx="8" fill="#1F9E9A"></rect>
+<text x="2134.3" y="3754.4" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">HD2</text>
+<rect x="2117.4" y="3436.2" width="67.2" height="36" rx="8" fill="#1F9E9A"></rect>
+<text x="2151.0" y="3463.2" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">HD2</text>
+<rect x="1037.8" y="3671.1" width="52.2" height="36" rx="8" fill="#1F9E9A"></rect>
+<text x="1063.9" y="3698.1" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">HD</text>
+<rect x="1322.7" y="3794.9" width="52.2" height="36" rx="8" fill="#1F9E9A"></rect>
+<text x="1348.8" y="3821.9" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">HD</text>
+<rect x="1658.5" y="3609.3" width="44" height="44" rx="9" fill="#2F5C8A" stroke="#FFFFFF" stroke-width="3"></rect><path transform="translate(1664.5,3615.3) scale(1.333)" d="M20 21c-1.39 0-2.78-.47-4-1.32-2.44 1.71-5.56 1.71-8 0C6.78 20.53 5.39 21 4 21H2v2h2c1.38 0 2.74-.35 4-.99 2.52 1.29 5.48 1.29 8 0 1.26.65 2.62.99 4 .99h2v-2h-2zM3.95 19H4c1.6 0 3.02-.88 4-2 .98 1.12 2.4 2 4 2s3.02-.88 4-2c.98 1.12 2.4 2 4 2h.05l1.89-6.68c.08-.26.06-.54-.06-.78s-.34-.42-.6-.5L20 10.62V6c0-1.1-.9-2-2-2h-3V1H9v3H6c-1.1 0-2 .9-2 2v4.62l-1.29.42c-.26.08-.48.26-.6.5s-.15.52-.06.78L3.95 19zM6 6h12v3.97L12 8 6 9.97V6z" fill="#FFFFFF"></path>
+<rect x="1565.3" y="3529.9" width="44" height="44" rx="9" fill="#C2452D" stroke="#FFFFFF" stroke-width="3"></rect><path transform="translate(1571.3,3535.9) scale(1.333)" d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" fill="#FFFFFF"></path>
+<rect x="2352.0" y="2442.5" width="44" height="44" rx="9" fill="#2F5C8A" stroke="#FFFFFF" stroke-width="3"></rect><path transform="translate(2358.0,2448.5) scale(1.333)" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#FFFFFF"></path>
+<rect x="3134.8" y="2778.2" width="44" height="44" rx="9" fill="#2F5C8A" stroke="#FFFFFF" stroke-width="3"></rect><path transform="translate(3140.8,2784.2) scale(1.333)" d="M20 21c-1.39 0-2.78-.47-4-1.32-2.44 1.71-5.56 1.71-8 0C6.78 20.53 5.39 21 4 21H2v2h2c1.38 0 2.74-.35 4-.99 2.52 1.29 5.48 1.29 8 0 1.26.65 2.62.99 4 .99h2v-2h-2zM3.95 19H4c1.6 0 3.02-.88 4-2 .98 1.12 2.4 2 4 2s3.02-.88 4-2c.98 1.12 2.4 2 4 2h.05l1.89-6.68c.08-.26.06-.54-.06-.78s-.34-.42-.6-.5L20 10.62V6c0-1.1-.9-2-2-2h-3V1H9v3H6c-1.1 0-2 .9-2 2v4.62l-1.29.42c-.26.08-.48.26-.6.5s-.15.52-.06.78L3.95 19zM6 6h12v3.97L12 8 6 9.97V6z" fill="#FFFFFF"></path>
+<rect x="5390.4" y="891.4" width="44" height="44" rx="9" fill="#2F5C8A" stroke="#FFFFFF" stroke-width="3"></rect><path transform="translate(5396.4,897.4) scale(1.333)" d="M20 21c-1.39 0-2.78-.47-4-1.32-2.44 1.71-5.56 1.71-8 0C6.78 20.53 5.39 21 4 21H2v2h2c1.38 0 2.74-.35 4-.99 2.52 1.29 5.48 1.29 8 0 1.26.65 2.62.99 4 .99h2v-2h-2zM3.95 19H4c1.6 0 3.02-.88 4-2 .98 1.12 2.4 2 4 2s3.02-.88 4-2c.98 1.12 2.4 2 4 2h.05l1.89-6.68c.08-.26.06-.54-.06-.78s-.34-.42-.6-.5L20 10.62V6c0-1.1-.9-2-2-2h-3V1H9v3H6c-1.1 0-2 .9-2 2v4.62l-1.29.42c-.26.08-.48.26-.6.5s-.15.52-.06.78L3.95 19zM6 6h12v3.97L12 8 6 9.97V6z" fill="#FFFFFF"></path>
+<rect x="1480.9" y="3276.3" width="44" height="44" rx="9" fill="#2F5C8A" stroke="#FFFFFF" stroke-width="3"></rect><path transform="translate(1486.9,3282.3) scale(1.333)" d="M20 21c-1.39 0-2.78-.47-4-1.32-2.44 1.71-5.56 1.71-8 0C6.78 20.53 5.39 21 4 21H2v2h2c1.38 0 2.74-.35 4-.99 2.52 1.29 5.48 1.29 8 0 1.26.65 2.62.99 4 .99h2v-2h-2zM3.95 19H4c1.6 0 3.02-.88 4-2 .98 1.12 2.4 2 4 2s3.02-.88 4-2c.98 1.12 2.4 2 4 2h.05l1.89-6.68c.08-.26.06-.54-.06-.78s-.34-.42-.6-.5L20 10.62V6c0-1.1-.9-2-2-2h-3V1H9v3H6c-1.1 0-2 .9-2 2v4.62l-1.29.42c-.26.08-.48.26-.6.5s-.15.52-.06.78L3.95 19zM6 6h12v3.97L12 8 6 9.97V6z" fill="#FFFFFF"></path>
+<rect x="5064.9" y="1714.0" width="44" height="44" rx="9" fill="#2F5C8A" stroke="#FFFFFF" stroke-width="3"></rect><path transform="translate(5070.9,1720.0) scale(1.333)" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#FFFFFF"></path>
+<rect x="3843.6" y="3080.7" width="44" height="44" rx="9" fill="#2F5C8A" stroke="#FFFFFF" stroke-width="3"></rect><path transform="translate(3849.6,3086.7) scale(1.333)" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#FFFFFF"></path>
+<rect x="3650.6" y="3548.7" width="44" height="44" rx="9" fill="#2F5C8A" stroke="#FFFFFF" stroke-width="3"></rect><path transform="translate(3656.6,3554.7) scale(1.333)" d="M20 21c-1.39 0-2.78-.47-4-1.32-2.44 1.71-5.56 1.71-8 0C6.78 20.53 5.39 21 4 21H2v2h2c1.38 0 2.74-.35 4-.99 2.52 1.29 5.48 1.29 8 0 1.26.65 2.62.99 4 .99h2v-2h-2zM3.95 19H4c1.6 0 3.02-.88 4-2 .98 1.12 2.4 2 4 2s3.02-.88 4-2c.98 1.12 2.4 2 4 2h.05l1.89-6.68c.08-.26.06-.54-.06-.78s-.34-.42-.6-.5L20 10.62V6c0-1.1-.9-2-2-2h-3V1H9v3H6c-1.1 0-2 .9-2 2v4.62l-1.29.42c-.26.08-.48.26-.6.5s-.15.52-.06.78L3.95 19zM6 6h12v3.97L12 8 6 9.97V6z" fill="#FFFFFF"></path>
+<rect x="3822.9" y="3558.6" width="44" height="44" rx="9" fill="#2F5C8A" stroke="#FFFFFF" stroke-width="3"></rect><path transform="translate(3828.9,3564.6) scale(1.333)" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#FFFFFF"></path>
+<rect x="1733.5" y="3390.1" width="44" height="44" rx="9" fill="#2F5C8A" stroke="#FFFFFF" stroke-width="3"></rect><path transform="translate(1739.5,3396.1) scale(1.333)" d="M20 21c-1.39 0-2.78-.47-4-1.32-2.44 1.71-5.56 1.71-8 0C6.78 20.53 5.39 21 4 21H2v2h2c1.38 0 2.74-.35 4-.99 2.52 1.29 5.48 1.29 8 0 1.26.65 2.62.99 4 .99h2v-2h-2zM3.95 19H4c1.6 0 3.02-.88 4-2 .98 1.12 2.4 2 4 2s3.02-.88 4-2c.98 1.12 2.4 2 4 2h.05l1.89-6.68c.08-.26.06-.54-.06-.78s-.34-.42-.6-.5L20 10.62V6c0-1.1-.9-2-2-2h-3V1H9v3H6c-1.1 0-2 .9-2 2v4.62l-1.29.42c-.26.08-.48.26-.6.5s-.15.52-.06.78L3.95 19zM6 6h12v3.97L12 8 6 9.97V6z" fill="#FFFFFF"></path>
+<rect x="1733.6" y="3435.4" width="44" height="44" rx="9" fill="#2F5C8A" stroke="#FFFFFF" stroke-width="3"></rect><path transform="translate(1739.6,3441.4) scale(1.333)" d="M20 21c-1.39 0-2.78-.47-4-1.32-2.44 1.71-5.56 1.71-8 0C6.78 20.53 5.39 21 4 21H2v2h2c1.38 0 2.74-.35 4-.99 2.52 1.29 5.48 1.29 8 0 1.26.65 2.62.99 4 .99h2v-2h-2zM3.95 19H4c1.6 0 3.02-.88 4-2 .98 1.12 2.4 2 4 2s3.02-.88 4-2c.98 1.12 2.4 2 4 2h.05l1.89-6.68c.08-.26.06-.54-.06-.78s-.34-.42-.6-.5L20 10.62V6c0-1.1-.9-2-2-2h-3V1H9v3H6c-1.1 0-2 .9-2 2v4.62l-1.29.42c-.26.08-.48.26-.6.5s-.15.52-.06.78L3.95 19zM6 6h12v3.97L12 8 6 9.97V6z" fill="#FFFFFF"></path>
+<rect x="2430.6" y="3634.7" width="44" height="44" rx="9" fill="#2F5C8A" stroke="#FFFFFF" stroke-width="3"></rect><path transform="translate(2436.6,3640.7) scale(1.333)" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#FFFFFF"></path>
+<rect x="1208.0" y="3621.8" width="44" height="44" rx="9" fill="#2F5C8A" stroke="#FFFFFF" stroke-width="3"></rect><path transform="translate(1214.0,3627.8) scale(1.333)" d="M20 21c-1.39 0-2.78-.47-4-1.32-2.44 1.71-5.56 1.71-8 0C6.78 20.53 5.39 21 4 21H2v2h2c1.38 0 2.74-.35 4-.99 2.52 1.29 5.48 1.29 8 0 1.26.65 2.62.99 4 .99h2v-2h-2zM3.95 19H4c1.6 0 3.02-.88 4-2 .98 1.12 2.4 2 4 2s3.02-.88 4-2c.98 1.12 2.4 2 4 2h.05l1.89-6.68c.08-.26.06-.54-.06-.78s-.34-.42-.6-.5L20 10.62V6c0-1.1-.9-2-2-2h-3V1H9v3H6c-1.1 0-2 .9-2 2v4.62l-1.29.42c-.26.08-.48.26-.6.5s-.15.52-.06.78L3.95 19zM6 6h12v3.97L12 8 6 9.97V6z" fill="#FFFFFF"></path>
+<rect width="5400" height="150" fill="#173C42"></rect>
+<image x="50" y="11" width="143.8" height="128"></image>
+<text x="234" y="98" font-size="60" font-weight="700" fill="#FFFFFF">厦門大都市圏広域鉄道線路図</text>
+<text x="1074" y="98" font-size="30" fill="#BFD5D8">MTA・閩南急行電鐵・地方鉄道・都市鉄道　2026.12.01 全線再編台帳準拠</text>
+<text x="5340" y="98" font-size="30" fill="#BFD5D8" text-anchor="end">作者用・模式図（距離・方位は不正確）</text>
+<rect x="1648.1" y="3761.1" width="218.0" height="30" rx="6" fill="#1F9E9A"></rect>
+<text x="1757.1" y="3784.1" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">高速廈大招銀聯絡船</text>
+<rect x="40" y="3950" width="5320" height="560" rx="16" fill="#FFFFFF" stroke="#DDD6C8" stroke-width="2"></rect>
+<text x="80" y="4005" font-size="34" font-weight="900" fill="#1F2328">路線</text>
+<line x1="80" y1="4050" x2="140" y2="4050" stroke="#1AA3C8" stroke-width="12"></line>
+<text x="156" y="4060" font-size="27" fill="#1F2328"><tspan font-weight="900">1</tspan>　鷹廈本線</text>
+<line x1="947" y1="4050" x2="1007" y2="4050" stroke="#D61F45" stroke-width="12"></line>
+<text x="1023" y="4060" font-size="27" fill="#1F2328"><tspan font-weight="900">2</tspan>　福廈本線</text>
+<line x1="1813" y1="4050" x2="1873" y2="4050" stroke="#35A048" stroke-width="12"></line>
+<text x="1889" y="4060" font-size="27" fill="#1F2328"><tspan font-weight="900">3</tspan>　廈漳線</text>
+<line x1="2680" y1="4050" x2="2740" y2="4050" stroke="#EE8A1A" stroke-width="12"></line>
+<text x="2756" y="4060" font-size="27" fill="#1F2328"><tspan font-weight="900">4</tspan>　高崎空港線</text>
+<line x1="3547" y1="4050" x2="3607" y2="4050" stroke="#7A8591" stroke-width="12"></line>
+<text x="3623" y="4060" font-size="27" fill="#1F2328"><tspan font-weight="900">5</tspan>　漳泉肖本線</text>
+<line x1="4413" y1="4050" x2="4473" y2="4050" stroke="#C8283A" stroke-width="12"></line>
+<text x="4489" y="4060" font-size="27" fill="#1F2328"><tspan font-weight="900">7</tspan>　雪峰線</text>
+<line x1="80" y1="4096" x2="140" y2="4096" stroke="#D8AE00" stroke-width="12"></line>
+<text x="156" y="4106" font-size="27" fill="#1F2328"><tspan font-weight="900">A</tspan>　閩急廈漳本線</text>
+<line x1="947" y1="4096" x2="1007" y2="4096" stroke="#00998A" stroke-width="12"></line>
+<text x="1023" y="4106" font-size="27" fill="#1F2328"><tspan font-weight="900">N</tspan>　閩急泉廈本線</text>
+<line x1="1813" y1="4096" x2="1873" y2="4096" stroke="#1F2328" stroke-width="12"></line>
+<text x="1889" y="4106" font-size="27" fill="#1F2328"><tspan font-weight="900">T</tspan>　閩急同安線</text>
+<line x1="2680" y1="4096" x2="2740" y2="4096" stroke="#8A3FC6" stroke-width="12"></line>
+<text x="2756" y="4106" font-size="27" fill="#1F2328"><tspan font-weight="900">S</tspan>　閩急新馬泰線</text>
+<line x1="3547" y1="4096" x2="3607" y2="4096" stroke="#00998A" stroke-width="12"></line>
+<text x="3623" y="4106" font-size="27" fill="#1F2328"><tspan font-weight="900">U</tspan>　大嶝空港支線</text>
+<line x1="4413" y1="4096" x2="4473" y2="4096" stroke="#4E9A62" stroke-width="12"></line>
+<text x="4489" y="4106" font-size="27" fill="#1F2328"><tspan font-weight="900">J</tspan>　閩急集美線</text>
+<line x1="80" y1="4142" x2="140" y2="4142" stroke="#E4A11B" stroke-width="12"></line>
+<text x="156" y="4152" font-size="27" fill="#1F2328"><tspan font-weight="900">Ja</tspan>　閩急海翔線</text>
+<line x1="947" y1="4142" x2="1007" y2="4142" stroke="#1F7A55" stroke-width="12"></line>
+<text x="1023" y="4152" font-size="27" fill="#1F2328"><tspan font-weight="900">K</tspan>　閩急杏海線</text>
+<line x1="1813" y1="4142" x2="1873" y2="4142" stroke="#1F7A55" stroke-width="12"></line>
+<text x="1889" y="4152" font-size="27" fill="#1F2328"><tspan font-weight="900">Ka</tspan>　杏海線支線</text>
+<line x1="2680" y1="4142" x2="2740" y2="4142" stroke="#B03AB8" stroke-width="12"></line>
+<text x="2756" y="4152" font-size="27" fill="#1F2328"><tspan font-weight="900">Q</tspan>　閩急泉南線</text>
+<line x1="3547" y1="4142" x2="3607" y2="4142" stroke="#A87A4E" stroke-width="12"></line>
+<text x="3623" y="4152" font-size="27" fill="#1F2328"><tspan font-weight="900">R</tspan>　閩急龍海線</text>
+<line x1="4413" y1="4142" x2="4473" y2="4142" stroke="#A3283C" stroke-width="12"></line>
+<text x="4489" y="4152" font-size="27" fill="#1F2328"><tspan font-weight="900">Na</tspan>　閩急南靖線</text>
+<line x1="80" y1="4188" x2="140" y2="4188" stroke="#3B4CC0" stroke-width="12"></line>
+<text x="156" y="4198" font-size="27" fill="#1F2328"><tspan font-weight="900">M</tspan>　南安鐵道本線</text>
+<line x1="947" y1="4188" x2="1007" y2="4188" stroke="#45A535" stroke-width="12"></line>
+<text x="1023" y="4198" font-size="27" fill="#1F2328"><tspan font-weight="900">Y</tspan>　安溪鐵道安同線</text>
+<line x1="1813" y1="4188" x2="1873" y2="4188" stroke="#45A535" stroke-width="12"></line>
+<text x="1889" y="4198" font-size="27" fill="#1F2328"><tspan font-weight="900">Ya</tspan>　安溪鐵道安溪東線</text>
+<line x1="2680" y1="4188" x2="2740" y2="4188" stroke="#4C82D4" stroke-width="12"></line>
+<text x="2756" y="4198" font-size="27" fill="#1F2328"><tspan font-weight="900">E</tspan>　永春鐵道永春本線</text>
+<line x1="3547" y1="4188" x2="3607" y2="4188" stroke="#8C6A3E" stroke-width="12"></line>
+<text x="3623" y="4198" font-size="27" fill="#1F2328"><tspan font-weight="900">QS</tspan>　泉三戴雲急行線</text>
+<line x1="4413" y1="4188" x2="4473" y2="4188" stroke="#9C2836" stroke-width="12"></line>
+<text x="4489" y="4198" font-size="27" fill="#1F2328"><tspan font-weight="900">JM</tspan>　晉江鐵道本線</text>
+<line x1="80" y1="4234" x2="140" y2="4234" stroke="#9C2836" stroke-width="12"></line>
+<text x="156" y="4244" font-size="27" fill="#1F2328"><tspan font-weight="900">JI</tspan>　晉江鐵道圍頭線</text>
+<line x1="947" y1="4234" x2="1007" y2="4234" stroke="#86B032" stroke-width="12"></line>
+<text x="1023" y="4244" font-size="27" fill="#1F2328"><tspan font-weight="900">SH</tspan>　石獅鐵道本線</text>
+<line x1="1813" y1="4234" x2="1873" y2="4234" stroke="#2F55A6" stroke-width="12"></line>
+<text x="1889" y="4244" font-size="27" fill="#1F2328"><tspan font-weight="900">KW</tspan>　港尾鐵道線</text>
+<line x1="2680" y1="4234" x2="2740" y2="4234" stroke="#D23A4B" stroke-width="12"></line>
+<text x="2756" y="4244" font-size="27" fill="#1F2328"><tspan font-weight="900">KM</tspan>　金門輕軌線</text>
+<line x1="3547" y1="4234" x2="3607" y2="4234" stroke="#E2673A" stroke-width="12"></line>
+<text x="3623" y="4244" font-size="27" fill="#1F2328"><tspan font-weight="900">XY</tspan>　廈門市營地下鐵仙岳線</text>
+<line x1="4413" y1="4234" x2="4473" y2="4234" stroke="#B07A3A" stroke-width="12"></line>
+<text x="4489" y="4244" font-size="27" fill="#1F2328"><tspan font-weight="900">M2</tspan>　廈門市營地下鐵濱海線（西濱線）</text>
+<line x1="80" y1="4280" x2="140" y2="4280" stroke="#C07FBD" stroke-width="12"></line>
+<text x="156" y="4290" font-size="27" fill="#1F2328"><tspan font-weight="900">HC</tspan>　高速環島本線</text>
+<line x1="947" y1="4280" x2="1007" y2="4280" stroke="#1F9E9A" stroke-width="12"></line>
+<text x="1023" y="4290" font-size="27" fill="#1F2328"><tspan font-weight="900">HD2</tspan>　高速廈大招銀線・廈門側</text>
+<line x1="1813" y1="4280" x2="1873" y2="4280" stroke="#1F9E9A" stroke-width="12"></line>
+<text x="1889" y="4290" font-size="27" fill="#1F2328"><tspan font-weight="900">HD</tspan>　高速廈大招銀線</text>
+<line x1="2680" y1="4280" x2="2740" y2="4280" stroke="#6B7580" stroke-width="12" stroke-dasharray="14 9"></line>
+<text x="2756" y="4290" font-size="27" fill="#1F2328"><tspan font-weight="900">CX</tspan>　潮閩線（方向のみ）</text>
+<text x="80" y="4336" font-size="25" fill="#5A5248">◎ 乗換駅（白抜き・黒見出し）　┅ 別駅乗換（徒歩連絡）　破線区間：M06資料欠落・QS延伸・潮閩線。S天柱山遊園〜閩急長泰、濱海線（西濱線）は台帳のM201–M206以外の区間を2020年原図による。新幹線（NR・NR2）は掲載しない。➅は資料未取得のため未掲載。</text>
+<rect x="80.0" y="4454.0" width="40" height="40" rx="9" fill="#2F5C8A" stroke="#FFFFFF" stroke-width="3"></rect><path transform="translate(86.0,4460.0) scale(1.167)" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#FFFFFF"></path>
+<text x="132" y="4486" font-size="25" fill="#5A5248">空港</text>
+<rect x="242.0" y="4454.0" width="40" height="40" rx="9" fill="#2F5C8A" stroke="#FFFFFF" stroke-width="3"></rect><path transform="translate(248.0,4460.0) scale(1.167)" d="M20 21c-1.39 0-2.78-.47-4-1.32-2.44 1.71-5.56 1.71-8 0C6.78 20.53 5.39 21 4 21H2v2h2c1.38 0 2.74-.35 4-.99 2.52 1.29 5.48 1.29 8 0 1.26.65 2.62.99 4 .99h2v-2h-2zM3.95 19H4c1.6 0 3.02-.88 4-2 .98 1.12 2.4 2 4 2s3.02-.88 4-2c.98 1.12 2.4 2 4 2h.05l1.89-6.68c.08-.26.06-.54-.06-.78s-.34-.42-.6-.5L20 10.62V6c0-1.1-.9-2-2-2h-3V1H9v3H6c-1.1 0-2 .9-2 2v4.62l-1.29.42c-.26.08-.48.26-.6.5s-.15.52-.06.78L3.95 19zM6 6h12v3.97L12 8 6 9.97V6z" fill="#FFFFFF"></path>
+<text x="294.0" y="4486" font-size="25" fill="#5A5248">埠頭・港（船の発着）</text>
+<rect x="604.0" y="4454.0" width="40" height="40" rx="9" fill="#C2452D" stroke="#FFFFFF" stroke-width="3"></rect><path transform="translate(610.0,4460.0) scale(1.167)" d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" fill="#FFFFFF"></path>
+<text x="656.0" y="4486" font-size="25" fill="#5A5248">観光名所（鼓浪嶼）</text>
+<text x="80" y="4416" font-size="25" fill="#5A5248">U大嶝空港支線は支線区間のみ表示（閩急廈門―劉五店はN回廊を共用）。S新馬泰線の閩急廈門―劉五店はN回廊と並走。</text>
+<text x="80" y="4376" font-size="25" fill="#5A5248">同名駅は資料の乗換指定がない限り別駅として表示。海・島・川は実地形を参考にした模式表現。旅客案内用の正式図ではない。</text>
+<rect x="2022" y="2884" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect><text x="2033" y="2917.6" font-size="30" font-weight="700" fill="#FFFFFF">薛嶺</text><circle cx="1906.0" cy="3289.3" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle><text x="1881.0" y="3273.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">湖東</text><circle cx="1960.0" cy="3262.0" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle><text x="1990.0" y="3270.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">檳榔</text><circle cx="1960.0" cy="3228.0" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle><text x="1990.0" y="3236.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">湖光</text><circle cx="1960.0" cy="3194.0" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle><text x="1990.0" y="3202.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">蓮岳</text><circle cx="1960.0" cy="3160.0" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle><text x="1990.0" y="3168.6" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">西郭</text><line x1="1960.0" y1="3112.0" x2="1975.0" y2="3112.0" stroke="#1F2328" stroke-width="30" stroke-linecap="round"></line><line x1="1960.0" y1="3112.0" x2="1975.0" y2="3112.0" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></line><rect x="1992" y="3088.7" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect><text x="2003" y="3122.2999999999997" font-size="30" font-weight="700" fill="#FFFFFF">松柏</text><circle cx="2016.0" cy="3055.4" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle><text x="1991.0" y="3039.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">長青</text><circle cx="2072.0" cy="3055.4" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle><text x="2047.0" y="3039.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">呂厝</text><line x1="2127.6" y1="3055.4" x2="2127.6" y2="3070.4" stroke="#1F2328" stroke-width="30" stroke-linecap="round"></line><line x1="2127.6" y1="3055.4" x2="2127.6" y2="3070.4" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"></line><rect x="2143" y="2996" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect><text x="2154" y="3029.6" font-size="30" font-weight="700" fill="#FFFFFF">江頭</text><circle cx="2270.0" cy="3055.4" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle><text x="2245.0" y="3039.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">後埔</text><circle cx="2380.0" cy="3055.4" r="7.5" fill="#FFFFFF" stroke="#00998A" stroke-width="4.5"></circle><text x="2355.0" y="3039.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">金尚</text><line x1="1407.5" y1="3534.0" x2="1398.5" y2="3588.0" stroke="#1F2328" stroke-width="6" stroke-dasharray="8 8"></line><circle cx="1411.3" cy="3515.3" r="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"></circle><rect x="1307.0" y="3492.0" width="82.0" height="46.5" rx="10" fill="#1F2328"></rect><text x="1318.0" y="3525.6" font-size="30" font-weight="700" fill="#FFFFFF">嵩嶼</text><rect x="1474.0" y="1866.0" width="112.0" height="46.5" rx="10" fill="#1F2328"></rect><text x="1485.0" y="1899.6" font-size="30" font-weight="700" fill="#FFFFFF">南灌口</text><rect x="1532.0" y="1946.0" width="172.0" height="46.5" rx="10" fill="#1F2328"></rect><text x="1543.0" y="1979.6" font-size="30" font-weight="700" fill="#FFFFFF">閩急南灌口</text><rect x="1692.0" y="2128.0" width="142.0" height="46.5" rx="10" fill="#1F2328"></rect><text x="1703.0" y="2161.6" font-size="30" font-weight="700" fill="#FFFFFF">嘉庚劇場</text><text x="748.0" y="2248.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">江東橋</text><text x="748.0" y="2276.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">東詰</text><text x="828.0" y="2321.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">龍嘉溫泉</text><text x="789.1" y="2335.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round" writing-mode="tb" glyph-orientation-vertical="0">台投區西口</text><text x="758.0" y="2572.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">恆蒼</text><text x="758.0" y="2600.0" font-size="25" font-weight="500" fill="#1F2328" stroke="#F3F0E8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">紫泥口</text></svg>
