@@ -190,6 +190,7 @@ function fill(){
         function go(){
           return fetch(src,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status+' '+p);return r.arrayBuffer()})
             .then(function(b){return sid?dec(b):b})
+            .then(function(b){if(b.byteLength!==sz)throw new Error('size '+p);return b})   // 途中で切れたもの・古いものは入れない
             .then(function(b){return put(p,h,b,typeOf(p))})
             .catch(function(e){if(++tries<4)return new Promise(function(ok){setTimeout(ok,1500*tries)}).then(go);throw e});
         }
@@ -226,6 +227,11 @@ function fill(){
   });
 }
 $('b-load').onclick=function(){
+  // 手元から出す係（Service Worker）が使えないブラウザでは、全部読みこむ前に知らせる
+  $('b-load').disabled=true;
+  swReady.then(function(){$('b-load').disabled=false;load();},function(e){console.error(e);$('b-load').disabled=false;show('s-nosup');});
+};
+function load(){
   var need=MAN.total;
   (navigator.storage&&navigator.storage.estimate?navigator.storage.estimate():Promise.resolve(null)).then(function(est){
     if(est&&est.quota&&est.quota-est.usage<need*1.1){
@@ -233,7 +239,7 @@ $('b-load').onclick=function(){
     }
     return fill();
   });
-};
+}
 $('b-play').onclick=function(){ swReady.then(function(){ location.href='game/index.html'; }); };
 
 // ---- セーブの書き出し・読みこみ ----
