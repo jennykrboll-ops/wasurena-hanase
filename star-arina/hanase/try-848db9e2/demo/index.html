@@ -165,7 +165,13 @@ function fill(){
   function old(p,h){
     return caches.keys().then(function(ks){
       ks=ks.filter(function(k){return k.indexOf('hanase-'+ED+'-')===0&&k!==name});
-      return ks.reduce(function(pr,k){return pr.then(function(r){return r||caches.open(k).then(function(oc){return oc.match(gameURL(p))}).then(function(r){return r&&r.headers.get('x-h')===h?r:null})})},Promise.resolve(null));
+      // 特別デモ版は、デモ版で読みこみ済みの同じ素材も使う
+      var pubURL=new URL(PUBBASE+p,location.href).href;
+      var other=SPECIAL?(function(){return caches.keys().then(function(all){return all.filter(function(k){return k.indexOf('hanase-demo1-')===0})})}):function(){return Promise.resolve([])};
+      return other().then(function(dk){
+        var tries=ks.map(function(k){return [k,gameURL(p)]}).concat(dk.map(function(k){return [k,pubURL]}));
+        return tries.reduce(function(pr,t){return pr.then(function(r){return r||caches.open(t[0]).then(function(oc){return oc.match(t[1])}).then(function(r){return r&&r.headers.get('x-h')===h?r:null})})},Promise.resolve(null));
+      });
     });
   }
   function put(p,h,body,type){
