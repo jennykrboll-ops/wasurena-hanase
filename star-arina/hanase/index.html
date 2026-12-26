@@ -15,11 +15,11 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/seal.webp">
 <style>
-@font-face{font-family:"Kaisei Decol";src:url("assets/font/KaiseiDecol-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Kaisei Decol";src:url("assets/font/KaiseiDecol-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Kiwi Maru";src:url("assets/font/KiwiMaru-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Hanase Kai";src:url("assets/font/HanaseKai-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Hanase Kai";src:url("assets/font/HanaseKai-Medium.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Kaisei Decol";src:url("assets/font/KaiseiDecol-Regular.woff2?v=20261226") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Kaisei Decol";src:url("assets/font/KaiseiDecol-Bold.woff2?v=20261226") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Kiwi Maru";src:url("assets/font/KiwiMaru-Medium.woff2?v=20261226") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Hanase Kai";src:url("assets/font/HanaseKai-Regular.woff2?v=20261226") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Hanase Kai";src:url("assets/font/HanaseKai-Medium.woff2?v=20261226") format("woff2");font-weight:700;font-display:swap}
 
 :root{
   --en:"Kaisei Decol","Hiragino Mincho ProN","Yu Mincho",serif;
@@ -352,6 +352,53 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cv-fig{transition:none}}
 @media (max-width:420px){.lineup{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.lineup a{white-space:normal}.lineup .nm{padding:2px 4px 3px;line-height:1.35;word-break:keep-all}}
+
+/* ===== デモ公開むけ（2026-12-26） ===== */
+/* きっぷ：デモ版の入口 */
+.kippu{position:relative;display:inline-grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 18px;width:min(100%,430px);padding:16px 26px 15px 24px;color:var(--ink);text-decoration:none;background:#efe0c4 url("assets/img/washi.webp") 0 0/300px;background-blend-mode:multiply;box-shadow:0 1px 2px rgba(39,34,30,.35),0 12px 24px rgba(39,34,30,.2);-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) 100% 0/51% 100% no-repeat}
+.kippu::before{content:"";position:absolute;inset:6px 14px;border:1px solid rgba(182,57,43,.55);pointer-events:none}
+.kippu small{grid-column:1/-1;font-family:var(--head);font-size:13px;letter-spacing:.12em;color:var(--ink-soft);line-height:1.5}
+.kippu b{grid-column:1/-1;font-family:var(--head);font-weight:500;font-size:clamp(22px,5.6vw,27px);letter-spacing:.12em;line-height:1.35}
+.kippu i{font-style:normal;font-family:var(--head);font-size:14px;letter-spacing:.08em;color:var(--shu);line-height:1.6}
+.kippu:hover b{color:var(--shu)}
+.kippu.mada{cursor:default}.kippu.mada:hover b{color:inherit}
+.kippu-wrap{filter:drop-shadow(0 8px 14px rgba(39,34,30,.18))}
+/* 表紙：二枚目の短冊 */
+.tanzaku.demo{text-decoration:none;color:var(--shu)}
+.cover-wide .tanzaku.demo{right:calc(4.4% + max(14px,min(1.7vw,3vh,28px))*3.2)}
+.koma-b .tanzaku{left:16px;top:3.5%;font-size:max(14px,3.7vw);padding-top:34px}
+/* 帯の中の入口 */
+.bar-demo{flex:none;font-family:var(--head);font-size:15px;letter-spacing:.08em;text-decoration:none;color:var(--shu);background:var(--card);border:1px solid var(--shu);padding:5px 14px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap;text-shadow:none}
+.bar-demo:hover{box-shadow:inset 0 -3px 0 var(--shu)}
+@media (max-width:480px){.bar-logo img{height:18px}.bar-demo{font-size:13px;padding:4px 9px;letter-spacing:.02em}.bar{gap:7px;padding:0 10px}.menu-btn{font-size:13px;letter-spacing:.1em;padding:5px 8px}.lang button{padding:4px 6px}}
+@media (max-width:360px){.bar-logo{display:none}.bar{justify-content:flex-end}}
+.gnav{gap:clamp(12px,1.9vw,32px)}
+/* トップ：デモ版の知らせ */
+.demo-top{display:grid;gap:26px 48px;align-items:center;margin-bottom:64px}
+.demo-top .shot{padding:7px 7px 24px}
+.demo-top h2{margin:0 0 10px;font-family:var(--head);font-weight:500;font-size:clamp(25px,3.4vw,36px);letter-spacing:.08em;line-height:1.5}
+.demo-top p{margin:0 0 20px;font-size:17px}
+.demo-top .more{display:inline-block;margin:16px 0 0 4px;font-family:var(--head);font-size:15px}
+@media (min-width:900px){.demo-top{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+/* 写真として見せる、実際の画面 */
+.shot{display:block;position:relative;margin:0;padding:8px 8px 14px;background:#fffdf8;box-shadow:0 1px 2px rgba(39,34,30,.25),0 12px 26px rgba(39,34,30,.18)}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.shot figcaption{padding:10px 4px 0;font-size:15px;line-height:1.75;color:var(--ink)}
+.shot button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.album{display:grid;align-items:start;gap:30px 26px;margin:54px 0 0}
+@media (min-width:760px){.album{grid-template-columns:repeat(12,minmax(0,1fr))}.album .shot:nth-child(1){grid-column:1/8}.album .shot:nth-child(2){grid-column:8/13;margin-top:46px}.album .shot:nth-child(3){grid-column:1/6}.album .shot:nth-child(4){grid-column:6/13;margin-top:-20px}.album .shot:nth-child(5){grid-column:1/7}.album .shot:nth-child(6){grid-column:7/13;margin-top:18px}}
+.demo-lead{max-width:640px;margin:-10px auto 26px;text-align:center;font-size:17.5px;line-height:2.1}
+.demo-go{display:grid;justify-items:center;gap:12px}
+.demo-go .inai{margin:0;font-size:14.5px;color:var(--ink-soft)}
+.mae-ni{margin-top:62px}
+.mae-ni h3,.gh{margin:0 0 16px;font-family:var(--head);font-weight:500;font-size:22px;letter-spacing:.14em}
+.gh{margin-top:56px}
+.appnai{max-width:640px;margin:0 auto 26px;padding:16px 20px;background:var(--card);border:1px dashed var(--shu);font-size:16px;line-height:1.9}
+.appnai[hidden]{display:none}
+.appnai button{font:inherit;font-family:var(--head);font-size:15px;color:var(--shu);background:none;border:1px solid var(--shu);padding:6px 16px;min-height:44px;margin-top:8px;cursor:pointer}
+.pv-h{margin:0 0 12px;font-family:var(--head);font-weight:500;font-size:19px;letter-spacing:.1em}
+.pv-frame+.pv-h,.pv-old{margin-top:52px}
+.news time+span,.news time+a{min-width:0}
 </style>
 </head>
 <body>
@@ -368,14 +415,16 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
       <span class="genre"><span class="ja">青春と鉄道の恋愛群像劇</span><span class="zh">勿忘花濑　青春与铁道的恋爱群像剧</span></span>
     </p>
     <p class="tanzaku"><span class="ja">二〇二七年 <i>初春</i> 発売予定</span><span class="zh">二〇二七年 <i>初春</i> 预计发售</span></p>
+    <a class="tanzaku demo" href="#demo"><span class="mae"><span class="ja">デモ版 十二月二十九日 公開</span><span class="zh">试玩版 十二月二十九日 公开</span></span></a>
   </div>
 
   <!-- 縦長の画面：振り向く秋津 → ホームの向こうの少女、の二コマ -->
   <div class="cover-tall" aria-hidden="true">
     <div class="koma koma-a">
-      <p class="tanzaku"><span class="ja">二〇二七年 <i>初春</i> 発売予定</span><span class="zh">二〇二七年 <i>初春</i> 预计发售</span></p>
+      <a tabindex="-1" class="tanzaku demo" href="#demo"><span class="mae"><span class="ja">デモ版 十二月二十九日 公開</span><span class="zh">试玩版 十二月二十九日 公开</span></span></a>
     </div>
     <div class="koma koma-b">
+      <p class="tanzaku"><span class="ja">二〇二七年 <i>初春</i> 発売予定</span><span class="zh">二〇二七年 <i>初春</i> 预计发售</span></p>
       <p class="catch">
         <span class="ja js-catch-ja"><span class="ph">発車のベルが</span><span class="ph">鳴るまえに、</span><span class="ph">言えるだろうか。</span></span>
         <span class="zh js-catch-zh"><span class="ph">在发车铃</span><span class="ph">响起之前，</span><span class="ph">能说出口吗？</span></span>
@@ -390,13 +439,14 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   <nav class="gnav" aria-label="目次" data-zh-aria="目录">
     <a href="#top" data-view="top">TOP</a>
     <a href="#news" data-view="news">NEWS</a>
+    <a href="#demo" data-view="demo">DEMO</a>
     <a href="#story" data-view="story">STORY</a>
     <a href="#chara" data-view="chara">CHARACTER</a>
     <a href="#movie" data-view="movie">MOVIE</a>
     <a href="#cg" data-view="cg">GALLERY</a>
-    <a href="#special" data-view="special">SPECIAL</a>
     <a href="#product" data-view="product">SPEC</a>
   </nav>
+  <a class="bar-demo" href="#demo"><span class="ja">デモ版</span><span class="zh">试玩版</span></a>
   <div class="lang" role="group" aria-label="言語 / 语言">
     <button type="button" data-lang="ja" aria-pressed="true">日本語</button>
     <button type="button" data-lang="zh-Hans" aria-pressed="false">中文</button>
@@ -409,11 +459,11 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   <nav aria-label="目次" data-zh-aria="目录">
     <a href="#top" data-view="top"><b>TOP</b><small><span class="ja">トップ</span><span class="zh">首页</span></small></a>
     <a href="#news" data-view="news"><b>NEWS</b><small><span class="ja">お知らせ</span><span class="zh">最新消息</span></small></a>
+    <a href="#demo" data-view="demo"><b>DEMO</b><small><span class="ja">デモ版</span><span class="zh">试玩版</span></small></a>
     <a href="#story" data-view="story"><b>STORY</b><small><span class="ja">物語</span><span class="zh">故事</span></small></a>
     <a href="#chara" data-view="chara"><b>CHARACTER</b><small><span class="ja">登場人物</span><span class="zh">登场人物</span></small></a>
     <a href="#movie" data-view="movie"><b>MOVIE</b><small><span class="ja">ムービー</span><span class="zh">宣传片</span></small></a>
     <a href="#cg" data-view="cg"><b>GALLERY</b><small><span class="ja">ギャラリー</span><span class="zh">画廊</span></small></a>
-    <a href="#special" data-view="special"><b>SPECIAL</b><small><span class="ja">特典</span><span class="zh">特典</span></small></a>
     <a href="#product" data-view="product"><b>SPEC</b><small><span class="ja">製品情報</span><span class="zh">作品信息</span></small></a>
   </nav>
 </div>
@@ -421,10 +471,22 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 <div class="view" id="view-top">
 <main>
 <section class="sec" id="news">
+  <div class="wrap demo-top">
+    <a class="shot" href="#demo"><img src="assets/shot/s1.webp" width="1280" height="720" alt="デモ版の画面" data-zh-alt="试玩版画面"></a>
+    <div>
+      <h2><span class="ja"><span class="ph">旅館の暖簾が、</span><span class="ph">見えるまで。</span></span><span class="zh"><span class="ph">直到望见</span><span class="ph">旅馆的门帘。</span></span></h2>
+      <p><span class="ja">練石の乗り換え、部室、花瀬へ向かう列車。序章から第一章までを、ブラウザでそのまま遊べます。</span><span class="zh">练石站的换乘、社团活动室、开往花濑的列车。序章到第一章，打开浏览器就能玩。</span></p>
+      <div class="kippu-wrap"><span class="kippu mada mae"><small><span class="ja">花瀬ゆき　無料</span><span class="zh">开往花濑　免费</span></small><b><span class="ja">十二月二十九日 公開</span><span class="zh">十二月二十九日 公开</span></b><i><span class="ja">デモ版　序章から第一章まで</span><span class="zh">试玩版　序章至第一章</span></i></span></div>
+      <a class="more" href="#demo"><span class="ja">遊ぶまえに</span><span class="zh">试玩之前</span></a>
+    </div>
+  </div>
   <div class="wrap top-grid">
     <div>
       <div class="news-head"><h2 class="pt"><span class="pt-en">NEWS</span><span class="pt-ja"><span class="ja">お知らせ</span><span class="zh">最新消息</span></span></h2><img style="--k:1.0" src="assets/img/sd_shiina.webp" height="2048" loading="lazy" alt=""></div>
       <ul class="news">
+        
+        <li class="mae"><time datetime="2026-12-26">2026.12.26</time><a href="#demo"><span class="ja">十二月二十九日に、デモ版を公開します。</span><span class="zh">试玩版将于十二月二十九日公开。</span></a></li>
+        <li><time datetime="2026-12-26">2026.12.26</time><a href="#movie"><span class="ja">デモ版のPVを公開しました。</span><span class="zh">试玩版PV已公开。</span></a></li>
         <li><time datetime="2026-11-29">2026.11.29</time><span><span class="ja">公式サイト（予告版）を公開しました。</span><span class="zh">官方网站（预告版）已上线。</span></span></li>
         <li><time datetime="2026-11-27">2026.11.27</time><a href="#movie"><span class="ja">PVを公開しました。</span><span class="zh">PV已公开。</span></a></li>
       </ul>
@@ -444,6 +506,29 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   <p><span class="ja"><span class="ph">山あいの温泉町、花瀬。</span><span class="ph">五泊六日の夏が、はじまる。</span></span><span class="zh"><span class="ph">山间的温泉小镇——花濑。</span><span class="ph">六天五夜的夏天，就此开始。</span></span></p>
 </div>
 </main>
+</div>
+
+<div class="view" id="view-demo" hidden>
+<section class="sec" id="demo">
+  <div class="wrap">
+    <div class="pt-wrap"><h2 class="pt"><span class="pt-en">DEMO</span><span class="pt-ja"><span class="ja">デモ版</span><span class="zh">试玩版</span></span></h2><img style="--k:1.0" class="guide" src="assets/img/sd_akitsu_sei.webp" width="1386" height="2048" loading="lazy" alt=""></div>
+    <p class="demo-lead"><span class="ja"><span class="ph">序章から第一章まで、無料で遊べます。</span><span class="ph">会員登録はいりません。</span></span><span class="zh"><span class="ph">序章至第一章，可免费试玩。</span><span class="ph">无需注册。</span></span></p>
+    <div class="appnai" id="appnai" hidden><span class="ja">いま、ほかのアプリの中でこのページを開いているようです。このままではデモ版が始まらないことがあります。Safari か Chrome で開き直してください。</span><span class="zh">您似乎正在其他应用内打开本页面，试玩版可能无法启动。请改用 Safari 或 Chrome 打开。</span><br><button type="button" id="copyurl"><span class="ja">このページのアドレスを写す</span><span class="zh">复制本页地址</span></button></div>
+    <div class="demo-go"><div class="kippu-wrap"><span class="kippu mada mae"><small><span class="ja">花瀬ゆき　無料</span><span class="zh">开往花濑　免费</span></small><b><span class="ja">十二月二十九日 公開</span><span class="zh">十二月二十九日 公开</span></b><i><span class="ja">デモ版　序章から第一章まで</span><span class="zh">试玩版　序章至第一章</span></i></span></div><p class="inai"><span class="ja">はじめに約380MBを読みこみます。Wi-Fiのつながった所でどうぞ。</span><span class="zh">首次需下载约380MB，建议在 Wi-Fi 环境下进行。</span></p></div>
+    <div class="album"><figure class="shot"><button type="button" data-full="assets/shot/s2.webp"><img src="assets/shot/s2.webp" width="1280" height="720" loading="lazy" alt=""></button><figcaption><span class="ja">昼休みの廊下に、メロンパンが二個。</span><span class="zh">午休的走廊，两个蜜瓜包。</span></figcaption></figure><figure class="shot"><button type="button" data-full="assets/shot/s3.webp"><img src="assets/shot/s3.webp" width="1280" height="720" loading="lazy" alt=""></button><figcaption><span class="ja">花鉄の車内。どちらを撮るかは、選べる。</span><span class="zh">花铁的车厢里。拍哪一边，由你来选。</span></figcaption></figure><figure class="shot"><button type="button" data-full="assets/shot/s4.webp"><img src="assets/shot/s4.webp" width="1280" height="720" loading="lazy" alt=""></button><figcaption><span class="ja">選んだら、シャッターを切る。写真は写真帳に残る。</span><span class="zh">选好之后，按下快门。照片会留在相册里。</span></figcaption></figure><figure class="shot"><button type="button" data-full="assets/shot/s5.webp"><img src="assets/shot/s5.webp" width="1280" height="720" loading="lazy" alt=""></button><figcaption><span class="ja">花瀬温泉駅で、声がする。姿は、見えない。</span><span class="zh">花濑温泉站，传来一个声音。看不见人影。</span></figcaption></figure><figure class="shot"><button type="button" data-full="assets/shot/s6.webp"><img src="assets/shot/s6.webp" width="1280" height="720" loading="lazy" alt=""></button><figcaption><span class="ja">駅前で会う、町の人たち。</span><span class="zh">在站前遇见的小镇居民。</span></figcaption></figure><figure class="shot"><button type="button" data-full="assets/shot/s7.webp"><img src="assets/shot/s7.webp" width="1280" height="720" loading="lazy" alt=""></button><figcaption><span class="ja">「白線の内側で」。本編の曲で遊ぶリズム。</span><span class="zh">《白线的内侧》，用本篇乐曲来玩的节奏游戏。</span></figcaption></figure></div>
+    <div class="mae-ni">
+      <h3><span class="ja">遊ぶまえに</span><span class="zh">试玩之前</span></h3>
+      <dl class="spec" style="max-width:none">
+        <div><dt><span class="ja">遊べる所</span><span class="zh">试玩范围</span></dt><dd><span class="ja">序章と第一章。第一章を終えると、本編の曲で遊ぶリズムゲーム「白線の内側で」も遊べるようになります。</span><span class="zh">序章与第一章。读完第一章后，还可以玩使用本篇乐曲的节奏游戏《白线的内侧》。</span></dd></div>
+        <div><dt><span class="ja">開く道具</span><span class="zh">浏览器</span></dt><dd><span class="ja">新しい Safari・Chrome・Edge・Firefox。TikTok、LINE、X などのアプリの中では始まらないことがあるので、Safari か Chrome で開いてください。</span><span class="zh">最新版的 Safari、Chrome、Edge 或 Firefox。在抖音、微信等应用内可能无法启动，请用系统浏览器打开。</span></dd></div>
+        <div><dt><span class="ja">スマホ</span><span class="zh">手机</span></dt><dd><span class="ja">横向きで遊びます。</span><span class="zh">请横屏游玩。</span></dd></div>
+        <div><dt><span class="ja">二度目から</span><span class="zh">再次游玩</span></dt><dd><span class="ja">読みこんだものは残るので、すぐに始まります。</span><span class="zh">素材会保留在浏览器中，可直接开始。</span></dd></div>
+        <div><dt><span class="ja">セーブ</span><span class="zh">存档</span></dt><dd><span class="ja">お使いのブラウザの中に残ります。ブラウザのデータを消すとなくなるので、ときどきファイルに書き出しておくと安心です。</span><span class="zh">保存在您的浏览器中。清除浏览器数据后会丢失，建议不时导出为文件备份。</span></dd></div>
+        <div><dt><span class="ja">言葉</span><span class="zh">语言</span></dt><dd><span class="ja">日本語／簡体字中国語／繁体字中国語。二つの言葉を並べて読むこともできます。声は日本語の合成音声です。</span><span class="zh">日语／简体中文／繁体中文，也可双语对照阅读。语音为日语合成语音。</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
 </div>
 
 <div class="view" id="view-story" hidden>
@@ -591,6 +676,10 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 <section class="sec" id="pv">
   <div class="wrap">
     <div class="pt-wrap"><h2 class="pt"><span class="pt-en">MOVIE</span><span class="pt-ja"><span class="ja">ムービー</span><span class="zh">宣传片</span></span></h2><img style="--k:1.048" class="guide" src="assets/img/sd_yuzuki.webp" width="1485" height="2048" loading="lazy" alt=""></div>
+    <h3 class="pv-h"><span class="ja">デモ版PV（一分五十秒）</span><span class="zh">试玩版PV（1分50秒）</span></h3>
+    <div class="pv-frame ja"><video controls playsinline preload="none" poster="assets/video/poster_demo_ja.jpg" src="assets/video/pv_demo_ja.mp4"></video></div>
+    <div class="pv-frame zh"><video controls playsinline preload="none" poster="assets/video/poster_demo_zh.jpg" src="assets/video/pv_demo_zh.mp4"></video></div>
+    <h3 class="pv-h pv-old"><span class="ja">PV</span><span class="zh">PV</span></h3>
     <div class="pv-frame ja">
       <video controls playsinline preload="none" poster="assets/video/poster_ja.jpg" src="assets/video/pv_ja.mp4"></video>
     </div>
@@ -613,6 +702,8 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
       <li class="rv"><button type="button" data-full="assets/img/cg14.webp"><img src="assets/img/cg14_s.webp" width="640" height="360" loading="lazy" alt=""></button></li>
       <li class="rv"><button type="button" data-full="assets/img/cg18.webp"><img src="assets/img/cg18_s.webp" width="640" height="360" loading="lazy" alt=""></button></li>
     </ul>
+    <h3 class="gh"><span class="ja">ゲームの画面</span><span class="zh">游戏画面</span></h3>
+    <ul class="cg-grid"><li class="rv"><button type="button" data-full="assets/shot/s1.webp"><img src="assets/shot/s1.webp" width="640" height="360" loading="lazy" alt=""></button></li><li class="rv"><button type="button" data-full="assets/shot/s2.webp"><img src="assets/shot/s2.webp" width="640" height="360" loading="lazy" alt=""></button></li><li class="rv"><button type="button" data-full="assets/shot/s3.webp"><img src="assets/shot/s3.webp" width="640" height="360" loading="lazy" alt=""></button></li><li class="rv"><button type="button" data-full="assets/shot/s4.webp"><img src="assets/shot/s4.webp" width="640" height="360" loading="lazy" alt=""></button></li><li class="rv"><button type="button" data-full="assets/shot/s5.webp"><img src="assets/shot/s5.webp" width="640" height="360" loading="lazy" alt=""></button></li><li class="rv"><button type="button" data-full="assets/shot/s6.webp"><img src="assets/shot/s6.webp" width="640" height="360" loading="lazy" alt=""></button></li><li class="rv"><button type="button" data-full="assets/shot/s7.webp"><img src="assets/shot/s7.webp" width="640" height="360" loading="lazy" alt=""></button></li></ul>
     <p class="note"><span class="ja">※ 絵を押すと大きく見られます。開発中のもので、製品版では変わることがあります。</span><span class="zh">※ 点击图片可以放大。均为开发中画面，正式版可能会有变动。</span></p>
   </div>
 </section>
@@ -640,10 +731,11 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
       <div><dt><span class="ja">ジャンル</span><span class="zh">类型</span></dt><dd><span class="ja">青春と鉄道の恋愛群像劇（ADV）</span><span class="zh">青春与铁道的恋爱群像剧（ADV）</span></dd></div>
       <div><dt><span class="ja">対象</span><span class="zh">分级</span></dt><dd><span class="ja">一般向け</span><span class="zh">一般向（非成人向）</span></dd></div>
       <div><dt><span class="ja">発売日</span><span class="zh">发售日</span></dt><dd><span class="ja">2027年 初春 予定</span><span class="zh">2027年 初春（预计）</span></dd></div>
+      <div><dt><span class="ja">デモ版</span><span class="zh">试玩版</span></dt><dd><a href="#demo"><span class="mae"><span class="ja">2026年12月29日 公開</span><span class="zh">2026年12月29日 公开</span></span></a></dd></div>
       <div><dt><span class="ja">価格</span><span class="zh">价格</span></dt><dd><span class="ja">未定</span><span class="zh">未定</span></dd></div>
       <div><dt><span class="ja">販売</span><span class="zh">销售平台</span></dt><dd><span class="ja">未定（決まりしだいお知らせします）</span><span class="zh">未定（确定后公布）</span></dd></div>
       <div><dt><span class="ja">対応機種</span><span class="zh">支持平台</span></dt><dd><span class="ja">Windows／Mac（予定）</span><span class="zh">Windows／Mac（预计）</span></dd></div>
-      <div><dt><span class="ja">言語</span><span class="zh">语言</span></dt><dd><span class="ja">日本語／簡体字中国語（声は日本語）</span><span class="zh">日语／简体中文（语音为日语）</span></dd></div>
+      <div><dt><span class="ja">言語</span><span class="zh">语言</span></dt><dd><span class="ja">日本語／簡体字中国語／繁体字中国語（声は日本語）</span><span class="zh">日语／简体中文／繁体中文（语音为日语）</span></dd></div>
       <div><dt><span class="ja">声</span><span class="zh">语音</span></dt><dd><span class="ja">あり（合成音声）</span><span class="zh">有（合成语音）</span></dd></div>
       <div><dt><span class="ja">主題歌</span><span class="zh">主题曲</span></dt><dd><span class="ja">OP「発車のベルが鳴るまえに」／ED「次は、自分で」</span><span class="zh">OP《在发车铃响起之前》／ED《下一次，由自己来》</span></dd></div>
       <div><dt><span class="ja">原作</span><span class="zh">原作</span></dt><dd><span class="ja">内嶋つまる／若宮高校鉄旅同好会／STAR ARINA</span><span class="zh">内嶋つまる／若宫高中铁道旅行同好会／STAR ARINA</span></dd></div>
@@ -791,7 +883,7 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   });
 
   // ページの切り替え（トップ／CG／特典／製品情報）
-  var VIEWS=["story","chara","movie","cg","special","product"];
+  var VIEWS=["demo","story","chara","movie","cg","special","product"];
   var coverEl=document.getElementById("cover"),menuEl=document.getElementById("menu"),menuBtn=document.getElementById("menu-open");
   function setMenu(open){menuEl.hidden=!open;menuBtn.setAttribute("aria-expanded",open?"true":"false");}
   menuBtn.addEventListener("click",function(){setMenu(true);});
@@ -822,7 +914,7 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 
   // CGを大きく見る
   var lb=document.getElementById("lb"),lbImg=document.getElementById("lb-img");
-  document.querySelectorAll(".cg-grid button").forEach(function(b){
+  document.querySelectorAll(".cg-grid button,.shot button").forEach(function(b){
     b.addEventListener("click",function(){
       lbImg.src=b.dataset.full;
       if(lb.showModal){lb.showModal();}else{lb.setAttribute("open","");}
@@ -842,6 +934,20 @@ footer .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
     rvs.forEach(function(el){io.observe(el);});
   }else{rvs.forEach(function(el){el.classList.add("in");});}
 
+})();
+</script>
+<script>
+(function(){
+  // アプリの中のブラウザで開いているとき、または読みこみの仕組みがないときだけ知らせる
+  var ua=navigator.userAgent||"";
+  var inapp=/MicroMessenger|Line\/|TikTok|musical_ly|Bytedance|aweme|Instagram|FBAN|FBAV|Twitter/i.test(ua)||!("serviceWorker" in navigator);
+  var box=document.getElementById("appnai");/* 29日に入口を開いたら出す */
+  var cb=document.getElementById("copyurl");
+  cb.addEventListener("click",function(){
+    var u=location.origin+location.pathname+"#demo",zh=document.documentElement.lang!=="ja";
+    function ng(){cb.textContent=u;}
+    try{navigator.clipboard.writeText(u).then(function(){cb.textContent=zh?"已复制":"写しました";},ng);}catch(e){ng();}
+  });
 })();
 </script>
 </body>
