@@ -51,14 +51,16 @@ small{color:var(--usuzumi)}
   </section>
 
   <section id="s-load" class="hide">
-    <p>遊ぶ前に、ゲームの素材をすべて読みこみます（約 <b id="total">–</b> MB）。Wi-Fi のつながった所でどうぞ。一度読みこめば、次からはすぐに始まります。<br>
-    <span class="zh">开始前会先下载全部游戏素材（约 <span id="total2">–</span> MB）。建议在 Wi-Fi 环境下进行。下载一次后，下次即可直接开始。</span></p>
-    <div class="row"><button id="b-load">読みこむ　开始下载</button></div>
+    <p><b>すぐに始める</b>　読みこみながら遊びます。最初の用意は少しで済みます。遊ぶあいだは、ネットにつないだままにしてください。<br>
+    <span class="zh"><b>立即开始</b>　边加载边玩，开头只需稍等片刻。游玩时请保持联网。</span></p>
+    <div class="row"><button class="go" id="b-direct">すぐに始める　立即开始</button></div>
+    <hr class="hr">
+    <p><b>先に全部読みこむ</b>　素材（約 <b id="total">–</b> MB）を先に手元に置きます。一度読みこめば、次からはすぐに始まり、途中の待ちもなくなります。Wi-Fi のつながった所でどうぞ。<br>
+    <span class="zh"><b>先全部下载</b>　先把素材（约 <span id="total2">–</span> MB）存到本机。下载一次后，下次可直接开始，途中也无需等待。建议在 Wi-Fi 环境下进行。</span></p>
+    <div class="row"><button id="b-load">全部読みこむ　全部下载</button></div>
     <div class="bar"><i id="bar"></i></div>
     <div class="num" id="num"></div>
     <p class="msg" id="loadmsg"></p>
-    <div class="row small"><button id="b-direct">保存せずに、読みこみながら遊ぶ　不下载，边加载边玩</button></div>
-    <p><small>上の読みこみがうまくいかないときは、こちらでも遊べます（遊ぶあいだ、ネットにつないだままにしてください）。<br>如果下载不顺利，也可以用这个方式游玩（游玩时请保持联网）。</small></p>
     <p><small id="detail"></small></p>
   </section>
 
@@ -196,6 +198,8 @@ function getJSON(src){return get(src,{cache:'no-store',tries:4,idle:15000}).then
 // ---- 読みこみ ----
 function start(){
   return getJSON('manifest.json').then(function(m){
+    // 小さい画面用の絵は、小さい画面の端末だけで使う（ゲームの中と同じ見分け方）
+    if(Math.min(screen.width,screen.height)>540)m.files=m.files.filter(function(f){if(f[0].indexOf('sm/')!==0)return true;m.total-=f[1];return false});
     MAN=m; $('total').textContent=$('total2').textContent=MB(m.total);
     // 読みこみながら遊んでいる途中の開き直し（言葉の切りかえなど）は、そのまま続ける
     var nav=null; try{nav=performance.getEntriesByType('navigation')[0]}catch(e){}
@@ -216,7 +220,7 @@ function ready(){
 }
 function noSave(){
   $('b-load').disabled=true;
-  $('loadmsg').innerHTML='このブラウザは素材を保存できません。下の「読みこみながら遊ぶ」から始めてください。<br><span class="zh">此浏览器无法保存素材。请点击下方的“边加载边玩”开始游戏。</span>';
+  $('loadmsg').innerHTML='このブラウザは素材を保存できません。上の「すぐに始める」から始めてください。<br><span class="zh">此浏览器无法保存素材。请点击上方的“立即开始”开始游戏。</span>';
 }
 function ask(){
   if(!SPECIAL||MK){ready();return Promise.resolve()}
@@ -232,7 +236,7 @@ $('b-key').onclick=function(){
   var k=$('key').value; $('keymsg').textContent='';
   if(norm(k).length<16){$('keymsg').textContent='キーの字が足りません。　密钥长度不足。';return;}
   $('b-key').disabled=true;
-  unwrap(k).then(function(mk){MK=mk;lsSet('__key',norm(k));ready();if(CAN)$('b-load').click();},keyErr)
+  unwrap(k).then(function(mk){MK=mk;lsSet('__key',norm(k));ready();},keyErr)
     .then(function(){$('b-key').disabled=false});
 };
 $('key').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing)$('b-key').click()});
@@ -253,7 +257,7 @@ function secrets(){
 function isQuota(e){return !!e&&/quota|NS_ERROR_DOM_QUOTA|disk|space/i.test(e.name+' '+e.message)}
 
 function fill(){
-  var name=cacheName(), c, add=meter(MAN.total), stop=null, run=0, failed=[], keep=null;
+  var name=cacheName(), c, add=meter(MAN.total), stop=null, run=0, failed=[], keep=null, seen={};
   busy=true; $('b-load').disabled=true; $('loadmsg').textContent='';
   // 前の版の Cache にあって中身の同じものは、読み直さずに写す。特別デモ版は、デモ版で読みこみ済みの同じ素材も使う
   function old(p,h){
@@ -273,7 +277,7 @@ function fill(){
     // it: [path, size, hash, (secret id)]
     var p=it[0],sz=it[1],h=it[2],sid=it[3];
     return c.match(gameURL(p)).then(function(r){
-      if(r&&r.headers.get('x-h')===h){add(sz);return}
+      if(r&&r.headers.get('x-h')===h){if(!seen[p])add(sz);return}
       return old(p,h).then(function(o){
         if(o) return c.put(gameURL(p),o).then(function(){add(sz)});
         var cnt=0;
@@ -298,8 +302,30 @@ function fill(){
       if(failed.length){if(N>1)return pass(failed,1);throw new Error('failed '+failed.length)}
     });
   }
-  return caches.open(name).then(function(cc){c=cc;return SPECIAL?secrets():[]}).then(function(sec){
-    return pass(MAN.files.concat(sec).sort(function(a,b){return (a[0]==='index.html')-(b[0]==='index.html')}),6);
+  // 小さい素材は、まとめた一本を読んで切り分ける（一つずつ頼むと、待ち時間ばかり長くなる）
+  function pack(P){
+    var by={},need=0,all=0; MAN.files.forEach(function(f){by[f[0]]=f});
+    return Promise.all(P[1].map(function(m){
+      var f=by[m[0]]; all+=m[1]; if(!f)return null;
+      return c.match(gameURL(f[0])).then(function(r){return r&&r.headers.get('x-h')===f[2]?null:old(f[0],f[2]).then(function(o){if(o)return c.put(gameURL(f[0]),o).then(function(){return null});need+=f[1];return f})});
+    })).then(function(fs){
+      if(need<all/2||stop)return;   // もうほとんど手元にあるときは、足りない分だけ一つずつ
+      var cnt=0;
+      return get(PUBBASE+'../'+P[0],{size:all,on:function(d){cnt+=d;add(d)},stop:function(){return stop}}).then(function(b){
+        var o=0,ps=[];
+        P[1].forEach(function(m,i){var f=fs[i],a=o;o+=m[1];if(f&&f[1]===m[1])ps.push(put(f[0],f[2],b.slice(a,o),typeOf(f[0])))});
+        return Promise.all(ps);
+      }).then(function(){run=0;fs.forEach(function(f){if(f)seen[f[0]]=1});add(need-cnt)},function(e){add(-cnt);note(e,'p');if(isQuota(e))stop=e});   // だめなら、このあと一つずつ読む
+    });
+  }
+  function packs(){
+    var q=(MAN.packs||[]).slice();
+    function w(){var P=q.shift();return P&&!stop?pack(P).then(w):Promise.resolve()}
+    return Promise.all([w(),w(),w(),w()]);
+  }
+  return caches.open(name).then(function(cc){c=cc;return Promise.all([SPECIAL?secrets():[],packs()])}).then(function(x){
+    var sec=x[0];
+    return pass(MAN.files.concat(sec).sort(function(a,b){return (a[0]==='index.html')-(b[0]==='index.html')}),10);
   }).then(function(){
     return c.put(MARK,new Response('ok'));
   }).then(function(){
@@ -309,8 +335,8 @@ function fill(){
     return swReady.then(function(r){r.active&&r.active.postMessage('reset')});
   }).then(function(){busy=false;show('s-play');},function(e){
     busy=false; $('b-load').disabled=false; note(e,'load');
-    $('loadmsg').innerHTML=isQuota(e)?'端末の空きが足りないか、保存が許されていません（プライベートブラウズなど）。下の「読みこみながら遊ぶ」なら、このまま始められます。<br><span class="zh">设备空间不足，或不允许保存（例如无痕模式）。可以点击下方的“边加载边玩”直接开始。</span>'
-      :'読みこみが止まりました。もう一度「読みこむ」を押すと、続きから読みます。何度も止まるときは、下の「読みこみながら遊ぶ」をお使いください。<br><span class="zh">下载中断。再次点击“开始下载”即可从中断处继续。若多次中断，请使用下方的“边加载边玩”。</span>';
+    $('loadmsg').innerHTML=isQuota(e)?'端末の空きが足りないか、保存が許されていません（プライベートブラウズなど）。上の「すぐに始める」なら、このまま始められます。<br><span class="zh">设备空间不足，或不允许保存（例如无痕模式）。可以点击上方的“立即开始”直接开始。</span>'
+      :'読みこみが止まりました。もう一度「全部読みこむ」を押すと、続きから読みます。何度も止まるときは、上の「すぐに始める」をお使いください。<br><span class="zh">下载中断。再次点击“全部下载”即可从中断处继续。若多次中断，请使用上方的“立即开始”。</span>';
   });
 }
 $('b-load').onclick=function(){

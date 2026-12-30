@@ -1,7 +1,7 @@
 // わすれな花瀬 サイト版：読みこんだ素材を手元（Cache Storage）から出す係。
 // 入口のページが全部の素材を Cache に入れ、この係は game/ の中の読みこみを Cache から返す。
 // 動画や音は「途中から読む」（Range）に答えないと Safari で流れないので、切り分けて返す。
-const ED = 'demo1';
+const ED = 'demo1', PUB = '';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 const GAME = new URL('game/', self.registration.scope).href;
@@ -48,6 +48,7 @@ self.addEventListener('fetch', e => {
       const range = req.headers.get('range');
       return range ? ranged(r, range) : r;
     }
-    return fetch(req);
+    // 手元にない素材（小さい画面用の絵など）は、公開の置き場から
+    return fetch(PUB && req.mode !== 'navigate' ? new Request(new URL(PUB, self.registration.scope).href + req.url.slice(GAME.length), {headers: req.headers}) : req);
   })());
 });
