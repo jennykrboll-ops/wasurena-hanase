@@ -361,30 +361,32 @@ function direct(){
   if(busy)return;
   if(!SPECIAL){location.href='game/index.html';return}
   busy=true; $('b-direct').disabled=$('b-load').disabled=true; $('loadmsg').textContent='';
-  var html='',BL={},W={},add;
+  // 先に要るのはゲームのページだけ。声・絵・運転台は、出番が来たときに読んで解く（遅い回線でもすぐ始まる）
+  var html='',W={},ID={},GOT={},add;
+  var HERE=new URL('s/',location.href).href;   // ゲームに入ると相対の道の起点が変わるので、いま決めておく
+  function lazy(k){
+    var it=ID[k];
+    return GOT[k]||(GOT[k]=get(HERE+it[3]+'.woff2',{size:it[1]+28,cache:'default',tries:12}).then(dec).then(function(b){return new Uint8Array(b)}),
+      GOT[k].catch(function(){delete GOT[k]}),GOT[k]);
+  }
   secrets().then(function(sec){
-    add=meter(sec.reduce(function(a,x){return a+x[1]+28},0));
-    var q=sec.slice();
-    function worker(){
-      var it=q.shift(); if(!it)return Promise.resolve();
-      return get('s/'+it[3]+'.woff2',{size:it[1]+28,on:add,cache:'default'}).then(dec).then(function(b){
-        if(it[0]==='index.html'){html=new TextDecoder().decode(b);return}
-        var ty=typeOf(it[0]).split(';')[0];
-        W[it[0]]=[it[0],ty]; BL[it[0]]=URL.createObjectURL(new Blob([b],{type:ty}));
-      }).then(worker);
-    }
-    return Promise.all([worker(),worker(),worker(),worker()]);
+    var top;
+    sec.forEach(function(it){if(it[0]==='index.html')top=it;else{ID[it[0]]=it;W[it[0]]=[it[0],typeOf(it[0]).split(';')[0]]}});
+    add=meter(top[1]+28);
+    return get('s/'+top[3]+'.woff2',{size:top[1]+28,on:function(d){add(d)},cache:'default'}).then(dec).then(function(b){html=new TextDecoder().decode(b)});
   }).then(function(){
     function rep(a,b){if(html.split(a).length!==2)throw new Error('patch');html=html.split(a).join(b)}
     rep('var M={},W={};','var M={},W=window.__hanaseW||{};');
-    rep('var BL={},','var BL=window.__hanaseB||{},');
-    rep('function bytes(k,now){','function bytes(k,now){if(BL[k])return ofetch(BL[k]).then(function(r){return r.arrayBuffer()}).then(function(b){return new Uint8Array(b)});');
-    rep('x.open("GET",p,false)','x.open("GET",BL[p]||p,false)');
+    rep('function bytes(k,now){','function bytes(k,now){if(window.__hanaseL)return window.__hanaseL(k);');
+    // 絵は、解けてから差しこむ
+    rep('hook(HTMLImageElement.prototype,"src",rw);','(function(){var f=find(HTMLImageElement.prototype,"src"),d=f[1];Object.defineProperty(f[0],"src",{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){var k=typeof v==="string"?key(v):"",el=this;el.__szWant=k;if(k&&W[k]&&!BL[k]){prep(k).then(function(u){if(el.__szWant===k)d.set.call(el,u)},function(){});return}d.set.call(el,rw(v))}})})();');
     var i=html.indexOf('<head>')+6; if(i<6)throw new Error('head');
     html=html.slice(0,i)+'<base href="'+new URL(PUBBASE,location.href).href+'">'+html.slice(i);
-    window.__hanaseW=W; window.__hanaseB=BL; ssSet('hanase-direct','1');
+    window.__hanaseW=W; window.__hanaseL=lazy; ssSet('hanase-direct','1');
     busy=false;
     document.open(); document.write(html); document.close();
+    // 第二章の絵は小さいので、始まってから裏で用意しておく
+    setTimeout(function(){Object.keys(ID).filter(function(k){return /\.webp$/.test(k)}).reduce(function(p,k){return p.then(function(){return window.SZ&&SZ.prep(k)}).catch(function(){})},Promise.resolve())},8000);
   }).catch(function(e){
     busy=false; $('b-direct').disabled=false; $('b-load').disabled=!CAN; note(e,'direct');
     $('loadmsg').innerHTML='読みこめませんでした。通信の具合をみて、もう一度押してください。<br><span class="zh">加载失败。请检查网络后重试。</span>';
