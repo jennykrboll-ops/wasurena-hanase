@@ -42,7 +42,8 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if(req.method !== 'GET' || !req.url.startsWith(GAME)) return;
   e.respondWith((async () => {
-    const r = await hit(req);
+    let r = null;
+    try{ r = await hit(req); }catch(err){ console.error(err); }   // 保存した分が読めないときは、ネットから
     if(r){
       const range = req.headers.get('range');
       return range ? ranged(r, range) : r;

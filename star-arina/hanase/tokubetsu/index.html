@@ -44,7 +44,7 @@ small{color:var(--usuzumi)}
   <p class="sub">特別デモ版　序章〜第二章</p>
 
   <section id="s-key" class="hide">
-    <p>お渡ししたキーを入れてください。<br><span class="zh">请输入您收到的密钥。</span></p>
+    <p>お渡ししたキーを入れてください（全角でも、ハイフンなしでも入れます）。<br><span class="zh">请输入您收到的密钥（全角或不带连字符也可以）。</span></p>
     <div class="row"><input id="key" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"></div>
     <div class="row"><button id="b-key">入る　进入</button></div>
     <p class="msg" id="keymsg"></p>
@@ -57,6 +57,9 @@ small{color:var(--usuzumi)}
     <div class="bar"><i id="bar"></i></div>
     <div class="num" id="num"></div>
     <p class="msg" id="loadmsg"></p>
+    <div class="row small"><button id="b-direct">保存せずに、読みこみながら遊ぶ　不下载，边加载边玩</button></div>
+    <p><small>上の読みこみがうまくいかないときは、こちらでも遊べます（遊ぶあいだ、ネットにつないだままにしてください）。<br>如果下载不顺利，也可以用这个方式游玩（游玩时请保持联网）。</small></p>
+    <p><small id="detail"></small></p>
   </section>
 
   <section id="s-play" class="hide">
@@ -65,8 +68,8 @@ small{color:var(--usuzumi)}
   </section>
 
   <section id="s-nosup" class="hide">
-    <p class="msg">このブラウザでは遊べません。新しい Chrome・Safari・Edge・Firefox でひらいてください（プライベートブラウズでは素材を保存できません）。<br>
-    <span class="zh">此浏览器无法运行游戏。请使用最新版的 Chrome、Safari、Edge 或 Firefox（无痕/隐私模式下无法保存素材）。</span></p>
+    <p class="msg">このブラウザでは遊べません。新しい Chrome・Safari・Edge・Firefox でひらいてください。<br>
+    <span class="zh">此浏览器无法运行游戏。请使用最新版的 Chrome、Safari、Edge 或 Firefox。</span></p>
   </section>
 
   <hr class="hr">
@@ -93,9 +96,27 @@ var MB=function(n){return (n/1048576).toFixed(n<1048576*10?1:0)};
 var busy=false;
 window.addEventListener('beforeunload',function(e){if(busy){e.preventDefault();e.returnValue='';}});
 
-if(!('serviceWorker' in navigator)||!window.caches||!window.crypto||!crypto.subtle){show('s-nosup');return;}
-var swReady=navigator.serviceWorker.register('sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready});
-try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
+// 保存（localStorage）を止めているブラウザでは、触っただけで例外になる
+function lsGet(k){try{return localStorage.getItem(PFX+k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(PFX+k,v)}catch(e){}}
+function ssGet(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
+function ssSet(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
+function wait(ms){return new Promise(function(ok){setTimeout(ok,ms)})}
+function limit(p,ms,what){return Promise.race([p,wait(ms).then(function(){throw new Error('timeout '+what)})])}
+// うまくいかないときの手がかりを画面に出す（キーは出さない）
+var LOG=[];
+function note(e,at){
+  console.error(at,e);
+  LOG.push((at?at+': ':'')+String(e&&e.name||'')+' '+String(e&&e.message||e).slice(0,90)); if(LOG.length>4)LOG.splice(1,1);
+  $('detail').textContent='詳細 / 详情：'+(MAN?MAN.ver+' ｜ ':'')+LOG.join(' ｜ ')+' ｜ '+navigator.userAgent;
+}
+
+if(!window.fetch||!window.Promise||!window.URL||(SPECIAL&&(!window.crypto||!crypto.subtle))){show('s-nosup');return;}
+var CAN=false; try{CAN=!!('serviceWorker' in navigator&&navigator.serviceWorker&&window.caches)}catch(e){}
+var swReady=CAN?limit(Promise.resolve().then(function(){return navigator.serviceWorker.register('sw.js',{scope:'./'})}).then(function(){return navigator.serviceWorker.ready}),20000,'sw')
+  :Promise.reject(new Error('no service worker'));
+swReady.catch(function(){});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(function(){});}catch(e){}
 
 var MAN=null;
 function cacheName(){return 'hanase-'+ED+'-'+MAN.ver}
@@ -106,13 +127,13 @@ function gameURL(p){return new URL('game/'+p,location.href).href}
 var te=new TextEncoder();
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
-function norm(k){return String(k).toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1')}
+function norm(k){k=String(k);if(k.normalize)k=k.normalize('NFKC');return k.toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1')}
 var MK=null;
 function unwrap(key){
   var n=norm(key);
   return crypto.subtle.digest('SHA-256',te.encode('hanase-key:'+n)).then(function(h){
     var id=hex(h).slice(0,16);
-    return fetch('keys.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(K){
+    return getJSON('keys.json').then(function(K){
       var e=K[id]; if(!e) throw new Error('nokey');
       return crypto.subtle.importKey('raw',te.encode(n),'PBKDF2',false,['deriveKey']).then(function(pk){
         return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(e.s),iterations:e.n||200000,hash:'SHA-256'},pk,{name:'AES-GCM',length:256},false,['decrypt']);
@@ -130,51 +151,119 @@ var TYPES={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',c
   woff2:'font/woff2',woff:'font/woff',ttf:'font/ttf',otf:'font/otf'};
 function typeOf(p){return TYPES[(p.split('.').pop()||'').toLowerCase()]||'application/octet-stream'}
 
+// ---- 通信 ----
+// 途中で切れたら続きから読み、返事が20秒来なければ切ってやり直す
+function get(src,opt){
+  opt=opt||{};
+  var got=[],n=0,tag=null,tries=0,max=opt.tries||6;
+  function drop(){if(opt.on)opt.on(-n);got=[];n=0;tag=null}
+  function go(){
+    var ac=window.AbortController?new AbortController():null,tm,cut,res;
+    var dead=new Promise(function(ok,ng){cut=ng});
+    function kick(){clearTimeout(tm);tm=setTimeout(function(){cut(new Error('stalled'));if(ac)ac.abort()},opt.idle||20000)}
+    var hd={}; if(n&&tag){hd.Range='bytes='+n+'-';hd['If-Range']=tag}else if(n)drop();
+    kick();
+    var run=fetch(src,{cache:opt.cache&&!tries?opt.cache:(tries?'no-store':'no-cache'),headers:hd,signal:ac?ac.signal:undefined}).then(function(r){
+      kick(); res=r;
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      if(n){
+        var m=/^bytes (\d+)-/.exec(r.headers.get('Content-Range')||'');
+        if(r.status!==206||!m||+m[1]!==n)drop();
+      }
+      // 圧縮されて届いたものは、続きの位置が合わないので頭から読み直す
+      if(!n){var et=r.headers.get('ETag');tag=et&&et.indexOf('W/')!==0&&!r.headers.get('Content-Encoding')?et:null}
+      if(!r.body||!r.body.getReader)return r.arrayBuffer().then(function(b){got.push(new Uint8Array(b));n+=b.byteLength;if(opt.on)opt.on(b.byteLength)});
+      var rd=r.body.getReader();
+      return (function next(){return rd.read().then(function(x){if(x.done)return;kick();got.push(x.value);n+=x.value.byteLength;if(opt.on)opt.on(x.value.byteLength);return next()})})();
+    });
+    run.catch(function(){});
+    return Promise.race([run,dead]).then(function(){
+      clearTimeout(tm);
+      var u=new Uint8Array(n),o=0;got.forEach(function(g){u.set(g,o);o+=g.byteLength});
+      if(opt.size!=null&&n!==opt.size){var e=new Error('size '+n+'/'+opt.size);throw e}
+      return u.buffer;
+    }).catch(function(e){
+      clearTimeout(tm);
+      if(/^size/.test(e.message)&&opt.size!=null&&n>opt.size||/^HTTP/.test(e.message))drop();
+      if(opt.stop&&opt.stop()||++tries>=max){drop();throw new Error(e.message+' '+src.split('/').pop())}
+      return wait(Math.min(1000*Math.pow(2,tries-1),12000)).then(go);
+    });
+  }
+  return go();
+}
+function getJSON(src){return get(src,{cache:'no-store',tries:4,idle:15000}).then(function(b){return JSON.parse(new TextDecoder().decode(b))})}
+
 // ---- 読みこみ ----
 function start(){
-  return fetch('manifest.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){
+  return getJSON('manifest.json').then(function(m){
     MAN=m; $('total').textContent=$('total2').textContent=MB(m.total);
-    return caches.open(cacheName()).then(function(c){return c.match(MARK)}).then(function(done){
-      if(done){ show('s-play'); return; }
-      if(SPECIAL && !MK){
-        var k=localStorage.getItem(PFX+'__key');
-        if(k){ return unwrap(k).then(function(mk){MK=mk;show('s-load')},function(){show('s-key')}); }
-        show('s-key'); return;
+    // 読みこみながら遊んでいる途中の開き直し（言葉の切りかえなど）は、そのまま続ける
+    var nav=null; try{nav=performance.getEntriesByType('navigation')[0]}catch(e){}
+    var again=SPECIAL&&nav&&nav.type==='reload'&&ssGet('hanase-direct');
+    if(!again)ssSet('hanase-direct','');
+    return Promise.resolve().then(function(){return again?null:CAN&&caches.open(cacheName()).then(function(c){return c.match(MARK)})}).catch(function(e){CAN=false;note(e,'cache');return null}).then(function(done){
+      if(done){
+        // 素材はあるのに係が動かないときは、読みこみながら遊ぶ道へ
+        return swReady.then(function(){show('s-play')},function(e){CAN=false;note(e,'sw');return ask()});
       }
-      show('s-load');
+      return ask().then(function(){if(again&&MK)direct()});
     });
   });
+}
+function ready(){
+  show('s-load');
+  if(!CAN)noSave(); else swReady.catch(function(e){CAN=false;note(e,'sw');noSave()});
+}
+function noSave(){
+  $('b-load').disabled=true;
+  $('loadmsg').innerHTML='このブラウザは素材を保存できません。下の「読みこみながら遊ぶ」から始めてください。<br><span class="zh">此浏览器无法保存素材。请点击下方的“边加载边玩”开始游戏。</span>';
+}
+function ask(){
+  if(!SPECIAL||MK){ready();return Promise.resolve()}
+  var k=lsGet('__key');
+  if(!k){show('s-key');return Promise.resolve()}
+  return unwrap(k).then(function(mk){MK=mk;ready()},function(e){show('s-key');if(e.message!=='nokey'){$('key').value=k;keyErr(e)}});
+}
+function keyErr(e){
+  $('keymsg').textContent=e.message==='nokey'?'キーが違います。もう一度お確かめください。　密钥不正确，请再次确认。'
+    :'キーを確かめられませんでした。通信の具合をみて、もう一度押してください。　无法验证密钥，请检查网络后重试。（'+(e.name||'')+' '+String(e.message||'').slice(0,60)+'）';
 }
 $('b-key').onclick=function(){
   var k=$('key').value; $('keymsg').textContent='';
   if(norm(k).length<16){$('keymsg').textContent='キーの字が足りません。　密钥长度不足。';return;}
   $('b-key').disabled=true;
-  unwrap(k).then(function(mk){MK=mk;localStorage.setItem(PFX+'__key',norm(k));show('s-load');$('b-load').click();},
-    function(e){$('keymsg').textContent='キーが違います。もう一度お確かめください。　密钥不正确，请再次确认。';})
+  unwrap(k).then(function(mk){MK=mk;lsSet('__key',norm(k));ready();if(CAN)$('b-load').click();},keyErr)
     .then(function(){$('b-key').disabled=false});
 };
-$('key').addEventListener('keydown',function(e){if(e.key==='Enter')$('b-key').click()});
+$('key').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing)$('b-key').click()});
+
+function meter(total){
+  var done=0,t0=Date.now(),last=0;
+  return function(d){
+    done+=d; var now=Date.now(); if(now-last<120&&done<total)return; last=now;
+    var v=Math.max(0,Math.min(done,total)),s=(now-t0)/1000,sp=v/Math.max(s,0.5);
+    $('bar').style.width=(100*v/total).toFixed(1)+'%';
+    $('num').textContent=MB(v)+' / '+MB(total)+' MB　'+(100*v/total).toFixed(0)+'%'+(s>3&&sp>0&&v<total?'　あと約 '+Math.ceil((total-v)/sp/60)+' 分':'');
+  };
+}
+function secrets(){
+  // 特別デモ版：秘密の分の一覧は暗号の中
+  return get('s/idx.woff2').then(dec).then(function(b){return JSON.parse(new TextDecoder().decode(b))});
+}
+function isQuota(e){return !!e&&/quota|NS_ERROR_DOM_QUOTA|disk|space/i.test(e.name+' '+e.message)}
 
 function fill(){
-  var name=cacheName(), c, done=0, total=MAN.total, t0=Date.now();
+  var name=cacheName(), c, add=meter(MAN.total), stop=null, run=0, failed=[], keep=null;
   busy=true; $('b-load').disabled=true; $('loadmsg').textContent='';
-  function tick(){
-    $('bar').style.width=(100*done/total).toFixed(1)+'%';
-    var s=(Date.now()-t0)/1000, sp=done/Math.max(s,0.5);
-    $('num').textContent=MB(done)+' / '+MB(total)+' MB　'+(100*done/total).toFixed(0)+'%'+(s>3&&sp>0&&done<total?'　あと約 '+Math.ceil((total-done)/sp/60)+' 分':'');
-  }
-  // 前の版の Cache にあって中身の同じものは、読み直さずに写す
+  // 前の版の Cache にあって中身の同じものは、読み直さずに写す。特別デモ版は、デモ版で読みこみ済みの同じ素材も使う
   function old(p,h){
-    return caches.keys().then(function(ks){
-      ks=ks.filter(function(k){return k.indexOf('hanase-'+ED+'-')===0&&k!==name});
-      // 特別デモ版は、デモ版で読みこみ済みの同じ素材も使う
+    keep=keep||caches.keys();
+    return keep.then(function(ks){
       var pubURL=new URL(PUBBASE+p,location.href).href;
-      var other=SPECIAL?(function(){return caches.keys().then(function(all){return all.filter(function(k){return k.indexOf('hanase-demo1-')===0})})}):function(){return Promise.resolve([])};
-      return other().then(function(dk){
-        var tries=ks.map(function(k){return [k,gameURL(p)]}).concat(dk.map(function(k){return [k,pubURL]}));
-        return tries.reduce(function(pr,t){return pr.then(function(r){return r||caches.open(t[0]).then(function(oc){return oc.match(t[1])}).then(function(r){return r&&r.headers.get('x-h')===h?r:null})})},Promise.resolve(null));
-      });
-    });
+      var tries=ks.filter(function(k){return k.indexOf('hanase-'+ED+'-')===0&&k!==name}).map(function(k){return [k,gameURL(p)]});
+      if(SPECIAL)tries=tries.concat(ks.filter(function(k){return k.indexOf('hanase-demo1-')===0}).map(function(k){return [k,pubURL]}));
+      return tries.reduce(function(pr,t){return pr.then(function(r){return r||caches.open(t[0]).then(function(oc){return oc.match(t[1])}).then(function(r){return r&&r.headers.get('x-h')===h?r:null})})},Promise.resolve(null));
+    }).catch(function(){return null});
   }
   function put(p,h,body,type){
     var hd=new Headers({'Content-Type':type,'x-h':h,'Content-Length':String(body.byteLength)});
@@ -184,69 +273,111 @@ function fill(){
     // it: [path, size, hash, (secret id)]
     var p=it[0],sz=it[1],h=it[2],sid=it[3];
     return c.match(gameURL(p)).then(function(r){
-      if(r&&r.headers.get('x-h')===h) return;
+      if(r&&r.headers.get('x-h')===h){add(sz);return}
       return old(p,h).then(function(o){
-        if(o) return c.put(gameURL(p),o);
-        var src=sid?('s/'+sid+'.bin'):(PUBBASE+p);
-        var tries=0;
-        function go(){
-          return fetch(src,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status+' '+p);return r.arrayBuffer()})
-            .then(function(b){return sid?dec(b):b})
-            .then(function(b){if(b.byteLength!==sz)throw new Error('size '+p);return b})   // 途中で切れたもの・古いものは入れない
-            .then(function(b){return put(p,h,b,typeOf(p))})
-            .catch(function(e){if(++tries<4)return new Promise(function(ok){setTimeout(ok,1500*tries)}).then(go);throw e});
-        }
-        return go();
+        if(o) return c.put(gameURL(p),o).then(function(){add(sz)});
+        var cnt=0;
+        return get(sid?('s/'+sid+'.woff2'):(PUBBASE+p),{size:sid?sz+28:sz,on:function(d){cnt+=d;add(d)},stop:function(){return stop}})
+          .then(function(b){return sid?dec(b):b})
+          .then(function(b){return put(p,h,b,typeOf(p))})
+          .then(function(){add(sz-cnt)},function(e){add(-cnt);throw e});
       });
-    }).then(function(){done+=sz;tick();});
-  }
-  function files(){
-    if(!SPECIAL) return Promise.resolve(MAN.files);
-    // 特別デモ版：秘密の分の一覧は暗号の中
-    return fetch('s/idx.bin',{cache:'no-cache'}).then(function(r){return r.arrayBuffer()}).then(dec).then(function(b){
-      var sec=JSON.parse(new TextDecoder().decode(b));
-      return MAN.files.concat(sec);
     });
   }
-  return caches.open(name).then(function(cc){c=cc;return files()}).then(function(list){
-    var q=list.slice().sort(function(a,b){return a[0]==='index.html'?1:b[0]==='index.html'?-1:0}), i=0, N=6;
-    function worker(){if(i>=q.length)return Promise.resolve();var it=q[i++];return one(it).then(worker)}
+  function pass(list,N){
+    var q=list.slice(),i=0; failed=[];
+    function worker(){
+      if(stop||i>=q.length)return Promise.resolve();
+      var it=q[i++];
+      // 一つだめでも、ほかは先に読んでしまう。続けて何本もだめなら、通信が切れたとみて止める
+      return one(it).then(function(){run=0},function(e){failed.push(it);note(e,it[3]?'s':'f');if(isQuota(e)||++run>=8)stop=e}).then(worker);
+    }
     var ws=[];for(var k=0;k<N;k++)ws.push(worker());
-    return Promise.all(ws);
+    return Promise.all(ws).then(function(){
+      if(stop)throw stop;
+      if(failed.length){if(N>1)return pass(failed,1);throw new Error('failed '+failed.length)}
+    });
+  }
+  return caches.open(name).then(function(cc){c=cc;return SPECIAL?secrets():[]}).then(function(sec){
+    return pass(MAN.files.concat(sec).sort(function(a,b){return (a[0]==='index.html')-(b[0]==='index.html')}),6);
   }).then(function(){
     return c.put(MARK,new Response('ok'));
   }).then(function(){
     // 古い版の素材を片付ける
-    return caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('hanase-'+ED+'-')===0&&k!==name}).map(function(k){return caches.delete(k)}))});
+    return caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('hanase-'+ED+'-')===0&&k!==name}).map(function(k){return caches.delete(k)}))}).catch(function(){});
   }).then(function(){
     return swReady.then(function(r){r.active&&r.active.postMessage('reset')});
-  }).then(function(){busy=false;tick();show('s-play');},function(e){
-    busy=false; $('b-load').disabled=false;
-    var q=/quota/i.test(e&&e.name+e.message);
-    $('loadmsg').innerHTML=q?'端末の空きが足りないか、保存が許されていません（プライベートブラウズなど）。<br><span class="zh">设备空间不足，或不允许保存（例如无痕模式）。</span>'
-      :'読みこみが止まりました。もう一度「読みこむ」を押すと、続きから読みます。<br><span class="zh">下载中断。再次点击“开始下载”即可从中断处继续。</span>';
-    console.error(e);
+  }).then(function(){busy=false;show('s-play');},function(e){
+    busy=false; $('b-load').disabled=false; note(e,'load');
+    $('loadmsg').innerHTML=isQuota(e)?'端末の空きが足りないか、保存が許されていません（プライベートブラウズなど）。下の「読みこみながら遊ぶ」なら、このまま始められます。<br><span class="zh">设备空间不足，或不允许保存（例如无痕模式）。可以点击下方的“边加载边玩”直接开始。</span>'
+      :'読みこみが止まりました。もう一度「読みこむ」を押すと、続きから読みます。何度も止まるときは、下の「読みこみながら遊ぶ」をお使いください。<br><span class="zh">下载中断。再次点击“开始下载”即可从中断处继续。若多次中断，请使用下方的“边加载边玩”。</span>';
   });
 }
 $('b-load').onclick=function(){
+  if(busy)return;
   // 手元から出す係（Service Worker）が使えないブラウザでは、全部読みこむ前に知らせる
-  $('b-load').disabled=true;
-  swReady.then(function(){$('b-load').disabled=false;load();},function(e){console.error(e);$('b-load').disabled=false;show('s-nosup');});
+  busy=true; $('b-load').disabled=true;
+  swReady.then(function(){
+    return (navigator.storage&&navigator.storage.estimate?limit(navigator.storage.estimate(),3000,'estimate').catch(function(){return null}):Promise.resolve(null)).then(function(est){
+      var p=fill();
+      if(est&&est.quota&&est.quota-est.usage<MAN.total*1.1)
+        $('loadmsg').innerHTML='端末の空きが足りないかもしれません（あと約 '+MB(MAN.total)+' MB 要ります）。このまま読みこみます。<br><span class="zh">设备空间可能不足（约需 '+MB(MAN.total)+' MB），将继续尝试下载。</span>';
+      return p;
+    });
+  },function(e){busy=false;CAN=false;note(e,'sw');noSave()});
 };
-function load(){
-  var need=MAN.total;
-  (navigator.storage&&navigator.storage.estimate?navigator.storage.estimate():Promise.resolve(null)).then(function(est){
-    if(est&&est.quota&&est.quota-est.usage<need*1.1){
-      $('loadmsg').innerHTML='端末の空きが足りないかもしれません（あと約 '+MB(need)+' MB 要ります）。このまま読みこみます。<br><span class="zh">设备空间可能不足（约需 '+MB(need)+' MB），将继续尝试下载。</span>';
+$('b-play').onclick=function(){ swReady.then(function(){ location.href='game/index.html'; },function(e){CAN=false;note(e,'sw');ask()}); };
+
+// ---- 読みこみながら遊ぶ（保存しない道） ----
+// デモ版は公開の素材だけなので、ゲームのページをそのまま開く。
+// 特別デモ版は、暗号の分だけ先に解いて手元に持ち、残りはデモ版の素材を使う。
+function direct(){
+  if(busy)return;
+  if(!SPECIAL){location.href='game/index.html';return}
+  busy=true; $('b-direct').disabled=$('b-load').disabled=true; $('loadmsg').textContent='';
+  var html='',BL={},W={},add;
+  secrets().then(function(sec){
+    add=meter(sec.reduce(function(a,x){return a+x[1]+28},0));
+    var q=sec.slice();
+    function worker(){
+      var it=q.shift(); if(!it)return Promise.resolve();
+      return get('s/'+it[3]+'.woff2',{size:it[1]+28,on:add,cache:'default'}).then(dec).then(function(b){
+        if(it[0]==='index.html'){html=new TextDecoder().decode(b);return}
+        var ty=typeOf(it[0]).split(';')[0];
+        W[it[0]]=[it[0],ty]; BL[it[0]]=URL.createObjectURL(new Blob([b],{type:ty}));
+      }).then(worker);
     }
-    return fill();
+    return Promise.all([worker(),worker(),worker(),worker()]);
+  }).then(function(){
+    function rep(a,b){if(html.split(a).length!==2)throw new Error('patch');html=html.split(a).join(b)}
+    rep('var M={},W={};','var M={},W=window.__hanaseW||{};');
+    rep('var BL={},','var BL=window.__hanaseB||{},');
+    rep('function bytes(k,now){','function bytes(k,now){if(BL[k])return ofetch(BL[k]).then(function(r){return r.arrayBuffer()}).then(function(b){return new Uint8Array(b)});');
+    rep('x.open("GET",p,false)','x.open("GET",BL[p]||p,false)');
+    var i=html.indexOf('<head>')+6; if(i<6)throw new Error('head');
+    html=html.slice(0,i)+'<base href="'+new URL(PUBBASE,location.href).href+'">'+html.slice(i);
+    window.__hanaseW=W; window.__hanaseB=BL; ssSet('hanase-direct','1');
+    busy=false;
+    document.open(); document.write(html); document.close();
+  }).catch(function(e){
+    busy=false; $('b-direct').disabled=false; $('b-load').disabled=!CAN; note(e,'direct');
+    $('loadmsg').innerHTML='読みこめませんでした。通信の具合をみて、もう一度押してください。<br><span class="zh">加载失败。请检查网络后重试。</span>';
   });
 }
-$('b-play').onclick=function(){ swReady.then(function(){ location.href='game/index.html'; }); };
+$('b-direct').onclick=function(){
+  if(busy&&!confirmStop())return;
+  direct();
+};
+function confirmStop(){
+  // 全部読みこんでいる途中なら、開き直してから始める
+  ssSet('hanase-go','1'); busy=false; location.reload(); return false;
+}
 
 // ---- セーブの書き出し・読みこみ ----
 $('b-exp').onclick=function(){
-  var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf(PFX)===0&&k!==PFX+'__key')d[k.slice(PFX.length)]=localStorage.getItem(k)}
+  var d={};
+  try{localStorage.length}catch(e){$('savemsg').textContent='このブラウザではセーブを扱えません。　此浏览器无法处理存档。';return;}
+  for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf(PFX)===0&&k!==PFX+'__key')d[k.slice(PFX.length)]=localStorage.getItem(k)}
   if(!Object.keys(d).length){$('savemsg').textContent='まだセーブがありません。　还没有存档。';return;}
   var o={game:'wasurena-hanase',edition:ED,at:new Date().toISOString(),data:d};
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));
@@ -273,9 +404,19 @@ $('b-clear').onclick=function(){
   if(!armed){armed=true;this.textContent='もう一度押すと消します（セーブは残ります）　再按一次即删除（存档会保留）';return;}
   caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('hanase-'+ED+'-')===0}).map(function(k){return caches.delete(k)}))})
     .then(function(){return swReady.then(function(r){r.active&&r.active.postMessage('reset')})})
-    .then(function(){location.reload()});
+    .catch(function(){}).then(function(){location.reload()});
 };
-start().catch(function(e){console.error(e);$('loadmsg').textContent='読みこみの準備に失敗しました。ページを開き直してください。';show('s-load');});
+function boot(){
+  $('b-load').disabled=true;
+  start().then(function(){
+    $('b-load').disabled=!CAN;
+    if(ssGet('hanase-go')){ssSet('hanase-go','');if(!SPECIAL||MK)direct()}
+  },function(e){
+    show('s-load'); note(e,'start');
+    $('loadmsg').innerHTML='読みこみの準備に失敗しました。通信の具合をみて、ページを開き直してください。<br><span class="zh">准备失败。请检查网络后重新打开页面。</span>';
+  });
+}
+boot();
 })();
 </script>
 </body>
